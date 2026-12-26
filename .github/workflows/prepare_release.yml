@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Stable release version, e.g. v2.5.0. For previews, tag this repository directly."
+        description: "Stable release version, e.g. v0.1.1. For previews, tag this repository directly."
         required: true
         type: string
       branch:
