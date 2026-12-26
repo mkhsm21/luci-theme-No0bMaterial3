@@ -54,14 +54,14 @@ jobs:
             --connect-timeout 30 --max-time 120 \
             "$SDK_BASE_URL/sha256sums" -o "$checksums"
 
-          sdk_line="$(grep -E "[[:space:]]+\\*?$SDK_PATTERN$" "$checksums" | head -n 1)"
+          sdk_line="$(grep -E "[[:space:]]+\*?$SDK_PATTERN$" "$checksums" | head -n 1)"
           if [ -z "$sdk_line" ]; then
             echo "::error::SDK archive not found: $SDK_PATTERN"
             exit 1
           fi
 
           sdk_sha256="$(printf '%s\n' "$sdk_line" | awk '{print $1}')"
-          sdk_file="$(printf '%s\n' "$sdk_line" | awk '{print $2}' | sed 's/^\\*//')"
+          sdk_file="$(printf '%s\n' "$sdk_line" | awk '{print $2}' | sed 's/^\*//')"
           echo "sdk_file=$sdk_file" >> "$GITHUB_OUTPUT"
           echo "sdk_sha256=$sdk_sha256" >> "$GITHUB_OUTPUT"
 
@@ -117,8 +117,8 @@ jobs:
           from pathlib import Path
 
           luci_mk = Path('feeds/luci/luci.mk').read_text()
-          supported = set(re.findall(r'^LUCI_LANG\\.([A-Za-z0-9_]+)=', luci_mk, re.M))
-          aliases = dict(re.findall(r'^LUCI_LC_ALIAS\\.([A-Za-z0-9_]+)=(\\S+)', luci_mk, re.M))
+          supported = set(re.findall(r'^LUCI_LANG\.([A-Za-z0-9_]+)=', luci_mk, re.M))
+          aliases = dict(re.findall(r'^LUCI_LC_ALIAS\.([A-Za-z0-9_]+)=(\S+)', luci_mk, re.M))
           languages = sorted({po.parent.name for po in Path('package/luci-theme-no0bmaterial3/po').glob('*/*.po')})
           if not languages:
               raise SystemExit('::error::No No0bMaterial3 translation catalogs found.')
@@ -129,8 +129,8 @@ jobs:
           with Path('.config').open('a') as config, Path('../no0bmaterial3-i18n-packages.txt').open('w') as manifest:
               for language in languages:
                   package = f'luci-i18n-no0bmaterial3-{aliases.get(language, language)}'
-                  config.write(f'CONFIG_LUCI_LANG_{language}=y\\nCONFIG_PACKAGE_{package}=m\\n')
-                  manifest.write(package + '\\n')
+                  config.write(f'CONFIG_LUCI_LANG_{language}=y\nCONFIG_PACKAGE_{package}=m\n')
+                  manifest.write(package + '\n')
                   print(f'Enable translation: {language} -> {package}')
           PY
 
@@ -176,11 +176,11 @@ jobs:
               echo "::error::Missing translation package: $package"
               exit 1
             }
-          done < sdk/no0bmaterial3-i18n-packages.txt
+          done < no0bmaterial3-i18n-packages.txt
 
           (cd "artifacts/$PACKAGE_FORMAT" && sha256sum * > SHA256SUMS)
           echo "Built package files:"
-          find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -printf '%f\\n' | sort
+          find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -printf '%f\n' | sort
 
       - name: Upload package build artifacts
         uses: actions/upload-artifact@v7
