@@ -10,6 +10,10 @@ permissions:
   contents: read
 
 jobs:
+  package-build:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/package-build.yml
+
   check:
     runs-on: ubuntu-24.04
     strategy:
