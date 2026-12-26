@@ -56,8 +56,8 @@ jobs:
             sdk_base_url: https://downloads.openwrt.org/releases/24.10.8/targets/x86/64
             sdk_pattern: openwrt-sdk-24.10.8-x86-64_.*Linux-x86_64.tar.zst
           - package_format: apk
-            sdk_base_url: https://downloads.openwrt.org/releases/25.12.5/targets/x86/64
-            sdk_pattern: openwrt-sdk-25.12.5-x86-64_.*Linux-x86_64.tar.zst
+            sdk_base_url: https://downloads.openwrt.org/releases/25.12.7/targets/x86/64
+            sdk_pattern: openwrt-sdk-25.12.7-x86-64_.*Linux-x86_64.tar.zst
 
     steps:
       - name: Checkout theme
