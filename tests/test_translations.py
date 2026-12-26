@@ -34,9 +34,9 @@ def catalog(path):
 class TranslationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.template = catalog(ROOT / 'po/templates/argon-config.pot')
+        cls.template = catalog(ROOT / 'po/templates/no0bmaterial3.pot')
         cls.catalogs = {p.parent.name: catalog(p)
-                        for p in sorted((ROOT / 'po').glob('*/argon-config.po'))}
+                        for p in sorted((ROOT / 'po').glob('*/no0bmaterial3.po'))}
 
     def test_all_languages_match_template_without_empty_or_fuzzy_messages(self):
         self.assertTrue(self.template)

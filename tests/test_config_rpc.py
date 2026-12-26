@@ -19,7 +19,7 @@ class RpcTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.background = self.root / 'argon/background'
+        self.background = self.root / 'no0bmaterial3/background'
         self.background.mkdir(parents=True)
         self.upload = self.root / 'upload.tmp'
         self.upload.write_text('uploaded image')
@@ -34,12 +34,12 @@ json_get_var() {
 }
 json_cleanup() { :; }
 ''')
-        source = (ROOT / 'root/usr/libexec/rpcd/luci.argon').read_text()
-        self.script = self.root / 'luci.argon'
+        source = (ROOT / 'root/usr/libexec/rpcd/luci.no0bmaterial3').read_text()
+        self.script = self.root / 'luci.no0bmaterial3'
         self.script.write_text(source.replace('. /lib/functions.sh', ':')
                                .replace('. /usr/share/libubox/jshn.sh', f'. "{shim}"')
-                               .replace('/www/luci-static/argon/background', str(self.background))
-                               .replace('/tmp/argon_background.tmp', str(self.upload)))
+                               .replace('/www/luci-static/no0bmaterial3/background', str(self.background))
+                               .replace('/tmp/no0bmaterial3_background.tmp', str(self.upload)))
 
     def call(self, method, arguments, env=None):
         process = subprocess.run(['sh', str(self.script), 'call', method],
@@ -113,9 +113,9 @@ json_cleanup() { :; }
         self.assertTrue(self.upload.exists())
 
     def test_read_acl_does_not_grant_mutation(self):
-        acl = json.loads((ROOT / 'root/usr/share/rpcd/acl.d/luci-app-argon-config.json').read_text())['luci-app-argon-config']
-        self.assertEqual(set(acl['read']['ubus']['luci.argon']), {'avail'})
-        self.assertEqual(set(acl['write']['ubus']['luci.argon']), {'remove', 'rename'})
+        acl = json.loads((ROOT / 'root/usr/share/rpcd/acl.d/luci-theme-no0bmaterial3.json').read_text())['luci-theme-no0bmaterial3']
+        self.assertEqual(set(acl['read']['ubus']['luci.no0bmaterial3']), {'avail'})
+        self.assertEqual(set(acl['write']['ubus']['luci.no0bmaterial3']), {'remove', 'rename'})
 
 
 if __name__ == "__main__":

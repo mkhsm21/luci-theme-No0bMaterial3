@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/menu-argon.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/menu-no0bmaterial3.js'), 'utf8');
 
 function fixture() {
 	function element() {

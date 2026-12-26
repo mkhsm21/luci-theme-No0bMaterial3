@@ -103,17 +103,60 @@ test('preview preparation and documentation sync cannot overwrite stable metadat
 test('stable release preparation updates the theme and compatibility recipe together', t => {
  const dir = mkdtempSync(path.join(tmpdir(), 'argon-integrated-release-'));
  t.after(() => rmSync(dir, { recursive: true, force: true }));
- require('node:fs').mkdirSync(path.join(dir, 'compat/luci-app-argon-config'), { recursive: true });
- for (const file of ['Makefile', 'compat/luci-app-argon-config/Makefile'])
-  writeFileSync(path.join(dir, file), 'PKG_VERSION:=3.0.0\nPKG_RELEASE:=1\n');
- for (const file of ['README.md', 'README_ZH.md', 'RELEASE.md', 'RELEASE_ZH.md'])
-  writeFileSync(path.join(dir, file), '# Release fixture\n');
+    writeFileSync(
+        path.join(dir, 'Makefile'),
+        'PKG_VERSION:=3.0.0\nPKG_RELEASE:=1\n'
+    );
+
+    writeFileSync(
+        path.join(dir, 'README.md'),
+        '# Release fixture\n' +
+        '<!-- NO0BMATERIAL3_RELEASE_STATUS_START -->\n' +
+        'Previous stable status\n' +
+        '<!-- NO0BMATERIAL3_RELEASE_STATUS_END -->\n'
+    );
+
+    writeFileSync(
+        path.join(dir, 'README_ZH.md'),
+        '# Release fixture\n' +
+        '<!-- NO0BMATERIAL3_RELEASE_STATUS_START -->\n' +
+        '旧的发行状态\n' +
+        '<!-- NO0BMATERIAL3_RELEASE_STATUS_END -->\n'
+    );
+
+    for (const file of ['RELEASE.md', 'RELEASE_ZH.md'])
+        writeFileSync(path.join(dir, file), '# Release fixture\n');
+
  const result = spawnSync('bash', [path.join(scripts, 'prepare_release_commit.sh'), 'v3.0.1'], {
-  cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_REPOSITORY: 'example/argon', PKG_RELEASE_DATE: '20261015' }
+  cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_REPOSITORY: 'example/no0bmaterial3', PKG_RELEASE_DATE: '20261015' }
  });
  assert.equal(result.status, 0, result.stderr);
- for (const file of ['Makefile', 'compat/luci-app-argon-config/Makefile']) {
+ for (const file of ['Makefile']) {
   assert.match(readFileSync(path.join(dir, file), 'utf8'), /PKG_VERSION:=3\.0\.1/);
   assert.match(readFileSync(path.join(dir, file), 'utf8'), /PKG_RELEASE:=20261015/);
  }
+    const readmeEn = readFileSync(path.join(dir, 'README.md'), 'utf8');
+    const readmeZh = readFileSync(path.join(dir, 'README_ZH.md'), 'utf8');
+
+    assert.match(
+        readmeEn,
+        /Latest stable release: \[v3\.0\.1\]\(https:\/\/github\.com\/example\/no0bmaterial3\/releases\/tag\/v3\.0\.1\)\./
+    );
+
+    assert.match(
+        readmeZh,
+        /最新稳定版本：\[v3\.0\.1\]\(https:\/\/github\.com\/example\/no0bmaterial3\/releases\/tag\/v3\.0\.1\)/
+    );
+
+    for (const readme of [readmeEn, readmeZh]) {
+        assert.equal(
+            (readme.match(/NO0BMATERIAL3_RELEASE_STATUS_START/g) || []).length,
+            1
+        );
+        assert.equal(
+            (readme.match(/NO0BMATERIAL3_RELEASE_STATUS_END/g) || []).length,
+            1
+        );
+    }
+
 });

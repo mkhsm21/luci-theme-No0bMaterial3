@@ -2,7 +2,7 @@
 # Compile styles and fingerprint the resources that LuCI loads by module name.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-output=${1:-"$root/htdocs/luci-static/argon"}
+output=${1:-"$root/htdocs/luci-static/no0bmaterial3"}
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 mkdir -p "$tmpdir/css"

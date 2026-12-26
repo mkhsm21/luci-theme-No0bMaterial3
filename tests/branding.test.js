@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const { webcrypto } = require('node:crypto');
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/argon/branding.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3/branding.js'), 'utf8');
 const image = 'image-' + 'a'.repeat(64) + '.png';
 
 function fixture(options = {}) {
@@ -59,7 +59,7 @@ test('branding can be set independently, shared, and restored without reloading 
 	assert.equal(state.notifications.length, 0);
 	assert.equal(new Set(state.uploads).size, 3);
 	assert.deepEqual(state.cleanups, state.uploads);
-	for (const file of state.uploads) assert.match(file, /^\/tmp\/argon_branding_[0-9a-f]{32}\.png$/);
+	for (const file of state.uploads) assert.match(file, /^\/tmp\/no0bmaterial3_branding_[0-9a-f]{32}\.png$/);
 });
 
 test('failed uploads and RPC operations keep the previews and restore the controls', async () => {

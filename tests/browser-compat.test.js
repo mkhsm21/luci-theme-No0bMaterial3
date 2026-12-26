@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/argon-compat.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3-compat.js'), 'utf8');
 
 function fixture(nativeHas) {
  const groups = [], sections = [], observers = [];

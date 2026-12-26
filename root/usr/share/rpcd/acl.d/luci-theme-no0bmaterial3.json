@@ -1,0 +1,55 @@
+{
+    "luci-theme-no0bmaterial3": {
+        "description": "Grant access to No0bMaterial3 theme configuration and services",
+        "read": {
+            "file": {
+                "/www/luci-static/no0bmaterial3/background/*": [
+                    "list"
+                ]
+            },
+            "ubus": {
+                "luci.no0bmaterial3": [
+                    "avail"
+                ],
+                "luci.no0bmaterial3_appearance": [
+                    "get"
+                ],
+                "luci.no0bmaterial3_branding": [
+                    "get"
+                ],
+                "luci.no0bmaterial3_wallpaper": [
+                    "get_cached_url"
+                ]
+            },
+            "uci": [
+                "no0bmaterial3"
+            ]
+        },
+        "write": {
+            "file": {
+                "/tmp/no0bmaterial3_background.tmp": [
+                    "write"
+                ],
+                "/tmp/no0bmaterial3_branding_*.png": [
+                    "write"
+                ]
+            },
+            "ubus": {
+                "luci.no0bmaterial3": [
+                    "remove",
+                    "rename"
+                ],
+                "luci.no0bmaterial3_appearance": [
+                    "set"
+                ],
+                "luci.no0bmaterial3_branding": [
+                    "set",
+                    "reset"
+                ]
+            },
+            "uci": [
+                "no0bmaterial3"
+            ]
+        }
+    }
+}

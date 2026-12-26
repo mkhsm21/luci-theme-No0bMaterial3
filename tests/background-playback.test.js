@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const template = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/argon/login_background.ut'), 'utf8');
+const template = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/login_background.ut'), 'utf8');
 const script = template.match(/<script>([\s\S]*?)<\/script>/)[1];
 function fixture(reduced = false, blocked = false) {
  const video = Object.assign(new EventTarget(), { paused: true, muted: true,

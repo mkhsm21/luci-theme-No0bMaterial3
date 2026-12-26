@@ -32,13 +32,13 @@ args=sys.argv[1:]
 with open(os.environ['UCI_LOG'],'a') as f: f.write(json.dumps(args)+'\\n')
 command=args[5]
 if command==os.environ.get('FAIL_COMMAND'): sys.exit(1)
-if command=='get': print('global' if args[6]=='argon.@global[0]' else os.environ.get('CURRENT_MODE','normal'))
+if command=='get': print('global' if args[6]=='no0bmaterial3.@global[0]' else os.environ.get('CURRENT_MODE','normal'))
 ''')
         binary.chmod(0o755)
-        source = (ROOT / 'root/usr/libexec/rpcd/luci.argon_appearance').read_text()
+        source = (ROOT / 'root/usr/libexec/rpcd/luci.no0bmaterial3_appearance').read_text()
         self.script = self.directory / 'rpc.sh'
         self.script.write_text(source.replace('/usr/share/libubox/jshn.sh', str(shim))
-                               .replace('/tmp/argon-appearance.XXXXXX', str(self.directory / 'transaction.XXXXXX')))
+                               .replace('/tmp/no0bmaterial3-appearance.XXXXXX', str(self.directory / 'transaction.XXXXXX')))
         self.env = dict(os.environ, PATH=str(self.directory) + os.pathsep + os.environ['PATH'], UCI_LOG=str(self.log))
 
     def call(self, method, payload=None, raw=None, **environment):
@@ -65,7 +65,7 @@ if command=='get': print('global' if args[6]=='argon.@global[0]' else os.environ
     def test_only_mode_is_written_in_a_private_transaction(self):
         result, calls = self.call('set', {'mode': 'dark', 'primary': '#abcdef'})
         self.assertEqual(result, {'result': 0, 'mode': 'dark'})
-        self.assertEqual([c[5:] for c in calls if c[5] != 'get'], [['set', 'argon.@global[0].mode=dark'], ['commit', 'argon']])
+        self.assertEqual([c[5:] for c in calls if c[5] != 'get'], [['set', 'no0bmaterial3.@global[0].mode=dark'], ['commit', 'no0bmaterial3']])
         self.assertEqual(len({c[4] for c in calls}), 1)
         self.assertTrue(calls[0][4].startswith(str(self.directory / 'transaction.')))
         self.assertEqual(self.call('set', {'mode': 'normal'})[1][-1][5], 'get')
@@ -78,7 +78,7 @@ if command=='get': print('global' if args[6]=='argon.@global[0]' else os.environ
                 self.assertFalse(any(c[5] == 'commit' for c in calls))
 
     def test_read_roles_cannot_write_appearance(self):
-        for name in ['luci-theme-argon', 'luci-app-argon-config']:
+        for name in ['luci-theme-no0bmaterial3']:
             acl = json.loads((ROOT / f'root/usr/share/rpcd/acl.d/{name}.json').read_text())[name]
-            self.assertEqual(acl['read']['ubus']['luci.argon_appearance'], ['get'])
-        self.assertEqual(acl['write']['ubus']['luci.argon_appearance'], ['set'])
+            self.assertEqual(acl['read']['ubus']['luci.no0bmaterial3_appearance'], ['get'])
+        self.assertEqual(acl['write']['ubus']['luci.no0bmaterial3_appearance'], ['set'])

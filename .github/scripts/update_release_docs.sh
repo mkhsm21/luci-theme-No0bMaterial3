@@ -31,17 +31,46 @@ release_url="$(printf '%s' "${release_json}" | jq -r '.html_url')"
 release_body="$(printf '%s' "${release_json}" | jq -r '.body // ""')"
 
 update_readme() {
-	local file="$1"
-	local language="$2"
+    local file="$1"
+    local language="$2"
+    local status
 
-	case "${language}" in
-	en)
-		perl -0pi -e "s#The latest version is v[^ ]+ \\[Click here\\]\\[en-us-release-log\\] to view the full version history record\\.#The latest version is ${tag} [Click here][en-us-release-log] to view the full version history record.#g" "${file}"
-		;;
-	zh)
-		perl -0pi -e "s#当前最新的版本为 v[^ ]+ \\[点击这里\\]\\[zh-cn-release-log\\]查看完整的版本历史日志\\.#当前最新的版本为 ${tag} [点击这里][zh-cn-release-log]查看完整的版本历史日志.#g" "${file}"
-		;;
-	esac
+    case "${language}" in
+        en)
+            status="Latest stable release: [${tag}](${release_url})."
+            ;;
+        zh)
+            status="最新稳定版本：[${tag}](${release_url})。"
+            ;;
+        *)
+            echo "Unsupported README language: ${language}" >&2
+            return 1
+            ;;
+    esac
+
+    STATUS_CONTENT="${status}" python3 -c '
+import os
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+content = path.read_text(encoding="utf-8")
+start = "<!-- NO0BMATERIAL3_RELEASE_STATUS_START -->"
+end = "<!-- NO0BMATERIAL3_RELEASE_STATUS_END -->"
+
+if content.count(start) != 1 or content.count(end) != 1:
+    raise SystemExit("Expected exactly one pair of release status markers")
+
+begin = content.index(start)
+finish = content.index(end)
+
+if finish < begin + len(start):
+    raise SystemExit("Release status marker order is invalid")
+
+replacement = start + "\n" + os.environ["STATUS_CONTENT"] + "\n" + end
+updated = content[:begin] + replacement + content[finish + len(end):]
+path.write_text(updated, encoding="utf-8")
+' "${file}"
 }
 
 upsert_section() {
@@ -63,8 +92,8 @@ upsert_section() {
 	' "${file}"
 }
 
-sed -i -E "s/^(PKG_VERSION):=.*/\\1:=${version}/" Makefile compat/luci-app-argon-config/Makefile
-sed -i -E "s/^(PKG_RELEASE):=.*/\\1:=${pkg_release}/" Makefile compat/luci-app-argon-config/Makefile
+sed -i -E "s/^(PKG_VERSION):=.*/\\1:=${version}/" Makefile
+sed -i -E "s/^(PKG_RELEASE):=.*/\\1:=${pkg_release}/" Makefile
 
 update_readme "README.md" "en"
 update_readme "README_ZH.md" "zh"

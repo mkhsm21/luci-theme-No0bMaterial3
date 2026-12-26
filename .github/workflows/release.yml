@@ -180,8 +180,6 @@ jobs:
         env:
           RELEASE_VERSION: ${{ matrix.package_format == 'apk' && needs.metadata.outputs.apk_version || needs.metadata.outputs.ipk_version }}
           PACKAGE_RELEASE: ${{ needs.metadata.outputs.package_release }}
-          ARGON_UPDATE_PRIMARY_URL: ${{ vars.ARGON_UPDATE_PRIMARY_URL }}
-          ARGON_UPDATE_FALLBACK_URL: ${{ vars.ARGON_UPDATE_FALLBACK_URL }}
         run: |
           mkdir -p sdk/package
 
@@ -189,21 +187,10 @@ jobs:
             --exclude='.git' \
             --exclude='sdk' \
             --exclude='artifacts' \
-            --exclude='/compat' \
             "${GITHUB_WORKSPACE}/" \
-            sdk/package/luci-theme-argon/
+            sdk/package/luci-theme-no0bmaterial3/
 
-          cp -a compat/luci-app-argon-config sdk/package/luci-app-argon-config
-
-          python3 .github/scripts/generate_update_site.py sources \
-            --primary "$ARGON_UPDATE_PRIMARY_URL" \
-            --fallback "${ARGON_UPDATE_FALLBACK_URL:-https://jerrykuku.github.io/luci-theme-argon/updates/stable.json}" \
-            --output sdk/package/luci-theme-argon/root/usr/share/argon/update-sources.json
-
-          for makefile in \
-            sdk/package/luci-theme-argon/Makefile \
-            sdk/package/luci-app-argon-config/Makefile
-          do
+          for makefile in sdk/package/luci-theme-no0bmaterial3/Makefile; do
             sed -i -E "s/^(PKG_VERSION):=.*/\1:=${RELEASE_VERSION}/" "${makefile}"
             sed -i -E "s/^(PKG_RELEASE):=.*/\1:=${PACKAGE_RELEASE}/" "${makefile}"
           done
@@ -216,8 +203,7 @@ jobs:
           CONFIG_ALL_KMODS=n
           CONFIG_ALL=n
           CONFIG_AUTOREMOVE=n
-          CONFIG_PACKAGE_luci-theme-argon=m
-          CONFIG_PACKAGE_luci-app-argon-config=m
+          CONFIG_PACKAGE_luci-theme-no0bmaterial3=m
           EOF
 
           sed -i 's/^[[:space:]]*//' .config
@@ -229,17 +215,17 @@ jobs:
           luci_mk = Path('feeds/luci/luci.mk').read_text()
           supported = set(re.findall(r'^LUCI_LANG\.([A-Za-z0-9_]+)=', luci_mk, re.M))
           aliases = dict(re.findall(r'^LUCI_LC_ALIAS\.([A-Za-z0-9_]+)=(\S+)', luci_mk, re.M))
-          languages = sorted({po.parent.name for po in Path('package/luci-theme-argon/po').glob('*/*.po')})
+          languages = sorted({po.parent.name for po in Path('package/luci-theme-no0bmaterial3/po').glob('*/*.po')})
 
           if not languages:
-              raise SystemExit('::error::No Argon configuration translations found.')
+              raise SystemExit('::error::No No0bMaterial3 translations found.')
           unsupported = set(languages) - supported
           if unsupported:
               raise SystemExit(f'::error::Unsupported translation directories: {", ".join(sorted(unsupported))}')
 
-          with Path('.config').open('a') as config, Path('../argon-config-i18n-packages.txt').open('w') as manifest:
+          with Path('.config').open('a') as config, Path('../no0bmaterial3-i18n-packages.txt').open('w') as manifest:
               for language in languages:
-                  package = f'luci-i18n-argon-config-{aliases.get(language, language)}'
+                  package = f'luci-i18n-no0bmaterial3-{aliases.get(language, language)}'
                   config.write(f'CONFIG_LUCI_LANG_{language}=y\nCONFIG_PACKAGE_{package}=m\n')
                   manifest.write(f'{package}\n')
                   print(f'Enable translation: {language} -> {package}')
@@ -252,14 +238,13 @@ jobs:
               echo "::error::Translation package was not enabled by defconfig: ${package}"
               exit 1
             fi
-          done < ../argon-config-i18n-packages.txt
+          done < ../no0bmaterial3-i18n-packages.txt
 
       - name: Compile packages
         working-directory: sdk
         run: |
-          make package/luci-theme-argon/clean package/luci-app-argon-config/clean
-          make package/luci-theme-argon/compile -j"$(nproc)" V=s
-          make package/luci-app-argon-config/compile -j"$(nproc)" V=s
+          make package/luci-theme-no0bmaterial3/clean
+          make package/luci-theme-no0bmaterial3/compile -j"$(nproc)" V=s
 
       - name: Collect packages
         env:
@@ -269,27 +254,23 @@ jobs:
 
           if [ "${PACKAGE_FORMAT}" = "apk" ]; then
             find sdk/bin/packages -type f \
-              \( -name "luci-theme-argon-*.apk" \
-              -o -name "luci-app-argon-config-*.apk" \
-              -o -name "luci-i18n-argon-config-*.apk" \) \
+              \( -name "luci-theme-no0bmaterial3-*.apk" \
+              -o -name "luci-i18n-no0bmaterial3-*.apk" \) \
               -exec cp -v {} "artifacts/${PACKAGE_FORMAT}/" \;
 
-            theme_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-theme-argon-*.apk" | wc -l)"
-            config_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-app-argon-config-*.apk" | wc -l)"
+            theme_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-theme-no0bmaterial3-*.apk" | wc -l)"
           else
             find sdk/bin/packages -type f \
-              \( -name "luci-theme-argon_*.ipk" \
-              -o -name "luci-app-argon-config_*.ipk" \
-              -o -name "luci-i18n-argon-config-*.ipk" \) \
+              \( -name "luci-theme-no0bmaterial3_*.ipk" \
+              -o -name "luci-i18n-no0bmaterial3-*.ipk" \) \
               -exec cp -v {} "artifacts/${PACKAGE_FORMAT}/" \;
 
-            theme_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-theme-argon_*.ipk" | wc -l)"
-            config_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-app-argon-config_*.ipk" | wc -l)"
+            theme_count="$(find "artifacts/${PACKAGE_FORMAT}" -maxdepth 1 -type f -name "luci-theme-no0bmaterial3_*.ipk" | wc -l)"
           fi
 
           missing_packages=0
-          if [ "${theme_count}" -lt 1 ] || [ "${config_count}" -lt 1 ]; then
-            echo "::error::Missing expected packages for ${PACKAGE_FORMAT} (theme=${theme_count}, config=${config_count})."
+          if [ "${theme_count}" -lt 1 ]; then
+            echo "::error::Missing No0bMaterial3 theme package for ${PACKAGE_FORMAT} (theme=${theme_count})."
             missing_packages=1
           fi
 
@@ -304,7 +285,7 @@ jobs:
               echo "::error::Missing translation package for ${PACKAGE_FORMAT}: ${package}"
               missing_packages=1
             fi
-          done < argon-config-i18n-packages.txt
+          done < no0bmaterial3-i18n-packages.txt
 
           if [ "${missing_packages}" -ne 0 ]; then
             find sdk/bin/packages -maxdepth 3 -type f | sort
@@ -315,7 +296,7 @@ jobs:
       - name: Verify APK keeps the downloader on fresh installs and upgrades
         if: matrix.package_format == 'apk'
         run: |
-          sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-argon-*.apk |
+          sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-no0bmaterial3-*.apk |
             python3 -c '
           import json, sys
           missing = {"uclient-fetch", "wget-ssl"}.difference(json.load(sys.stdin)["info"]["depends"])
@@ -331,7 +312,7 @@ jobs:
           python3 .github/scripts/check_translation_versions.py \
             --format "${PACKAGE_FORMAT}" \
             --directory "artifacts/${PACKAGE_FORMAT}" \
-            --manifest argon-config-i18n-packages.txt \
+            --manifest no0bmaterial3-i18n-packages.txt \
             --expected-version "${EXPECTED_VERSION}" \
             --apk-tool "${GITHUB_WORKSPACE}/sdk/staging_dir/host/bin/apk"
 
@@ -369,18 +350,6 @@ jobs:
           fail_on_unmatched_files: true
           files: release-assets/*
 
-  update-feeds:
-    name: Publish stable update feeds
-    needs: [release, metadata]
-    if: needs.metadata.outputs.prerelease == 'false' && vars.ARGON_UPDATES_ENABLED == 'true'
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/publish_updates.yml
-    with:
-      tag: ${{ github.ref_name }}
-    secrets: inherit
 
   sync-docs:
     name: Sync release docs
@@ -406,13 +375,13 @@ jobs:
         env:
           DOCS_BRANCH: ${{ needs.metadata.outputs.docs_branch }}
         run: |
-          if git diff --quiet -- Makefile compat/luci-app-argon-config/Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md; then
+          if git diff --quiet -- Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md; then
             echo "No documentation updates to commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Makefile compat/luci-app-argon-config/Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md
+          git add Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md
           git commit -m "docs: sync release notes for ${GITHUB_REF_NAME}"
           git push origin "HEAD:${DOCS_BRANCH}"

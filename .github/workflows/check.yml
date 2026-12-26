@@ -27,16 +27,16 @@ jobs:
 
       - name: Build Ucode matching OpenWrt 25.12
         run: |
-          mkdir -p "$RUNNER_TEMP/argon-ucode"
-          git -C "$RUNNER_TEMP/argon-ucode" init
-          git -C "$RUNNER_TEMP/argon-ucode" remote add origin https://github.com/jow-/ucode.git
+          mkdir -p "$RUNNER_TEMP/no0bmaterial3-ucode"
+          git -C "$RUNNER_TEMP/no0bmaterial3-ucode" init
+          git -C "$RUNNER_TEMP/no0bmaterial3-ucode" remote add origin https://github.com/jow-/ucode.git
           # OpenWrt 25.12.5 runtime: ucode 2026-01-16.
-          git -C "$RUNNER_TEMP/argon-ucode" fetch --depth 1 origin 85922056ef7abeace3cca3ab28bc1ac2d88e31b1
-          git -C "$RUNNER_TEMP/argon-ucode" checkout FETCH_HEAD
-          cmake -S "$RUNNER_TEMP/argon-ucode" -B "$RUNNER_TEMP/argon-ucode/build" \
+          git -C "$RUNNER_TEMP/no0bmaterial3-ucode" fetch --depth 1 origin 85922056ef7abeace3cca3ab28bc1ac2d88e31b1
+          git -C "$RUNNER_TEMP/no0bmaterial3-ucode" checkout FETCH_HEAD
+          cmake -S "$RUNNER_TEMP/no0bmaterial3-ucode" -B "$RUNNER_TEMP/no0bmaterial3-ucode/build" \
             -DUBUS_SUPPORT=OFF -DUCI_SUPPORT=OFF -DULOOP_SUPPORT=OFF -DFFI_SUPPORT=OFF
-          cmake --build "$RUNNER_TEMP/argon-ucode/build" --target ucode fs_lib math_lib -j2
+          cmake --build "$RUNNER_TEMP/no0bmaterial3-ucode/build" --target ucode fs_lib math_lib -j2
 
       - name: Check templates, scripts, styles, and behavior
         run: |
-          UCODE_BIN="$RUNNER_TEMP/argon-ucode/build/ucode" sh .github/scripts/check_theme.sh
+          UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode/build/ucode" sh .github/scripts/check_theme.sh

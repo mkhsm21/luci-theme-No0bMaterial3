@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const source = fs.readFileSync(process.env.ARGON_GRAPH_SOURCE || path.join(__dirname, '../htdocs/luci-static/resources/argon-graphs.js'), 'utf8');
+const source = fs.readFileSync(process.env.ARGON_GRAPH_SOURCE || path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3-graphs.js'), 'utf8');
 
 function fixture(connections = null) {
  const state = { dirty: false, flushes: 0, graphs: [], frames: [] };

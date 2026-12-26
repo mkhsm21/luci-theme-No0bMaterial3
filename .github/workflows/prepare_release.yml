@@ -91,14 +91,14 @@ jobs:
         env:
           RELEASE_BRANCH: ${{ inputs.branch }}
         run: |
-          if git diff --quiet -- Makefile compat/luci-app-argon-config/Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md; then
+          if git diff --quiet -- Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md; then
             echo "::error::No release metadata changes were generated."
             exit 1
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Makefile compat/luci-app-argon-config/Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md
+          git add Makefile README.md README_ZH.md RELEASE.md RELEASE_ZH.md
           git commit -m "release: ${{ steps.version.outputs.tag }}"
           git tag -a "${{ steps.version.outputs.tag }}" -m "${{ steps.version.outputs.tag }}"
           git push origin "HEAD:${RELEASE_BRANCH}"

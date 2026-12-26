@@ -1,55 +1,57 @@
 #
 # Copyright (C) 2008-2019 Jerrykuku
 #
-# This is free software, licensed under the Apache License, Version 2.0 .
+# This is free software, licensed under the Apache License, Version 2.0.
 #
 
 include $(TOPDIR)/rules.mk
 
-LUCI_TITLE:=Argon Theme
-# Older SDKs require the coreutils parent menu to enable coreutils-timeout.
-# apk can purge its current wget provider before downloading its replacement
-# (#761). Keep uclient-fetch on fresh installs and wget-ssl on upgrades.
-LUCI_DEPENDS:=+luci-base +USE_APK:uclient-fetch +wget-ssl +ca-bundle +jsonfilter +ucode-mod-math +flock +coreutils +coreutils-timeout
-# Keep existing translation package names and the argon-config message domain.
-LUCI_BASENAME:=argon-config
-PKG_VERSION:=3.2.3
-PKG_RELEASE:=20261222
+# Explicit package identity: do not derive package name from CURDIR.
+LUCI_NAME:=luci-theme-no0bmaterial3
+LUCI_TYPE:=theme
+LUCI_TITLE:=No0bMaterial3 Theme
+LUCI_URL:=https://github.com/mkhsm21/luci-theme-No0bMaterial3
+LUCI_BASENAME:=no0bmaterial3
+PKG_NAME:=luci-theme-no0bmaterial3
+
+# Runtime dependencies:
+# - jshn: JSON support for RPC services
+# - downloader and CA bundle: optional online wallpaper service
+# - jsonfilter: API response parsing
+# - math: dynamic Oklab palette
+# - flock/timeout: wallpaper worker synchronization and limits
+# - coreutils parent: compatibility with older SDK package menus
+LUCI_DEPENDS:=\
+	+luci-base \
+	+jshn \
+	+USE_APK:uclient-fetch \
+	+wget-ssl \
+	+ca-bundle \
+	+jsonfilter \
+	+ucode-mod-math \
+	+flock \
+	+coreutils \
+	+coreutils-timeout
+
+PKG_VERSION:=0.1.1
+PKG_RELEASE:=8
 PKG_LICENSE:=Apache-2.0 MIT
 
-# LuCI derives translations independently of the theme version. Keep release
-# builds deterministic even when the package directory has no Git history.
+# Keep translation package versions deterministic.
 ifneq ($(CONFIG_USE_APK),)
 PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
 else
-# The v3.0.0 IPKs shipped as "unknown", which sorts above numeric versions.
-# Keep this prefix for future IPK translations so a normal install upgrades it.
+# Retain the version prefix for opkg translation package upgrades.
 PKG_PO_VERSION:=v$(PKG_VERSION)
 endif
 
+# Ship template source for stable and snapshot runtimes.
 CONFIG_LUCI_CSSTIDY:=
-# Ship template source across stable and snapshot runtimes. Precompiled
-# bytecode would require the SDK's ucode format (see issue #715).
-# Disable this package's build step as well, avoiding LuCI's opt-out warning.
 CONFIG_LUCI_UTMIN:=
 LUCI_MINIFY_UT:=0
 
-define Package/luci-theme-argon/conffiles
-/etc/config/argon
-endef
-
-# Some firmware builds bundle translations into the theme instead of separate
-# language packages. Preserve them even when an older updater installs us alone.
-define Package/luci-theme-argon/preinst
-#!/bin/sh
-root="$${IPKG_INSTROOT}"
-for catalog in "$$root"/usr/lib/lua/luci/i18n/argon-config.*.lmo "$$root"/usr/lib/lua/luci/i18n/argon.*.lmo; do
-	[ -f "$$catalog" ] && [ ! -L "$$catalog" ] || continue
-	umask 077
-	mkdir -p "$$root/etc/argon-config-migration/i18n" || exit 1
-	cp -p "$$catalog" "$$root/etc/argon-config-migration/i18n/$${catalog##*/}" || exit 1
-done
-exit 0
+define Package/luci-theme-no0bmaterial3/conffiles
+/etc/config/no0bmaterial3
 endef
 
 include $(TOPDIR)/feeds/luci/luci.mk

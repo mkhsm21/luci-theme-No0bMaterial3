@@ -9,7 +9,7 @@ const { tmpdir } = require('node:os');
 const test = require('node:test');
 
 const root = path.join(__dirname, '..');
-const menuSource = fs.readFileSync(path.join(root, 'htdocs/luci-static/resources/menu-argon.js'), 'utf8');
+const menuSource = fs.readFileSync(path.join(root, 'htdocs/luci-static/resources/menu-no0bmaterial3.js'), 'utf8');
 
 function element(tag, attrs = {}, children = []) {
 	const node = {
@@ -44,9 +44,9 @@ function loadMenu(dispatchpath, container, icons = '') {
 	return new Function('baseclass', 'ui', 'L', 'E', 'document', '_', 'window', menuSource)(
 		{ extend: value => value },
 		{ menu: { getChildren: node => node.children || [] }, createHandlerFn: (object, name) => object[name].bind(object) },
-		{ env: { dispatchpath }, url: (...parts) => parts.join('/'), media: (...parts) => '/luci-static/argon/' + parts.join('/') },
+		{ env: { dispatchpath }, url: (...parts) => parts.join('/'), media: (...parts) => '/luci-static/no0bmaterial3/' + parts.join('/') },
 		element,
-		{ querySelectorAll: () => [], querySelector: selector => selector == 'meta[name="argon-menu-icons"]'
+		{ querySelectorAll: () => [], querySelector: selector => selector == 'meta[name="no0bmaterial3-menu-icons"]'
 			? (icons === null ? null : { getAttribute: () => icons }) : container },
 		value => value, { matchMedia: () => ({ matches: true }) }
 	);
@@ -135,7 +135,7 @@ function runUcodeSnippet(file, start, end, setup, result, settings = {}, hasConf
 }
 
 const configSetup = `
-import { dark_palette, appearance_modes } from 'luci.argon-palette';
+import { dark_palette, appearance_modes } from 'luci.no0bmaterial3-palette';
 let cfg = { get_first: (packageName, section, key) => settings[key] };
 function access(path) { return hasConfig; }
 `;
@@ -148,7 +148,7 @@ function lstat(path) {
   return { type: settings.types?.[parts[length(parts) - 1]] ?? 'file' };
 }
 `;
-	const catalog = settings => runUcodeSnippet('ucode/template/themes/argon/head.ut',
+	const catalog = settings => runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut',
 		'const icon_dir =', '\n\t%}', setup, 'menu_icons', settings);
 	assert.deepEqual(catalog({ files: ['status.svg', 'custom-menu.svg', 'favicon.png', '../system.svg',
 		'bad name.svg', 'bad".svg', 'folder.svg', 'linked.svg'], types: { 'folder.svg': 'directory', 'linked.svg': 'symlink' } }),
@@ -158,25 +158,25 @@ function lstat(path) {
 const configResult = '{mode, primary, dark_primary, blur_radius, blur_radius_dark, blur_opacity, blur_opacity_dark, bar_color}';
 
 test('shared head uses safe defaults for missing and invalid settings', () => {
-	const empty = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult);
+	const empty = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult);
 	assert.deepEqual(empty, {
-		mode: 'normal', primary: '#5e72e4', dark_primary: '#5a6cc5',
+		mode: 'normal', primary: '#40574B', dark_primary: '#677a6f',
 		blur_radius: '10', blur_radius_dark: '10',
-		blur_opacity: '0.5', blur_opacity_dark: '0.5', bar_color: '#5e72e4'
+		blur_opacity: '0.5', blur_opacity_dark: '0.5', bar_color: '#40574B'
 	});
-	assert.deepEqual(runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {}, false), empty);
-	const invalid = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
+	assert.deepEqual(runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {}, false), empty);
+	const invalid = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
 		primary: 'red;}', blur: '-1', transparency: '2', mode: 'unknown'
 	});
 	assert.deepEqual(invalid, empty);
-	const dark = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
+	const dark = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
 		primary: '#123456', dark_primary: '#abcdef', blur: '0', transparency: '0.7', mode: 'dark'
 	});
 	assert.equal(dark.mode, 'dark');
 	assert.equal(dark.bar_color, '#abcdef');
 	assert.equal(dark.blur_radius, '0');
 	assert.equal(dark.blur_opacity, '0.7');
-	const light = runUcodeSnippet('ucode/template/themes/argon/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
+	const light = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
 		primary: '#123456', mode: 'light'
 	});
 	assert.equal(light.mode, 'light');
@@ -185,7 +185,7 @@ test('shared head uses safe defaults for missing and invalid settings', () => {
 
 test('login layouts allow supported styles and fall back for old or invalid configs', () => {
 	const selected = (value, hasConfig = true) => runUcodeSnippet(
-		'ucode/template/themes/argon/sysauth.ut',
+		'ucode/template/themes/no0bmaterial3/sysauth.ut',
 		"let login_style = 'classic';", '\n\tconst boardinfo',
 		configSetup + '\nlet fs = { access };', 'login_style', { login_style: value }, hasConfig
 	);
@@ -202,51 +202,51 @@ let fs = { lsdir: path => ['photo.jpg', 'my.photo.jpg', 'space name.webp', 'hash
 let http = { urlencode: value => replace(replace(replace(value, ' ', '%20'), '#', '%23'), '?', '%3F') };
 `;
 	const backgrounds = runUcodeSnippet(
-		'ucode/template/themes/argon/login_background.ut',
+		'ucode/template/themes/no0bmaterial3/login_background.ut',
 		'const imageTypes', '\n\tfunction selectLocalBackground',
-		setup, 'fetchMedia("/www/luci-static/argon/background", "/luci-static/argon/background/")'
+		setup, 'fetchMedia("/www/luci-static/no0bmaterial3/background", "/luci-static/no0bmaterial3/background/")'
 	);
 	assert.deepEqual(backgrounds.map(bg => bg.url), [
-		'/luci-static/argon/background/photo.jpg',
-		'/luci-static/argon/background/my.photo.jpg',
-		'/luci-static/argon/background/space%20name.webp',
-		'/luci-static/argon/background/hash%23name.jpg',
-		'/luci-static/argon/background/what%3F.png',
-		'/luci-static/argon/background/VIDEO.MP4'
+		'/luci-static/no0bmaterial3/background/photo.jpg',
+		'/luci-static/no0bmaterial3/background/my.photo.jpg',
+		'/luci-static/no0bmaterial3/background/space%20name.webp',
+		'/luci-static/no0bmaterial3/background/hash%23name.jpg',
+		'/luci-static/no0bmaterial3/background/what%3F.png',
+		'/luci-static/no0bmaterial3/background/VIDEO.MP4'
 	]);
 	assert.deepEqual(backgrounds.map(bg => bg.type), ['jpg', 'jpg', 'webp', 'jpg', 'png', 'mp4']);
 });
 
 test('online wallpaper URLs require HTTPS and fall back locally', () => {
 	const setup = `
-let media = "/luci-static/argon";
+let media = "/luci-static/no0bmaterial3";
 let fs = { access: path => true };
 let cfg = { get_first: (packageName, section, key) => key == 'online_wallpaper' ? 'bing' : null };
 let ubus = { call: (object, method) => ({ url: settings.url }) };
 let videoTypes = " mp4 webm ";
 function fetchMedia() {
   if (settings.empty) return [];
-  if (settings.video) return [{ type: 'mp4', url: '/luci-static/argon/background/local.mp4' }];
-  return [{ type: 'jpg', url: '/luci-static/argon/background/local.jpg' }];
+  if (settings.video) return [{ type: 'mp4', url: '/luci-static/no0bmaterial3/background/local.mp4' }];
+  return [{ type: 'jpg', url: '/luci-static/no0bmaterial3/background/local.jpg' }];
 }
 function randomIndex() { return 0; }
 `;
-	const file = 'ucode/template/themes/argon/login_background.ut';
+	const file = 'ucode/template/themes/no0bmaterial3/login_background.ut';
 	const start = 'function selectLocalBackground';
 	const end = '\n\tconst localBackground';
 	const select = settings => runUcodeSnippet(file, start, end, setup,
-		'onlineBackground() || selectLocalBackground("/luci-static/argon/background/")', settings);
+		'onlineBackground() || selectLocalBackground("/luci-static/no0bmaterial3/background/")', settings);
 	assert.equal(select({ url: 'https://example.com/image.jpg' }).url, 'https://example.com/image.jpg');
 	for (const url of ['http://example.com/image.jpg', 'https://example.com/a b.jpg', 'javascript:alert(1)', 'https://example.com/"bad'])
-		assert.equal(select({ url }).url, '/luci-static/argon/background/local.jpg');
-	assert.equal(select({ url: '', empty: true }).url, '/luci-static/argon/img/bg1.webp');
+		assert.equal(select({ url }).url, '/luci-static/no0bmaterial3/background/local.jpg');
+	assert.equal(select({ url: '', empty: true }).url, '/luci-static/no0bmaterial3/img/bg1.webp');
 	assert.deepEqual(select({ url: '', video: true }), {
-		url: '/luci-static/argon/background/local.mp4', mime: 'video/mp4'
+		url: '/luci-static/no0bmaterial3/background/local.mp4', mime: 'video/mp4'
 	});
 });
 
 test('authentication fields preserve numeric length limits and escape attributes', () => {
-	const source = fs.readFileSync(path.join(root, 'ucode/template/themes/argon/login_form.ut'), 'utf8');
+	const source = fs.readFileSync(path.join(root, 'ucode/template/themes/no0bmaterial3/login_form.ut'), 'utf8');
 	const first = source.indexOf('{%- if (auth_fields): %}');
 	const last = source.indexOf('{%- if (auth_html): %}', first);
 	assert.ok(first >= 0 && last > first);
@@ -279,7 +279,7 @@ function entityencode(value, attribute) {
 });
 
 test('Unsplash falls back on missing key or failed fetch', () => {
-	const source = fs.readFileSync(path.join(root, 'root/usr/libexec/rpcd/luci.argon_wallpaper'), 'utf8');
+	const source = fs.readFileSync(path.join(root, 'root/usr/libexec/rpcd/luci.no0bmaterial3_wallpaper'), 'utf8');
 	const imports = '. /lib/functions.sh\n. /usr/share/libubox/jshn.sh';
 	assert.ok(source.includes(imports));
 	const stub = `
@@ -307,8 +307,8 @@ jsonfilter() { return 1; }
 		writeFileSync(cache, 'https://example.com/old.jpg\n');
 		writeFileSync(script, source.replace(imports, stub)
 			.replace('WGET=/usr/libexec/wget-ssl', `WGET="${downloader}"`)
-			.replace('CACHE="/var/run/argon_${WEB_PIC_SRC}.url"', 'CACHE="$TEST_CACHE"')
-			.replace('WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
+			.replace('CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"', 'CACHE="$TEST_CACHE"')
+			.replace('WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
 		for (const wallpaper of ['unsplash', 'unsplash_123']) {
 			const output = execFileSync('sh', [script, 'call', 'get_url'], {
 				input: '{}\n', encoding: 'utf8',
@@ -332,14 +332,14 @@ jsonfilter() { return 1; }
 test('custom branding accepts only published assets and safely falls back', () => {
 	const dir = mkdtempSync(path.join(tmpdir(), 'argon-branding-test-'));
 	const assets = path.join(dir, 'branding');
-	const module = path.join(dir, 'luci', 'argon-branding.uc');
+	const module = path.join(dir, 'luci', 'no0bmaterial3-branding.uc');
 	fs.mkdirSync(path.dirname(module));
-	const source = fs.readFileSync(path.join(root, 'root/usr/share/ucode/luci/argon-branding.uc'), 'utf8');
-	writeFileSync(module, source.replace('/www/luci-static/argon/branding/', assets + '/'));
+	const source = fs.readFileSync(path.join(root, 'root/usr/share/ucode/luci/no0bmaterial3-branding.uc'), 'utf8');
+	writeFileSync(module, source.replace('/www/luci-static/no0bmaterial3/branding/', assets + '/'));
 	const ucode = process.env.UCODE_BIN || 'ucode';
 	const args = ['-L', path.join(path.dirname(ucode), '*.so'), '-L', path.join(dir, '*.uc')];
 	const read = () => JSON.parse(execFileSync(ucode, [...args, '-e',
-		"import { get_branding } from 'luci.argon-branding'; print(sprintf('%J', get_branding()));"
+		"import { get_branding } from 'luci.no0bmaterial3-branding'; print(sprintf('%J', get_branding()));"
 	], { encoding: 'utf8' }));
 	const image = 'image-' + 'a'.repeat(64) + '.png';
 	const manifest = image.replace('.png', '.webmanifest');
@@ -373,10 +373,10 @@ test('custom branding accepts only published assets and safely falls back', () =
 
 test('custom head icons replace every default candidate and restore as a group', () => {
 	const dir = mkdtempSync(path.join(tmpdir(), 'argon-head-test-'));
-	const source = fs.readFileSync(path.join(root, 'ucode/template/themes/argon/head_meta.ut'), 'utf8')
-		.replace("import { get_branding } from 'luci.argon-branding';", 'function get_branding() { return fixture; }');
+	const source = fs.readFileSync(path.join(root, 'ucode/template/themes/no0bmaterial3/head_meta.ut'), 'utf8')
+		.replace("import { get_branding } from 'luci.no0bmaterial3-branding';", 'function get_branding() { return fixture; }');
 	const file = path.join(dir, 'head.ut');
-	writeFileSync(file, '{% let media="/luci-static/argon"; let hostname="Router"; let node={}; let bar_color="#123456"; %}' + source);
+	writeFileSync(file, '{% let media="/luci-static/no0bmaterial3"; let hostname="Router"; let node={}; let bar_color="#123456"; %}' + source);
 	const render = fixture => execFileSync(process.env.UCODE_BIN || 'ucode', ['-T,', '-Dfixture=' + JSON.stringify(fixture), file], { encoding: 'utf8' });
 	try {
 		const defaults = render({});
@@ -384,8 +384,8 @@ test('custom head icons replace every default candidate and restore as a group',
 		assert.match(defaults, /apple-icon-144x144\.png/);
 		assert.match(defaults, /icon\/manifest\.json/);
 		const custom = render({ favicon: 'custom.png', manifest: 'custom.webmanifest' });
-		assert.match(custom, /rel="icon" type="image\/png" href="\/luci-static\/argon\/branding\/custom.png"/);
-		assert.match(custom, /rel="apple-touch-icon" href="\/luci-static\/argon\/branding\/custom.png"/);
+		assert.match(custom, /rel="icon" type="image\/png" href="\/luci-static\/no0bmaterial3\/branding\/custom.png"/);
+		assert.match(custom, /rel="apple-touch-icon" href="\/luci-static\/no0bmaterial3\/branding\/custom.png"/);
 		assert.match(custom, /branding\/custom.webmanifest/);
 		assert.doesNotMatch(custom, /favicon\.ico|icon\/favicon|icon\/android|icon\/apple|icon\/manifest/);
 		assert.equal(render({ logo: 'custom.png' }), defaults);

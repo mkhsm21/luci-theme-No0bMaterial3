@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/argon-appearance.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3-appearance.js'), 'utf8');
 
 function fixture(options = {}) {
  const state = { persisted: 'normal', writable: true, calls: [], notifications: [], saved: [], frames: new Map(), ...options };
@@ -19,7 +19,7 @@ function fixture(options = {}) {
  const document = Object.assign(new EventTarget(), { documentElement: html, getElementById: () => root, querySelectorAll: () => [] });
  const window = Object.assign(new EventTarget(), { matchMedia: () => state.preference });
  state.preference = Object.assign(new EventTarget(), { matches: false });
- window.addEventListener('argon-appearance-saved', e => state.saved.push(e.detail.mode));
+ window.addEventListener('no0bmaterial3-appearance-saved', e => state.saved.push(e.detail.mode));
  const rpc = { declare: spec => async (...args) => {
   assert.equal(spec.raise, true); state.calls.push([spec.method, ...args]);
   if (spec.method === 'access') return state.writable;
