@@ -18,8 +18,8 @@ jobs:
         include:
           - openwrt_release: '24.10.8'
             ucode_commit: '3f64c8089bf3ea4847c96b91df09fbfcaec19e1d'
-          - openwrt_release: '25.12.5'
-            ucode_commit: '85922056ef7abeace3cca3ab28bc1ac2d88e31b1'
+          - openwrt_release: '25.12.7'
+            ucode_commit: 'b885dd0fe1e974551fb1233ca5f3aa74d80b74d9'
     steps:
       - uses: actions/checkout@v7
 
