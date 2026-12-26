@@ -1,0 +1,191 @@
+name: Build packages
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.package_format }} for OpenWrt ${{ matrix.openwrt_release }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package_format: ipk
+            openwrt_release: '24.10.8'
+            sdk_base_url: https://downloads.openwrt.org/releases/24.10.8/targets/x86/64
+            sdk_pattern: openwrt-sdk-24.10.8-x86-64_.*Linux-x86_64.tar.zst
+          - package_format: apk
+            openwrt_release: '25.12.7'
+            sdk_base_url: https://downloads.openwrt.org/releases/25.12.7/targets/x86/64
+            sdk_pattern: openwrt-sdk-25.12.7-x86-64_.*Linux-x86_64.tar.zst
+
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential bison clang curl file flex g++ g++-multilib \
+            gawk gcc-multilib gettext git libncurses-dev libssl-dev \
+            python3 python3-setuptools python3-venv rsync unzip wget \
+            xz-utils zstd zlib1g-dev
+
+      - name: Resolve SDK metadata
+        id: sdk
+        env:
+          SDK_BASE_URL: ${{ matrix.sdk_base_url }}
+          SDK_PATTERN: ${{ matrix.sdk_pattern }}
+        run: |
+          checksums="$(mktemp)"
+          trap 'rm -f "$checksums"' EXIT
+          curl --http1.1 -fsSL --retry 5 --retry-all-errors \
+            --connect-timeout 30 --max-time 120 \
+            "$SDK_BASE_URL/sha256sums" -o "$checksums"
+
+          sdk_line="$(grep -E "[[:space:]]+\\*?$SDK_PATTERN$" "$checksums" | head -n 1)"
+          if [ -z "$sdk_line" ]; then
+            echo "::error::SDK archive not found: $SDK_PATTERN"
+            exit 1
+          fi
+
+          sdk_sha256="$(printf '%s\n' "$sdk_line" | awk '{print $1}')"
+          sdk_file="$(printf '%s\n' "$sdk_line" | awk '{print $2}' | sed 's/^\\*//')"
+          echo "sdk_file=$sdk_file" >> "$GITHUB_OUTPUT"
+          echo "sdk_sha256=$sdk_sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Download and verify SDK
+        env:
+          SDK_BASE_URL: ${{ matrix.sdk_base_url }}
+          SDK_FILE: ${{ steps.sdk.outputs.sdk_file }}
+          SDK_SHA256: ${{ steps.sdk.outputs.sdk_sha256 }}
+        run: |
+          mkdir -p .cache/openwrt-sdk sdk
+          archive=".cache/openwrt-sdk/$SDK_FILE"
+          partial="$archive.part"
+          trap 'rm -f "$partial"' EXIT
+
+          curl --http1.1 -fL --retry 5 --retry-all-errors \
+            --connect-timeout 30 --max-time 1800 \
+            "$SDK_BASE_URL/$SDK_FILE" -o "$partial"
+          printf '%s  %s\n' "$SDK_SHA256" "$partial" | sha256sum -c -
+          mv "$partial" "$archive"
+          tar --zstd -xf "$archive" -C sdk --strip-components=1
+
+      - name: Prepare OpenWrt feeds
+        working-directory: sdk
+        run: |
+          cp feeds.conf.default feeds.conf
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Prepare No0bMaterial3 package source
+        run: |
+          mkdir -p sdk/package
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='sdk' \
+            --exclude='artifacts' \
+            "$GITHUB_WORKSPACE/" \
+            sdk/package/luci-theme-no0bmaterial3/
+
+      - name: Configure theme and translation packages
+        working-directory: sdk
+        run: |
+          cat > .config <<'EOF'
+          CONFIG_ALL_NONSHARED=n
+          CONFIG_ALL_KMODS=n
+          CONFIG_ALL=n
+          CONFIG_AUTOREMOVE=n
+          CONFIG_PACKAGE_luci-theme-no0bmaterial3=m
+          EOF
+          sed -i 's/^[[:space:]]*//' .config
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          luci_mk = Path('feeds/luci/luci.mk').read_text()
+          supported = set(re.findall(r'^LUCI_LANG\\.([A-Za-z0-9_]+)=', luci_mk, re.M))
+          aliases = dict(re.findall(r'^LUCI_LC_ALIAS\\.([A-Za-z0-9_]+)=(\\S+)', luci_mk, re.M))
+          languages = sorted({po.parent.name for po in Path('package/luci-theme-no0bmaterial3/po').glob('*/*.po')})
+          if not languages:
+              raise SystemExit('::error::No No0bMaterial3 translation catalogs found.')
+          unsupported = set(languages) - supported
+          if unsupported:
+              raise SystemExit('::error::Unsupported language directories: ' + ', '.join(sorted(unsupported)))
+
+          with Path('.config').open('a') as config, Path('../no0bmaterial3-i18n-packages.txt').open('w') as manifest:
+              for language in languages:
+                  package = f'luci-i18n-no0bmaterial3-{aliases.get(language, language)}'
+                  config.write(f'CONFIG_LUCI_LANG_{language}=y\\nCONFIG_PACKAGE_{package}=m\\n')
+                  manifest.write(package + '\\n')
+                  print(f'Enable translation: {language} -> {package}')
+          PY
+
+          make defconfig
+          while IFS= read -r package; do
+            grep -Fxq "CONFIG_PACKAGE_$package=m" .config || {
+              echo "::error::Translation package not enabled: $package"
+              exit 1
+            }
+          done < ../no0bmaterial3-i18n-packages.txt
+
+      - name: Compile theme and translation packages
+        working-directory: sdk
+        run: |
+          make package/luci-theme-no0bmaterial3/clean
+          make package/luci-theme-no0bmaterial3/compile -j"$(nproc)" V=s
+
+      - name: Verify built package set
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          mkdir -p "artifacts/$PACKAGE_FORMAT"
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            find sdk/bin/packages -type f \
+              \( -name 'luci-theme-no0bmaterial3-*.apk' -o -name 'luci-i18n-no0bmaterial3-*.apk' \) \
+              -exec cp -v {} "artifacts/$PACKAGE_FORMAT/" \;
+            theme_count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name 'luci-theme-no0bmaterial3-*.apk' | wc -l)"
+          else
+            find sdk/bin/packages -type f \
+              \( -name 'luci-theme-no0bmaterial3_*.ipk' -o -name 'luci-i18n-no0bmaterial3-*.ipk' \) \
+              -exec cp -v {} "artifacts/$PACKAGE_FORMAT/" \;
+            theme_count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name 'luci-theme-no0bmaterial3_*.ipk' | wc -l)"
+          fi
+
+          test "$theme_count" -ge 1 || {
+            echo "::error::No No0bMaterial3 theme package was built."
+            exit 1
+          }
+
+          while IFS= read -r package; do
+            if [ "$PACKAGE_FORMAT" = apk ]; then pattern="$package-*.apk"; else pattern="$package_*.ipk"; fi
+            find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name "$pattern" -print -quit | grep -q . || {
+              echo "::error::Missing translation package: $package"
+              exit 1
+            }
+          done < sdk/no0bmaterial3-i18n-packages.txt
+
+          (cd "artifacts/$PACKAGE_FORMAT" && sha256sum * > SHA256SUMS)
+          echo "Built package files:"
+          find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -printf '%f\\n' | sort
+
+      - name: Upload package build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: no0bmaterial3-${{ matrix.package_format }}-openwrt-${{ matrix.openwrt_release }}
+          path: artifacts/${{ matrix.package_format }}/*
+          if-no-files-found: error
+          retention-days: 14
