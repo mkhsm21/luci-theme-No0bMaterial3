@@ -171,9 +171,14 @@ jobs:
           }
 
           while IFS= read -r package; do
-            if [ "$PACKAGE_FORMAT" = apk ]; then pattern="$package-*.apk"; else pattern="$package_*.ipk"; fi
-            find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name "$pattern" -print -quit | grep -q . || {
-              echo "::error::Missing translation package: $package"
+            if [ "$PACKAGE_FORMAT" = apk ]; then
+              pattern="${package}-*.apk"
+            else
+              pattern="${package}_*.ipk"
+            fi
+            count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name "$pattern" | wc -l)"
+            test "$count" -eq 1 || {
+              echo "::error::Expected exactly one $PACKAGE_FORMAT translation package for $package; found $count"
               exit 1
             }
           done < no0bmaterial3-i18n-packages.txt
@@ -181,6 +186,78 @@ jobs:
           (cd "artifacts/$PACKAGE_FORMAT" && sha256sum * > SHA256SUMS)
           echo "Built package files:"
           find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -printf '%f\n' | sort
+
+      - name: Verify main theme package identity and dependencies
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          PKG_VERSION="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
+          PKG_RELEASE="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
+          EXPECTED_VERSION="${PKG_VERSION}-r${PKG_RELEASE}"
+
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-no0bmaterial3-*.apk |
+              python3 -c '
+          import json, sys
+          info = json.load(sys.stdin)["info"]
+          required = {"uclient-fetch", "wget-ssl"}
+          missing = required.difference(info.get("depends", []))
+          if info.get("name") != "luci-theme-no0bmaterial3":
+              sys.exit("::error::Unexpected APK theme package name: " + str(info.get("name")))
+          if info.get("version") != sys.argv[1]:
+              sys.exit("::error::Unexpected APK theme version: " + str(info.get("version")))
+          if missing:
+              sys.exit("::error::Missing APK theme dependencies: " + ", ".join(sorted(missing)))
+          print("Verified APK theme identity, version and downloader dependencies.")
+          ' "$EXPECTED_VERSION"
+          else
+            python3 - artifacts/ipk/luci-theme-no0bmaterial3_*.ipk "$EXPECTED_VERSION" <<'PY'
+          import io
+          import sys
+          import tarfile
+
+          path, expected_version = sys.argv[1:]
+          with tarfile.open(path, mode="r:*") as outer:
+              member = next(m for m in outer.getmembers() if m.name.lstrip("./").startswith("control.tar"))
+              control_data = outer.extractfile(member).read()
+          with tarfile.open(fileobj=io.BytesIO(control_data), mode="r:*") as control:
+              member = next(m for m in control.getmembers() if m.name.lstrip("./") == "control")
+              fields = {}
+              for line in control.extractfile(member).read().decode().splitlines():
+                  if line and not line[0].isspace() and ":" in line:
+                      key, value = line.split(":", 1)
+                      fields[key] = value.strip()
+          if fields.get("Package") != "luci-theme-no0bmaterial3":
+              raise SystemExit("::error::Unexpected IPK theme package name: " + str(fields.get("Package")))
+          if fields.get("Version") != expected_version:
+              raise SystemExit("::error::Unexpected IPK theme version: " + str(fields.get("Version")))
+          required = {"luci-base", "jshn", "wget-ssl", "ca-bundle", "jsonfilter",
+                      "ucode-mod-math", "flock", "coreutils", "coreutils-timeout"}
+          actual = set(fields.get("Depends", "").split(", "))
+          missing = required - actual
+          if missing:
+              raise SystemExit("::error::Missing IPK theme dependencies: " + ", ".join(sorted(missing)))
+          print("Verified IPK theme identity, version and runtime dependencies.")
+          PY
+          fi
+
+      - name: Verify translation package versions
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          PKG_VERSION="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
+          PKG_RELEASE="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            EXPECTED_VERSION="${PKG_VERSION}-r${PKG_RELEASE}"
+          else
+            EXPECTED_VERSION="v${PKG_VERSION}"
+          fi
+          python3 .github/scripts/check_translation_versions.py \
+            --format "$PACKAGE_FORMAT" \
+            --directory "artifacts/$PACKAGE_FORMAT" \
+            --manifest no0bmaterial3-i18n-packages.txt \
+            --expected-version "$EXPECTED_VERSION" \
+            --apk-tool "$GITHUB_WORKSPACE/sdk/staging_dir/host/bin/apk"
 
       - name: Upload package build artifacts
         uses: actions/upload-artifact@v7
