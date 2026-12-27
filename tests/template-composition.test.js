@@ -226,6 +226,8 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(html, /data-login-style="centered"/);
 		assert.match(html, /\/branding\/custom.png/);
 		assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\.svg"/);
+		assert.match(html, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
+		assert.doesNotMatch(html, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		assert.match(html, /<video loop muted playsinline id="video"/);
 		assert.match(html, /background.webm" type="video\/webm"/);
 		assert.match(html, /prefers-reduced-motion: reduce/);
