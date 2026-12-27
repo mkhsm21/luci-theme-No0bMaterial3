@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   package-build:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'build-packages')
     uses: ./.github/workflows/package-build.yml
 
   check:
