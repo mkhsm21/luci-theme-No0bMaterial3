@@ -1,0 +1,62 @@
+// out: false
+// Scoped compatibility for Nikki's native CBI editor and polled log views.
+// Keep file writes, log polling and service actions owned by the add-on.
+body[data-page^="admin-services-nikki"] {
+  .cbi-value-field textarea,
+  textarea.cbi-input-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-family: var(--md-sys-typescale-technical-font-family);
+    font-size: var(--md-sys-typescale-body-small-font-size);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    tab-size: 2;
+    white-space: pre;
+    overflow: auto;
+    overflow-wrap: normal;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .cbi-value-field textarea:focus-visible,
+  textarea.cbi-input-textarea:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  .cbi-value-field .cbi-dynlist,
+  .cbi-value-field .cbi-dropdown,
+  .cbi-value-field .cbi-input-select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cbi-section-table,
+  .table {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cbi-modal {
+    max-width: min(56rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-nikki"] {
+    .cbi-value-field textarea,
+    textarea.cbi-input-textarea {
+      max-height: 58vh;
+      font-size: .75rem;
+    }
+
+    .cbi-modal {
+      max-width: calc(100vw - 1rem);
+      margin-inline: .5rem;
+    }
+  }
+}
