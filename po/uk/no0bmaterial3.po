@@ -23,10 +23,6 @@ msgstr "0 — прозорий, 1 — непрозорий (рекомендов
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "Колір у форматі HEX (типово: #A1A58A)."
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "Колір у форматі HEX (типово: #40574B)."
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "Дія"
