@@ -24,6 +24,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Native LuCI theme | OpenWrt package Makefile, Ucode theme templates, UCI defaults, menu and RPC registration | Source implementation present |
 | Preserve LuCI behavior | Native LuCI pages and widgets are styled/adapted; no replacement LuCI backend | Source intent present; live functional QA pending |
 | Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles and design-token tests | Source implementation present; full contrast/visual acceptance pending |
+| Typography and font redistribution | System stack uses Roboto/Noto Sans/platform sans-serif fallbacks; no WOFF2 fonts are bundled | Source decision implemented and regression test added; browser typography QA pending |
 | Light, Dark and System modes | Shared theme tokens and appearance RPC/UI | Source implementation and automated tests present |
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer behavior and navigation tests | Source implementation and automated tests present |
@@ -56,6 +57,26 @@ GitHub Actions run `52127197986` verified the latest routine source-check commit
 - Package-build job: skipped by the explicit gate.
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
+
+## 5. Font provenance finding and resolution
+
+The previous candidate bundled Google Sans and TypoGraphica WOFF2 files without
+a repository-level record proving the exact binary source and matching
+redistribution terms. Sharkshock's official licensing page says commercial
+use requires a separate license; the Google Sans source project publishes
+its font under the SIL Open Font License, but the exact former repository
+binary could not be tied to a specific upstream build.
+
+The current audit branch removes both binaries and their `@font-face`
+declarations. It uses the local system stack `Roboto`, `Noto Sans`,
+Microsoft Yahei/WenQuanYi and platform UI sans-serif fallbacks. Technical
+outputs and OpenClash editors use a local monospace stack. This removes
+remote-font dependence and avoids distributing font binaries whose exact
+provenance was not documented.
+
+The change is covered by a regression test and is subject to the source CSS
+rebuild/consistency check in CI. If a bundled font is reintroduced later, add
+its exact upstream version, license text and provenance before packaging.
 
 ## 5. Known work remaining before package build
 
