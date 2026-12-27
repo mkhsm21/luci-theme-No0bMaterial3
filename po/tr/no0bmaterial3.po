@@ -563,3 +563,21 @@ msgstr "geçerli bir HEX renk değeri"
 
 #~ msgid "Try again after %s."
 #~ msgstr "%s sonrasında yeniden deneyin."
+
+msgid "Color palette"
+msgstr "Renk paleti"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Material 3 varsayılan paletini, Antique Celadon'u veya özel bir ana rengi seçin."
+
+msgid "Material 3 Default"
+msgstr "Material 3 Varsayılan"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Özel renk"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "Özel ana renk olarak kullanılacak HEX değeri."

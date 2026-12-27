@@ -563,3 +563,21 @@ msgstr "gültiger HEX-Farbwert"
 
 #~ msgid "Try again after %s."
 #~ msgstr "Versuchen Sie es nach %s erneut."
+
+msgid "Color palette"
+msgstr "Farbpalette"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Wählen Sie die Material-3-Standardpalette, Antique Celadon oder eine benutzerdefinierte Primärfarbe."
+
+msgid "Material 3 Default"
+msgstr "Material 3 Standard"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Benutzerdefinierte Farbe"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "Ein HEX-Farbwert für die benutzerdefinierte Primärfarbe."

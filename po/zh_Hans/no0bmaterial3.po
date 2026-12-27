@@ -564,3 +564,21 @@ msgstr "有效的十六进制颜色值"
 
 #~ msgid "Try again after %s."
 #~ msgstr "请在 %s 后重试。"
+
+msgid "Color palette"
+msgstr "调色板"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "选择 Material 3 默认调色板、Antique Celadon 或自定义主色。"
+
+msgid "Material 3 Default"
+msgstr "Material 3 默认"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "自定义颜色"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "用作自定义主色的 HEX 值。"

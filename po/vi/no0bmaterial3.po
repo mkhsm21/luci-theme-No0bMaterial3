@@ -563,3 +563,21 @@ msgstr "mã màu HEX hợp lệ"
 
 #~ msgid "Try again after %s."
 #~ msgstr "Thử lại sau %s."
+
+msgid "Color palette"
+msgstr "Bảng màu"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Chọn bảng màu Material 3 mặc định, Antique Celadon hoặc màu chính tùy chỉnh."
+
+msgid "Material 3 Default"
+msgstr "Material 3 mặc định"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Màu tùy chỉnh"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "Giá trị HEX dùng làm màu chính tùy chỉnh."

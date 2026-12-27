@@ -563,3 +563,21 @@ msgstr "有効な 16 進数のカラーコード"
 
 #~ msgid "Try again after %s."
 #~ msgstr "%s 以降にもう一度お試しください。"
+
+msgid "Color palette"
+msgstr "カラーパレット"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Material 3 の標準パレット、Antique Celadon、またはカスタムのプライマリカラーを選択します。"
+
+msgid "Material 3 Default"
+msgstr "Material 3 標準"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "カスタムカラー"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "カスタムのプライマリカラーとして使用する HEX 値です。"

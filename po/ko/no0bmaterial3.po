@@ -563,3 +563,21 @@ msgstr "유효한 16진수 색상 값"
 
 #~ msgid "Try again after %s."
 #~ msgstr "%s 이후에 다시 시도하세요."
+
+msgid "Color palette"
+msgstr "색상 팔레트"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Material 3 기본 팔레트, Antique Celadon 또는 사용자 지정 기본 색상을 선택하세요."
+
+msgid "Material 3 Default"
+msgstr "Material 3 기본값"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "사용자 지정 색상"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "사용자 지정 기본 색상으로 사용할 HEX 값입니다."

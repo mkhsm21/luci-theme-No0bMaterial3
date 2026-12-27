@@ -563,3 +563,21 @@ msgstr "un valore di colore HEX valido"
 
 #~ msgid "Try again after %s."
 #~ msgstr "Riprovare dopo le %s."
+
+msgid "Color palette"
+msgstr "Tavolozza dei colori"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Scegli la tavolozza predefinita Material 3, Antique Celadon o un colore primario personalizzato."
+
+msgid "Material 3 Default"
+msgstr "Material 3 predefinito"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Colore personalizzato"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "Un valore HEX usato come colore primario personalizzato."

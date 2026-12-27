@@ -563,3 +563,21 @@ msgstr "коректне значення кольору у форматі HEX"
 
 #~ msgid "Try again after %s."
 #~ msgstr "Спробуйте ще раз після %s."
+
+msgid "Color palette"
+msgstr "Колірна палітра"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Виберіть стандартну палітру Material 3, Antique Celadon або власний основний колір."
+
+msgid "Material 3 Default"
+msgstr "Material 3 за замовчуванням"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Власний колір"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "HEX-значення для власного основного кольору."

@@ -563,3 +563,21 @@ msgstr "قيمة لون صالحة بصيغة HEX"
 
 #~ msgid "Try again after %s."
 #~ msgstr "حاول مجددًا بعد %s."
+
+msgid "Color palette"
+msgstr "لوحة الألوان"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "اختر لوحة Material 3 الافتراضية أو Antique Celadon أو لونًا أساسيًا مخصصًا."
+
+msgid "Material 3 Default"
+msgstr "Material 3 الافتراضية"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "لون مخصص"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "قيمة لون HEX تُستخدم كلون أساسي مخصص."

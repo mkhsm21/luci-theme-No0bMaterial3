@@ -563,3 +563,21 @@ msgstr "een geldige HEX-kleurwaarde"
 
 #~ msgid "Try again after %s."
 #~ msgstr "Probeer het na %s opnieuw."
+
+msgid "Color palette"
+msgstr "Kleurenpalet"
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr "Kies het standaardpalet van Material 3, Antique Celadon of een aangepaste primaire kleur."
+
+msgid "Material 3 Default"
+msgstr "Material 3 standaard"
+
+msgid "Antique Celadon"
+msgstr "Antique Celadon"
+
+msgid "Custom color"
+msgstr "Aangepaste kleur"
+
+msgid "A HEX color used as the custom primary color."
+msgstr "Een HEX-waarde voor de aangepaste primaire kleur."

@@ -408,3 +408,21 @@ msgstr ""
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:47
 msgid "valid HEX color value"
 msgstr ""
+
+msgid "Color palette"
+msgstr ""
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr ""
+
+msgid "Material 3 Default"
+msgstr ""
+
+msgid "Antique Celadon"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "A HEX color used as the custom primary color."
+msgstr ""
