@@ -58,7 +58,7 @@ ucode_luci_module_paths="$PWD/root/usr/share/ucode/luci/*.uc"
 # Rebuild assets into an isolated directory and compare every shipped file.
 sh tools/build-theme-assets.sh "$tmpdir/no0bmaterial3"
 
-for asset in css/base.css css/admin.css css/cascade.css js-version; do
+for asset in css/base.css css/admin.css css/cascade.css css/material3-tokens.css js-version; do
         cmp \
                 "htdocs/luci-static/no0bmaterial3/$asset" \
                 "$tmpdir/no0bmaterial3/$asset"

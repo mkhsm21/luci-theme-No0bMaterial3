@@ -1,0 +1,74 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+
+const root = path.resolve(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'less/material3-tokens.css'), 'utf8');
+const packaged = fs.readFileSync(path.join(root, 'htdocs/luci-static/no0bmaterial3/css/material3-tokens.css'), 'utf8');
+
+test('Material 3 token source is shipped without drift', () => {
+  assert.equal(packaged, source);
+});
+
+test('semantic color contract includes Material 3 system roles', () => {
+  const roles = [
+    'primary', 'on-primary', 'primary-container', 'on-primary-container',
+    'secondary', 'on-secondary', 'secondary-container', 'on-secondary-container',
+    'tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container',
+    'error', 'on-error', 'error-container', 'on-error-container',
+    'background', 'on-background', 'surface', 'on-surface',
+    'surface-variant', 'on-surface-variant', 'outline', 'outline-variant',
+    'shadow', 'scrim', 'inverse-surface', 'inverse-on-surface', 'inverse-primary',
+    'surface-dim', 'surface-bright', 'surface-container-lowest',
+    'surface-container-low', 'surface-container', 'surface-container-high',
+    'surface-container-highest', 'surface-tint'
+  ];
+  for (const role of roles)
+    assert.match(source, new RegExp('--md-sys-color-' + role + '\\s*:'));
+  assert.match(source, /:root\[data-argon-mode="dark"\]/);
+  assert.match(source, /prefers-color-scheme:\s*dark/);
+});
+
+test('typography contract includes every Material 3 type-scale role', () => {
+  const roles = [
+    'display-large', 'display-medium', 'display-small',
+    'headline-large', 'headline-medium', 'headline-small',
+    'title-large', 'title-medium', 'title-small',
+    'body-large', 'body-medium', 'body-small',
+    'label-large', 'label-medium', 'label-small'
+  ];
+  for (const role of roles) {
+    for (const token of ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'])
+      assert.match(source, new RegExp('--md-sys-typescale-' + role + '-' + token + '\\s*:'));
+  }
+  assert.match(source, /--md-sys-typescale-technical-font-variant-numeric:\s*tabular-nums/);
+});
+
+test('foundation contract includes 4px spacing, shape, elevation, motion and state layers', () => {
+  for (const token of [
+    '--md-sys-spacing-1', '--md-sys-spacing-2', '--md-sys-spacing-4',
+    '--md-sys-spacing-8', '--md-sys-spacing-16',
+    '--md-sys-shape-corner-extra-small', '--md-sys-shape-corner-medium',
+    '--md-sys-shape-corner-extra-large', '--md-sys-shape-corner-full',
+    '--md-sys-elevation-level0', '--md-sys-elevation-level5',
+    '--md-sys-motion-duration-short1', '--md-sys-motion-duration-long2',
+    '--md-sys-motion-easing-standard', '--md-sys-motion-easing-emphasized',
+    '--md-sys-state-hover-opacity', '--md-sys-state-focus-opacity',
+    '--md-sys-state-pressed-opacity', '--md-sys-state-disabled-content-opacity',
+    '--md-sys-density-compact-scale', '--md-sys-density-comfortable-scale',
+    '--md-sys-density-spacious-scale'
+  ])
+    assert.match(source, new RegExp(token + '\\s*:'));
+});
+
+test('token stylesheet is included in build, checks and the shared LuCI head', () => {
+  const build = fs.readFileSync(path.join(root, 'tools/build-theme-assets.sh'), 'utf8');
+  const check = fs.readFileSync(path.join(root, '.github/scripts/check_theme.sh'), 'utf8');
+  const head = fs.readFileSync(path.join(root, 'ucode/template/themes/no0bmaterial3/head.ut'), 'utf8');
+  assert.match(build, /less\/material3-tokens\.css/);
+  assert.match(check, /css\/material3-tokens\.css/);
+  assert.match(head, /css\/material3-tokens\.css/);
+});

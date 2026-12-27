@@ -39,6 +39,8 @@ prove compatibility with every firmware version.
 | Path | Purpose |
 | --- | --- |
 | `Makefile` | Package identity, dependencies and metadata |
+| `less/material3-tokens.css` | Material 3 semantic color, typography, spacing, shape, elevation and motion token source |
+| `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` | Packaged token stylesheet generated from the source above |
 | `htdocs/luci-static/no0bmaterial3/` | Theme CSS, images, fonts, backgrounds and icons |
 | `htdocs/luci-static/resources/` | LuCI JavaScript modules and views |
 | `ucode/template/themes/no0bmaterial3/` | LuCI theme templates |
@@ -85,8 +87,7 @@ npm install --global less@4.1.3
 sh tools/build-theme-assets.sh
 ```
 
-Review `base.css`, `admin.css`, `cascade.css` and `js-version`. Do not edit
-generated CSS instead of updating its LESS source.
+Review `base.css`, `admin.css`, `cascade.css`, `material3-tokens.css` and `js-version`. The Material 3 token stylesheet is copied from `less/material3-tokens.css` by the build script. Do not edit the packaged copy instead of updating its source.
 
 ## LuCI templates and Ucode
 

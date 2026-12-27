@@ -1,0 +1,373 @@
+/*
+ * No0bMaterial3 — Material 3 design-token contract
+ *
+ * Source: less/material3-tokens.css
+ * Generated package asset: htdocs/luci-static/no0bmaterial3/css/material3-tokens.css
+ *
+ * Keep component styles bound to these semantic roles. The legacy Argon-facing
+ * variables remain available as compatibility aliases while pages are migrated.
+ */
+
+/* -------------------------------------------------------------------------
+ * Color roles — Hybrid Material 3 Expressive + Antique Celadon
+ * ---------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --md-sys-color-primary: var(--primary);
+  --md-sys-color-on-primary: var(--text-on-accent);
+  --md-sys-color-primary-container: #D0C8A8;
+  --md-sys-color-on-primary-container: #202B27;
+
+  --md-sys-color-secondary: #536B5C;
+  --md-sys-color-on-secondary: #F2EBDD;
+  --md-sys-color-secondary-container: #DDE5D6;
+  --md-sys-color-on-secondary-container: #26352C;
+
+  --md-sys-color-tertiary: #A1A58A;
+  --md-sys-color-on-tertiary: #202B27;
+  --md-sys-color-tertiary-container: #E9E6D0;
+  --md-sys-color-on-tertiary-container: #363B2D;
+
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #F9DEDC;
+  --md-sys-color-on-error-container: #410E0B;
+
+  --md-sys-color-background: var(--background-color);
+  --md-sys-color-on-background: var(--text-strong);
+  --md-sys-color-surface: var(--surface-color);
+  --md-sys-color-on-surface: var(--text-strong);
+  --md-sys-color-surface-variant: var(--surface-muted);
+  --md-sys-color-on-surface-variant: var(--muted-text);
+  --md-sys-color-outline: var(--border-emphasis);
+  --md-sys-color-outline-variant: var(--border-muted);
+
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #303A34;
+  --md-sys-color-inverse-on-surface: #F1F1E6;
+  --md-sys-color-inverse-primary: #B3CEB9;
+
+  --md-sys-color-surface-dim: #DCD8C8;
+  --md-sys-color-surface-bright: #F9F5E8;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F5F1E4;
+  --md-sys-color-surface-container: #EFEBDD;
+  --md-sys-color-surface-container-high: #E9E5D8;
+  --md-sys-color-surface-container-highest: #E3DFD2;
+  --md-sys-color-surface-tint: var(--md-sys-color-primary);
+
+  /* Semantic status roles are separate from the brand palette. */
+  --md-sys-color-success: #176B45;
+  --md-sys-color-on-success: #FFFFFF;
+  --md-sys-color-success-container: #B9F1CF;
+  --md-sys-color-on-success-container: #002110;
+  --md-sys-color-warning: #785900;
+  --md-sys-color-on-warning: #FFFFFF;
+  --md-sys-color-warning-container: #FFDEA6;
+  --md-sys-color-on-warning-container: #261900;
+  --md-sys-color-info: #315D75;
+  --md-sys-color-on-info: #FFFFFF;
+  --md-sys-color-info-container: #CBE6F8;
+  --md-sys-color-on-info-container: #071E2B;
+
+  /* Typography — Material 3 type scale, expressed in rem for browser zoom. */
+  --md-sys-typescale-display-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-large-font-size: 3.5625rem;
+  --md-sys-typescale-display-large-font-weight: 400;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-large-letter-spacing: -0.015625rem;
+
+  --md-sys-typescale-display-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-medium-font-size: 2.8125rem;
+  --md-sys-typescale-display-medium-font-weight: 400;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-medium-letter-spacing: 0;
+
+  --md-sys-typescale-display-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-small-font-size: 2.25rem;
+  --md-sys-typescale-display-small-font-weight: 400;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-display-small-letter-spacing: 0;
+
+  --md-sys-typescale-headline-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-large-font-size: 2rem;
+  --md-sys-typescale-headline-large-font-weight: 400;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-large-letter-spacing: 0;
+
+  --md-sys-typescale-headline-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-medium-font-size: 1.75rem;
+  --md-sys-typescale-headline-medium-font-weight: 400;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-medium-letter-spacing: 0;
+
+  --md-sys-typescale-headline-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-small-font-size: 1.5rem;
+  --md-sys-typescale-headline-small-font-weight: 400;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-headline-small-letter-spacing: 0;
+
+  --md-sys-typescale-title-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-large-font-size: 1.375rem;
+  --md-sys-typescale-title-large-font-weight: 400;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-large-letter-spacing: 0;
+
+  --md-sys-typescale-title-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-medium-font-size: 1rem;
+  --md-sys-typescale-title-medium-font-weight: 500;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-medium-letter-spacing: 0.009375rem;
+
+  --md-sys-typescale-title-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-small-font-size: 0.875rem;
+  --md-sys-typescale-title-small-font-weight: 500;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+  --md-sys-typescale-title-small-letter-spacing: 0.00625rem;
+
+  --md-sys-typescale-body-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-large-font-size: 1rem;
+  --md-sys-typescale-body-large-font-weight: 400;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-large-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-body-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-medium-font-size: 0.875rem;
+  --md-sys-typescale-body-medium-font-weight: 400;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-medium-letter-spacing: 0.015625rem;
+
+  --md-sys-typescale-body-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-small-font-size: 0.75rem;
+  --md-sys-typescale-body-small-font-weight: 400;
+  --md-sys-typescale-body-small-line-height: 1rem;
+  --md-sys-typescale-body-small-letter-spacing: 0.025rem;
+
+  --md-sys-typescale-label-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-large-font-size: 0.875rem;
+  --md-sys-typescale-label-large-font-weight: 500;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-large-letter-spacing: 0.00625rem;
+
+  --md-sys-typescale-label-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-medium-font-size: 0.75rem;
+  --md-sys-typescale-label-medium-font-weight: 500;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-medium-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-label-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-small-font-size: 0.6875rem;
+  --md-sys-typescale-label-small-font-weight: 500;
+  --md-sys-typescale-label-small-line-height: 1rem;
+  --md-sys-typescale-label-small-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-technical-font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --md-sys-typescale-technical-font-variant-numeric: tabular-nums;
+
+  /* 4px base grid. Legacy page and control spacing stays intact during migration. */
+  --md-sys-spacing-0: 0;
+  --md-sys-spacing-1: 0.25rem;
+  --md-sys-spacing-2: 0.5rem;
+  --md-sys-spacing-3: 0.75rem;
+  --md-sys-spacing-4: 1rem;
+  --md-sys-spacing-5: 1.25rem;
+  --md-sys-spacing-6: 1.5rem;
+  --md-sys-spacing-7: 1.75rem;
+  --md-sys-spacing-8: 2rem;
+  --md-sys-spacing-9: 2.25rem;
+  --md-sys-spacing-10: 2.5rem;
+  --md-sys-spacing-12: 3rem;
+  --md-sys-spacing-16: 4rem;
+
+  --md-sys-layout-page-inset: var(--md-sys-spacing-5);
+  --md-sys-layout-section-gap: var(--md-sys-spacing-4);
+  --md-sys-layout-card-inset: var(--md-sys-spacing-4);
+  --md-sys-layout-control-gap: var(--md-sys-spacing-2);
+
+  /* Material 3 shape scale. Existing radius settings remain the compatibility API. */
+  --md-sys-shape-corner-none: 0;
+  --md-sys-shape-corner-extra-small: calc(0.25rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-small: calc(0.5rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-medium: calc(0.75rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-large: calc(1rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-large-increased: calc(1.25rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-large: calc(1.75rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-large-increased: calc(2rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-extra-large: calc(3rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Tonal surfaces and elevation levels. */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 1px 2px rgb(32 43 39 / 0.12), 0 1px 3px 1px rgb(32 43 39 / 0.08);
+  --md-sys-elevation-level2: 0 1px 2px rgb(32 43 39 / 0.16), 0 2px 6px 2px rgb(32 43 39 / 0.10);
+  --md-sys-elevation-level3: 0 1px 3px rgb(32 43 39 / 0.18), 0 4px 8px 3px rgb(32 43 39 / 0.12);
+  --md-sys-elevation-level4: 0 2px 3px rgb(32 43 39 / 0.18), 0 6px 10px 4px rgb(32 43 39 / 0.12);
+  --md-sys-elevation-level5: 0 4px 4px rgb(32 43 39 / 0.20), 0 8px 12px 6px rgb(32 43 39 / 0.14);
+
+  /* Motion tokens — short feedback and longer, expressive transitions. */
+  --md-sys-motion-duration-short1: 50ms;
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium1: 250ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium3: 350ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long1: 450ms;
+  --md-sys-motion-duration-long2: 500ms;
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  /* State-layer opacity values. Use with semantic foreground colors. */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-state-dragged-opacity: 0.16;
+  --md-sys-state-disabled-content-opacity: 0.38;
+  --md-sys-state-disabled-container-opacity: 0.12;
+
+  /* Density options are contracts for the later Adaptive Density integration. */
+  --md-sys-density-compact-scale: 0.875;
+  --md-sys-density-comfortable-scale: 1;
+  --md-sys-density-spacious-scale: 1.125;
+  --md-sys-density-adaptive-breakpoint: 60rem;
+}
+
+/* Dark semantic roles follow the active theme mode, including system mode. */
+:root[data-argon-mode="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: var(--primary);
+  --md-sys-color-on-primary: var(--text-on-accent);
+  --md-sys-color-primary-container: var(--dark-selected-bg);
+  --md-sys-color-on-primary-container: #DDE8D8;
+
+  --md-sys-color-secondary: #B8C9B8;
+  --md-sys-color-on-secondary: #24352A;
+  --md-sys-color-secondary-container: #3F5145;
+  --md-sys-color-on-secondary-container: #DCE7D8;
+
+  --md-sys-color-tertiary: #D0CFAE;
+  --md-sys-color-on-tertiary: #343B2D;
+  --md-sys-color-tertiary-container: #4D533E;
+  --md-sys-color-on-tertiary-container: #EBE9D0;
+
+  --md-sys-color-error: #F2B8B5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8C1D18;
+  --md-sys-color-on-error-container: #F9DEDC;
+
+  --md-sys-color-background: #151D18;
+  --md-sys-color-on-background: #E1E3D9;
+  --md-sys-color-surface: #151D18;
+  --md-sys-color-on-surface: #E1E3D9;
+  --md-sys-color-surface-variant: #414941;
+  --md-sys-color-on-surface-variant: #C1C9BF;
+  --md-sys-color-outline: #8B9389;
+  --md-sys-color-outline-variant: #414941;
+
+  --md-sys-color-inverse-surface: #E1E3D9;
+  --md-sys-color-inverse-on-surface: #2E352F;
+  --md-sys-color-inverse-primary: #40574B;
+
+  --md-sys-color-surface-dim: #101712;
+  --md-sys-color-surface-bright: #3A423B;
+  --md-sys-color-surface-container-lowest: #0F1511;
+  --md-sys-color-surface-container-low: #1A241E;
+  --md-sys-color-surface-container: #1F2922;
+  --md-sys-color-surface-container-high: #29332C;
+  --md-sys-color-surface-container-highest: #343E36;
+
+  --md-sys-color-success: #86DDAA;
+  --md-sys-color-on-success: #00391F;
+  --md-sys-color-success-container: #145332;
+  --md-sys-color-on-success-container: #A4F4C1;
+  --md-sys-color-warning: #E9C16C;
+  --md-sys-color-on-warning: #3E2E00;
+  --md-sys-color-warning-container: #5A4300;
+  --md-sys-color-on-warning-container: #F8DFA5;
+  --md-sys-color-info: #A7CBE0;
+  --md-sys-color-on-info: #123345;
+  --md-sys-color-info-container: #244A61;
+  --md-sys-color-on-info-container: #CBE6F8;
+
+  --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 3px 1px rgb(0 0 0 / 0.18);
+  --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.32), 0 2px 6px 2px rgb(0 0 0 / 0.22);
+  --md-sys-elevation-level3: 0 1px 3px rgb(0 0 0 / 0.36), 0 4px 8px 3px rgb(0 0 0 / 0.24);
+  --md-sys-elevation-level4: 0 2px 3px rgb(0 0 0 / 0.38), 0 6px 10px 4px rgb(0 0 0 / 0.26);
+  --md-sys-elevation-level5: 0 4px 4px rgb(0 0 0 / 0.42), 0 8px 12px 6px rgb(0 0 0 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
+    color-scheme: dark;
+
+    --md-sys-color-primary: var(--primary);
+    --md-sys-color-on-primary: var(--text-on-accent);
+    --md-sys-color-primary-container: var(--dark-selected-bg);
+    --md-sys-color-on-primary-container: #DDE8D8;
+
+    --md-sys-color-secondary: #B8C9B8;
+    --md-sys-color-on-secondary: #24352A;
+    --md-sys-color-secondary-container: #3F5145;
+    --md-sys-color-on-secondary-container: #DCE7D8;
+
+    --md-sys-color-tertiary: #D0CFAE;
+    --md-sys-color-on-tertiary: #343B2D;
+    --md-sys-color-tertiary-container: #4D533E;
+    --md-sys-color-on-tertiary-container: #EBE9D0;
+
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8C1D18;
+    --md-sys-color-on-error-container: #F9DEDC;
+
+    --md-sys-color-background: #151D18;
+    --md-sys-color-on-background: #E1E3D9;
+    --md-sys-color-surface: #151D18;
+    --md-sys-color-on-surface: #E1E3D9;
+    --md-sys-color-surface-variant: #414941;
+    --md-sys-color-on-surface-variant: #C1C9BF;
+    --md-sys-color-outline: #8B9389;
+    --md-sys-color-outline-variant: #414941;
+
+    --md-sys-color-inverse-surface: #E1E3D9;
+    --md-sys-color-inverse-on-surface: #2E352F;
+    --md-sys-color-inverse-primary: #40574B;
+
+    --md-sys-color-surface-dim: #101712;
+    --md-sys-color-surface-bright: #3A423B;
+    --md-sys-color-surface-container-lowest: #0F1511;
+    --md-sys-color-surface-container-low: #1A241E;
+    --md-sys-color-surface-container: #1F2922;
+    --md-sys-color-surface-container-high: #29332C;
+    --md-sys-color-surface-container-highest: #343E36;
+
+    --md-sys-color-success: #86DDAA;
+    --md-sys-color-on-success: #00391F;
+    --md-sys-color-success-container: #145332;
+    --md-sys-color-on-success-container: #A4F4C1;
+    --md-sys-color-warning: #E9C16C;
+    --md-sys-color-on-warning: #3E2E00;
+    --md-sys-color-warning-container: #5A4300;
+    --md-sys-color-on-warning-container: #F8DFA5;
+    --md-sys-color-info: #A7CBE0;
+    --md-sys-color-on-info: #123345;
+    --md-sys-color-info-container: #244A61;
+    --md-sys-color-on-info-container: #CBE6F8;
+
+    --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 3px 1px rgb(0 0 0 / 0.18);
+    --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.32), 0 2px 6px 2px rgb(0 0 0 / 0.22);
+    --md-sys-elevation-level3: 0 1px 3px rgb(0 0 0 / 0.36), 0 4px 8px 3px rgb(0 0 0 / 0.24);
+    --md-sys-elevation-level4: 0 2px 3px rgb(0 0 0 / 0.38), 0 6px 10px 4px rgb(0 0 0 / 0.26);
+    --md-sys-elevation-level5: 0 4px 4px rgb(0 0 0 / 0.42), 0 8px 12px 6px rgb(0 0 0 / 0.28);
+  }
+}
+
+/* Compatibility aliases will be added as components migrate to the M3 contract. */

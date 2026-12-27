@@ -99,6 +99,13 @@
 	%}
 	<link rel="stylesheet" href="{{ media }}/css/{{ sheet }}.css?v={{ stylesheet_version }}">
 	{% endfor %}
+	{%
+		const design_tokens_stat = stat('/www' + media + '/css/material3-tokens.css');
+		const design_tokens_version = design_tokens_stat
+			? sprintf('%d-%d-%d', design_tokens_stat.mtime, design_tokens_stat.ctime, design_tokens_stat.size)
+			: '0';
+	%}
+	<link rel="stylesheet" href="{{ media }}/css/material3-tokens.css?v={{ design_tokens_version }}">
 	<style title="text/css">
 		:root {
 			--radius-scale: {{ radius_scale }};

@@ -9,6 +9,7 @@ mkdir -p "$tmpdir/css"
 for sheet in base admin; do
 	"${LESSC:-lessc}" "$root/less/$sheet.less" "$tmpdir/css/$sheet.css"
 done
+cp "$root/less/material3-tokens.css" "$tmpdir/css/material3-tokens.css"
 
 digest() { sha256sum "$1" | cut -c1-16; }
 "${LESSC:-lessc}" --modify-var="base-version='$(digest "$tmpdir/css/base.css")'" \
