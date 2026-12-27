@@ -312,7 +312,7 @@ test('anonymous login renders the alternate Bing image origin for old and new ca
 			});
 			assert.ok(html.includes('src="https://' + host + imagePath.replace('&', '&amp;') + '"'));
 			assert.ok(html.includes('data-mirror="https://' + hosts[1 - index] + imagePath.replace('&', '&amp;') + '"'));
-			assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/background-default\.webp"/);
+			assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/background-default\.svg"/);
 		}
 		const { html } = renderer.render('sysauth', {
 			settings: { online_wallpaper: 'unsplash' },
