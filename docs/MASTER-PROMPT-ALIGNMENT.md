@@ -27,7 +27,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Typography and font redistribution | System stack uses Roboto/Noto Sans/platform sans-serif fallbacks; no WOFF2 fonts are bundled | Source decision implemented and regression test added; browser typography QA pending |
 | Light, Dark and System modes | Shared theme tokens and appearance RPC/UI | Source implementation and automated tests present |
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
-| Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer, focus restoration, locked CSS/JS 768px/769px boundary and safe-area handling with `viewport-fit=cover` | Source implementation and automated breakpoint/safe-area tests present; live viewport acceptance pending |
+| Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer, focus restoration, locked CSS/JS 768px/769px boundary and safe-area handling with `viewport-fit=cover` | Source implementation, breakpoint and safe-area regressions passed on both OpenWrt targets in run #188; live viewport acceptance pending |
 | Component library | Shared controls, forms, tables, overlays, chips, progress indicators, segmented buttons, FAB and Snackbar styles | Broad source coverage; page-by-page live QA pending |
 | Dashboard / System Overview | `less/pages/dashboard.less`, `less/pages/overview.less`, and the native overview enhancement `no0bmaterial3-overview.js` are present | Source styling/enhancement exists; the Master Prompt requires browser testing of Dashboard and System Overview, so live desktop/mobile acceptance remains pending. The captured package list did not show an optional `luci-mod-dashboard` add-on. |
 | Third-party integration | 68 page-specific LESS adapters plus shared LuCI compatibility styles; route-scoped adapters cover 3ginfo-lite, modemdata, AdGuard Home, Nikki, Internet Detector, SMS Tool JS, Tomato Tunnel, Bandix Plus and Crontab Wizard | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 14 of 16 recorded apps have dedicated source adapters, RAMFree has no rendered UI, and Remote Pro's public repository has no view/CSS source. Live page QA remains pending |
@@ -73,6 +73,7 @@ GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the l
 - Run #106 added Material 3 semantic contrast checks across 35 palette seeds; both OpenWrt source/runtime jobs passed.
 - Run #114 validated the font cleanup and refreshed cache fingerprints; both OpenWrt source/runtime jobs passed.
 - Run #170 validated the 68-adapter source set, SMS global-style isolation and generated stylesheet parity; both OpenWrt source/runtime jobs passed. The package-build job was skipped by design.
+- Run #188 validated safe-area viewport/layout support, all current LESS output and source regression tests on both OpenWrt targets; package-build remained skipped.
 - Package-build jobs were skipped by the explicit gate in both runs.
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
