@@ -18,9 +18,11 @@ test('SMS Tool JS adapter is route-scoped and does not change modem command beha
   assert.match(sms, /#smsTable td/);
   assert.match(sms, /--md-sys-color-surface-container/);
   assert.match(sms, /--md-sys-typescale-technical-font-family/);
-  assert.doesNotMatch(sms, /fs\\.exec|rpc\\.declare|uci\\.set|poll\\.add|poll\\.remove/);
+  for (const forbidden of ['fs.exec', 'rpc.declare', 'uci.set', 'poll.add', 'poll.remove'])
+    assert.equal(sms.includes(forbidden), false, forbidden);
+
   assert.ok(sms.includes('body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) th'));
-  assert.match(sms, /table:not\\(#smsTable\\) td input\\[type="checkbox"\\]/);
+  assert.ok(sms.includes('table:not(#smsTable) td input[type="checkbox"]'));
 });
 
 test('Tomato Tunnel adapter maps native panel, status, charts and logs to Material 3 roles', () => {
