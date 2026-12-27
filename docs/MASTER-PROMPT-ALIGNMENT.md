@@ -1,7 +1,7 @@
 # No0bMaterial3 — Master Prompt Alignment Audit
 
 **Audit date:** 2026-12-27  
-**Candidate:** `0.1.1-r14`  
+**Candidate:** `0.1.1-r15`  
 **Source branch:** `phase-2.4-prebuild-acceptance-audit`  
 **Basis:** Master Prompt v2.0 retained in the project conversation/library, current No0bMaterial3 repository source, source CI run #102, and the read-only router package snapshot dated 2026-12-24.
 
@@ -52,7 +52,7 @@ However, source files still retain documented Argon provenance and historical co
 
 This is not evidence of a runtime dependency on the Argon package. It is evidence that the source history is not a completely clean-room implementation. Preserve all applicable license and copyright notices. Do not delete or rename compatibility hooks without proving their consumers and impact.
 
-The latest available read-only router snapshot (2026-12-27) reports the active LuCI media path as `/luci-static/no0bmaterial3` and the installed package as `0.1.1-r11`. UCI also lists `NoobGlass` and `Argon` as registered theme choices; registration does not mean either is active. The same snapshot records `luci-theme-argon` and `luci-app-argon-config` as installed legacy packages. This candidate does not use NoobGlass design, source, templates, assets or dependencies, and the No0bMaterial3 package retains its separate package/UCI/RPC/static namespaces. Device installation is not inferred from source candidate progress: r14 has not been installed.
+The latest available read-only router snapshot (2026-12-27) reports the active LuCI media path as `/luci-static/no0bmaterial3` and the installed package as `0.1.1-r11`. UCI also lists `NoobGlass` and `Argon` as registered theme choices; registration does not mean either is active. The same snapshot records `luci-theme-argon` and `luci-app-argon-config` as installed legacy packages. This candidate does not use NoobGlass design, source, templates, assets or dependencies, and the No0bMaterial3 package retains its separate package/UCI/RPC/static namespaces. Device installation is not inferred from source candidate progress: r15 has not been installed.
 
 
 ## 4. Router state clarification
