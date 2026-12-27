@@ -383,3 +383,31 @@ test('LuCI range sliders use the Material 3 active rail, handle, value and acces
   assert.match(runtime, /MutationObserver/);
   assert.match(head, /no0bmaterial3\/range-slider\.js/);
 });
+
+
+test('Material 3 progress indicators adapt native LuCI uploads and expose linear/circular variants', () => {
+  for (const declaration of [
+    '--md-sys-component-progress-linear-track-height: 0.25rem',
+    '--md-sys-component-progress-linear-track-color: var(--md-sys-color-surface-container-high)',
+    '--md-sys-component-progress-linear-indicator-color: var(--md-sys-color-primary)',
+    '--md-sys-component-progress-circular-size: 2.5rem'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+
+  for (const selector of [
+    '.cbi-progressbar {',
+    '.cbi-progressbar::before',
+    '.cbi-progressbar > div',
+    '.m3-progress-linear {',
+    '.m3-progress-linear__indicator',
+    '.m3-progress-linear--indeterminate',
+    '.m3-progress-circular',
+    '@keyframes m3-progress-linear-indeterminate',
+    '@keyframes m3-progress-circular-spin'
+  ])
+    assert.ok(source.includes(selector), selector);
+
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-progress-circular/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-progress-linear/);
+  assert.match(source, /:dir\(rtl\) \.m3-progress-linear--indeterminate/);
+});

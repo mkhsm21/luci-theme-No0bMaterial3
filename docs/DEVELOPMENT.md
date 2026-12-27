@@ -125,6 +125,25 @@ forced-color states. A small progressive-enhancement script updates only the
 visual rail progress for dynamically inserted sliders; it does not own or
 rewrite the slider value.
 
+### Material 3 progress indicators
+
+Native LuCI upload progress remains compatible with `.cbi-progressbar`: the
+parent `title` supplies the visible percentage label and its child element's
+inline width is updated by LuCI's upload handler. Do not replace that native
+markup or intercept its upload events.
+
+Reusable progress markup uses `.m3-progress-linear` with a
+`.m3-progress-linear__indicator` child. Determinate progress exposes
+`role="progressbar"`, an accessible name, `aria-valuemin`,
+`aria-valuemax` and `aria-valuenow`; set the indicator width to the current
+percentage. Indeterminate progress uses
+`.m3-progress-linear--indeterminate` and omits `aria-valuenow`.
+
+Use `.m3-progress-circular` for a circular indeterminate indicator with
+`role="progressbar"` and an accessible label. The components inherit the
+active semantic palette and include RTL, reduced-motion and forced-color
+treatments.
+
 ### Material 3 chips
 
 Reusable chip markup uses the `.m3-chip` class with one variant modifier:

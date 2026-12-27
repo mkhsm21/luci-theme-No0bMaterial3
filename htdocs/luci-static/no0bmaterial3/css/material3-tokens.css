@@ -2172,3 +2172,163 @@ table,
     background: Canvas;
   }
 }
+
+
+/* Material 3 progress indicators — native LuCI adapter and reusable API. */
+:root {
+  --md-sys-component-progress-linear-track-height: 0.25rem;
+  --md-sys-component-progress-linear-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-progress-linear-indicator-color: var(--md-sys-color-primary);
+  --md-sys-component-progress-linear-label-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-progress-linear-shape: var(--md-sys-shape-corner-full);
+  --md-sys-component-progress-circular-size: 2.5rem;
+  --md-sys-component-progress-circular-stroke-width: 0.1875rem;
+  --md-sys-component-progress-circular-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-progress-circular-indicator-color: var(--md-sys-color-primary);
+}
+
+/*
+ * Native LuCI uploads use .cbi-progressbar[title] > div. The title carries
+ * the human-readable percentage and the child width is updated by ui.js.
+ * Keep that contract intact while applying Material 3 geometry and roles.
+ */
+.cbi-progressbar {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-width: 10rem;
+  max-width: 100%;
+  height: var(--md-sys-component-progress-linear-track-height);
+  margin-block: calc(var(--md-sys-spacing-5) + var(--md-sys-spacing-2)) var(--md-sys-spacing-2);
+  border: 0;
+  border-radius: var(--md-sys-component-progress-linear-shape);
+  background-color: var(--md-sys-component-progress-linear-track-color);
+}
+
+.cbi-progressbar::before {
+  position: absolute;
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--md-sys-spacing-2));
+  inset-inline-start: 0;
+  content: attr(title);
+  color: var(--md-sys-component-progress-linear-label-color);
+  font-family: var(--md-sys-typescale-label-medium-font-family);
+  font-size: var(--md-sys-typescale-label-medium-font-size);
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cbi-progressbar > div {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--md-sys-component-progress-linear-indicator-color);
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+/* Reusable linear indicator.
+ * Determinate: set aria-valuemin/max/now on the wrapper and inline-size on
+ * the indicator. Indeterminate: use the modifier and omit aria-valuenow.
+ */
+.m3-progress-linear {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--md-sys-component-progress-linear-track-height);
+  overflow: hidden;
+  border-radius: var(--md-sys-component-progress-linear-shape);
+  background-color: var(--md-sys-component-progress-linear-track-color);
+}
+
+.m3-progress-linear__indicator {
+  display: block;
+  width: var(--m3-progress-value, 0%);
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--md-sys-component-progress-linear-indicator-color);
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+  width: 35%;
+  animation: m3-progress-linear-indeterminate 1.8s var(--md-sys-motion-easing-emphasized) infinite;
+  will-change: transform;
+}
+
+@keyframes m3-progress-linear-indeterminate {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+@keyframes m3-progress-linear-indeterminate-rtl {
+  0% { transform: translateX(120%); }
+  100% { transform: translateX(-320%); }
+}
+
+:dir(rtl) .m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+  animation-name: m3-progress-linear-indeterminate-rtl;
+}
+
+/* Circular indeterminate indicator. Use role=progressbar and an accessible label. */
+.m3-progress-circular {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--md-sys-component-progress-circular-size);
+  height: var(--md-sys-component-progress-circular-size);
+  border: var(--md-sys-component-progress-circular-stroke-width) solid var(--md-sys-component-progress-circular-track-color);
+  border-block-start-color: var(--md-sys-component-progress-circular-indicator-color);
+  border-radius: var(--md-sys-shape-corner-full);
+  vertical-align: middle;
+  animation: m3-progress-circular-spin 0.9s linear infinite;
+}
+
+@keyframes m3-progress-circular-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbi-progressbar > div,
+  .m3-progress-linear__indicator {
+    transition: none;
+  }
+
+  .m3-progress-linear--indeterminate > .m3-progress-linear__indicator,
+  .m3-progress-circular {
+    animation: none;
+    will-change: auto;
+  }
+
+  .m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+    width: 100%;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cbi-progressbar,
+  .m3-progress-linear {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .cbi-progressbar > div,
+  .m3-progress-linear__indicator {
+    background: Highlight;
+  }
+
+  .m3-progress-circular {
+    border-color: CanvasText;
+    border-block-start-color: Highlight;
+  }
+
+  .cbi-progressbar::before {
+    color: CanvasText;
+  }
+}
