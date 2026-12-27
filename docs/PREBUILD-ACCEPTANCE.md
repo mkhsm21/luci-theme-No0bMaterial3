@@ -21,9 +21,9 @@ This document separates checks that can be completed before packaging from check
 |---|---|---|
 | Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r15`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
-| Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte; base/admin/cascade CSS regenerated and compared by the source check | Verified in run #114 |
-| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52143017605` (#170), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
-| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52143017605` (#170), job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
+| Generated asset parity | LESS source and generated base/admin/cascade/token CSS plus JS resource fingerprints matched in final source CI run #200 | Passed |
+| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
+| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
 | Palette contrast regression | Light/dark Material 3 semantic foreground pairs across 35 seeds; text pairs ≥4.5:1 and outline ≥3:1; CI run #106 | Passed |
 | Font redistribution policy | Removed Google Sans and TypoGraphica WOFF2 assets (67,588 bytes); system font stack and local monospace fallbacks; regression coverage in `tests/design-tokens.test.js` | Verified in source; live-browser typography QA pending |
 | Source adapter import integrity | 68 files in `less/pages/`, 68 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified |
@@ -31,7 +31,8 @@ This document separates checks that can be completed before packaging from check
 | Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
 | Safe-area responsive regression | `tests/safe-area-layout.test.js`; CSS compile and both OpenWrt source targets in run #188 (`52145809158`) | Passed |
 | Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
-| Package-build gate | Run #197 (`52148021255`): `package-build` job | Skipped as intended |
+| Login background fallback | `background-default.svg` is project-created; `bg1.webp` removed; login local/online fallback and Bing tests passed in CI run #200 | Passed |
+| Package-build gate | Run #200 (`52148303276`): `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -149,7 +150,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
 - [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful PR-head source workflow (#197).
 
-### Gate G — Live-browser pre-build visual QA
+### Gate G — Live-browser visual QA (requires a staged candidate; not yet executable on the r11 router)
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
 
 Viewport matrix:
