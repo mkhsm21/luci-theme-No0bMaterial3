@@ -5,6 +5,8 @@ const path = require('node:path');
 const test = require('node:test');
 const { webcrypto } = require('node:crypto');
 const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3/branding.js'), 'utf8');
+const wordmarkTemplate = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/brand_wordmark.ut'), 'utf8');
+const headTemplate = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/head.ut'), 'utf8');
 const image = 'image-' + 'a'.repeat(64) + '.png';
 
 function fixture(options = {}) {
@@ -54,8 +56,14 @@ test('branding can be set independently, shared, and restored without reloading 
 	assert.ok(state.images[0].src.endsWith('favicon-32x32.png'));
 	assert.equal(logoImage.hidden, true);
 	assert.equal(wordmark.hidden, false);
-	assert.equal(wordmark.children[0].children[0], 'No0b');
-	assert.equal(wordmark.children[1].children[0], 'WRT');
+	const wordmarkSvg = wordmark.children[0];
+	assert.equal(wordmarkSvg.tag, 'svg');
+	assert.equal(wordmarkSvg.attrs.viewBox, '0 0 130 30');
+	assert.equal(wordmarkSvg.attrs['aria-hidden'], 'true');
+	assert.equal(wordmarkSvg.children[0].attrs.class, 'no0bmaterial3-wordmark-primary');
+	assert.equal(wordmarkSvg.children[0].children[0], 'No0b');
+	assert.equal(wordmarkSvg.children[1].attrs.class, 'no0bmaterial3-wordmark-secondary');
+	assert.equal(wordmarkSvg.children[1].children[0], 'WRT');
 
 	await state.click(0);
 	assert.ok(state.images[0].src.endsWith(image));
@@ -122,4 +130,15 @@ test('pending uploads prevent overlapping updates and leave controls usable afte
 	finish();
 	await upload;
 	assert.ok(state.buttons.every(button => !button.disabled));
+});
+
+
+test('default wordmark is an accessible vector using active Material 3 semantic colors', () => {
+	assert.match(wordmarkTemplate, /<span class="no0bmaterial3-wordmark" role="img" aria-label="No0bWRT">/);
+	assert.match(wordmarkTemplate, /<svg[\\s\\S]*?viewBox="0 0 130 30"/);
+	assert.match(wordmarkTemplate, /class="no0bmaterial3-wordmark-primary"[^>]*>No0b<\\/text>/);
+	assert.match(wordmarkTemplate, /class="no0bmaterial3-wordmark-secondary"[^>]*>WRT<\\/text>/);
+	assert.match(headTemplate, /\\.no0bmaterial3-wordmark-primary\\s*\\{\\s*fill:\\s*var\\(--md-sys-color-primary\\);\\s*\\}/);
+	assert.match(headTemplate, /\\.no0bmaterial3-wordmark-secondary\\s*\\{\\s*fill:\\s*var\\(--md-sys-color-secondary\\);\\s*\\}/);
+	assert.doesNotMatch(headTemplate, /--no0bmaterial3-wordmark-(?:primary|secondary):/);
 });
