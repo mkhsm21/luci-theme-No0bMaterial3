@@ -244,3 +244,23 @@ test('collapsing the rail closes open submenus and restores their collapsed ARIA
 	assert.equal(submenu.style.height, '');
 	assert.equal(trigger.attributes['aria-expanded'], 'false');
 });
+
+
+test('clicking the current open group expands a compact rail without closing its submenu', () => {
+	const f = fixture();
+	f.mobile.matches = false;
+	f.menu.navigationRailExpanded = false;
+	const trigger = {
+		attributes: { 'aria-expanded': 'true' },
+		classList: { remove() {}, add() {} },
+		setAttribute(name, value) { this.attributes[name] = value; }
+	};
+	const submenu = { classList: { add() {}, remove() {} }, inert: false };
+	const previous = f.sidebar.querySelectorAll;
+	f.sidebar.querySelectorAll = () => [submenu];
+	f.menu.handleMenuExpand({ currentTarget: trigger });
+	assert.equal(f.menu.navigationRailExpanded, true);
+	assert.equal(trigger.attributes['aria-expanded'], 'true');
+	assert.equal(submenu.inert, false);
+	f.sidebar.querySelectorAll = previous;
+});

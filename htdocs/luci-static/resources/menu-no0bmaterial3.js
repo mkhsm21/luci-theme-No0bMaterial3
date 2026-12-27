@@ -241,6 +241,7 @@ return baseclass.extend({
 					trigger.setAttribute('aria-expanded', 'false');
 					trigger.classList.remove('active');
 				}
+				SlideAnimations.stop(submenu);
 				submenu.classList.remove('active');
 				submenu.inert = true;
 				submenu.style.display = 'none';
@@ -410,10 +411,16 @@ return baseclass.extend({
 		const button = ev.currentTarget;
 		const submenu = button.nextElementSibling;
 		const expand = button.getAttribute('aria-expanded') !== 'true';
-		// A rail destination with children must reveal the full sidebar before
-		// opening its nested list. The mobile drawer remains unchanged.
-		if (expand && window.matchMedia('(min-width: 769px)').matches)
+		// A compact rail cannot expose nested links. On the first desktop click,
+		// expand the rail even when the current route already marks this group open.
+		const compactDesktopRail = !this.navigationRailExpanded &&
+			window.matchMedia('(min-width: 769px)').matches;
+		if (compactDesktopRail) {
 			this.setNavigationRailExpanded(true);
+			// The active route's submenu is already open; keep it visible on reveal.
+			if (!expand)
+				return;
+		}
 		document.querySelectorAll('#mainmenu .slide-menu.active').forEach(ul => {
 			ul.previousElementSibling.setAttribute('aria-expanded', 'false');
 			ul.previousElementSibling.classList.remove('active');

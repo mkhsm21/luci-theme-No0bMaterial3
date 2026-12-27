@@ -3227,7 +3227,7 @@ table,
     color: ButtonText;
   }
 
-  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active::before {
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active::before {
     border: 1px solid Highlight;
     background: Highlight;
   }
