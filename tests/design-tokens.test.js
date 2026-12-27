@@ -135,10 +135,13 @@ test('Material 3 component roles apply shape and density to controls, menus, dia
 
 
 test('desktop shell maps top app bar and navigation drawer to Material 3 semantic roles', () => {
-  assert.match(source, /--header-bg:\\s*var\\(--md-sys-color-surface-container\\)/);
-  assert.match(source, /--header-color:\\s*var\\(--md-sys-color-on-surface\\)/);
-  assert.match(source, /--menu-highlight-bg:\\s*var\\(--md-sys-color-secondary-container\\)/);
-  assert.match(source, /--menu-highlight-text:\\s*var\\(--md-sys-color-on-secondary-container\\)/);
-  assert.match(source, /\\.main-left \\.nav > li > :is\\(a, button\\):first-child\\.active/);
-  assert.match(source, /--md-sys-layout-navigation-item-height:\\s*3rem/);
+  for (const declaration of [
+    '--header-bg: var(--md-sys-color-surface-container)',
+    '--header-color: var(--md-sys-color-on-surface)',
+    '--menu-highlight-bg: var(--md-sys-color-secondary-container)',
+    '--menu-highlight-text: var(--md-sys-color-on-secondary-container)',
+    '--md-sys-layout-navigation-item-height: 3rem'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  assert.ok(source.includes('.main-left .nav > li > :is(a, button):first-child.active'));
 });
