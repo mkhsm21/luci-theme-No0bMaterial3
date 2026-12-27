@@ -234,6 +234,21 @@ return baseclass.extend({
 		this.navigationRailExpanded = expanded === true;
 		if (sidebar)
 			sidebar.classList.toggle('navigation-rail--expanded', this.navigationRailExpanded);
+		if (!this.navigationRailExpanded && sidebar && sidebar.querySelectorAll) {
+			sidebar.querySelectorAll('.nav .slide-menu.active').forEach(submenu => {
+				const trigger = submenu.previousElementSibling;
+				if (trigger) {
+					trigger.setAttribute('aria-expanded', 'false');
+					trigger.classList.remove('active');
+				}
+				submenu.classList.remove('active');
+				submenu.inert = true;
+				submenu.style.display = 'none';
+				submenu.style.height = '';
+				submenu.style.overflow = '';
+				submenu.style.transition = '';
+			});
+		}
 		if (toggle) {
 			toggle.setAttribute('aria-expanded', String(this.navigationRailExpanded));
 			toggle.setAttribute('aria-label', this.navigationRailExpanded ? _('Collapse navigation') : _('Expand navigation'));

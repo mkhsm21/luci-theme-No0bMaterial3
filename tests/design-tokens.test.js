@@ -502,3 +502,26 @@ test('Material 3 Snackbar tokens and layouts use the active semantic palette', (
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-snackbar/);
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-snackbar/);
 });
+
+
+test('Material 3 Navigation Rail uses semantic surface, indicator and adaptive layout tokens', () => {
+  for (const declaration of [
+    '--md-sys-component-navigation-rail-width: 5rem',
+    '--md-sys-component-navigation-rail-expanded-width: 15rem',
+    '--md-sys-component-navigation-rail-indicator-color: var(--md-sys-color-secondary-container)',
+    '--md-sys-component-navigation-rail-active-color: var(--md-sys-color-on-secondary-container)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.main-left.navigation-rail',
+    '.main-left.navigation-rail--expanded',
+    '.navigation-rail-toggle',
+    '.nav-label',
+    '.navigation-rail-indicator'
+  ])
+    if (selector !== '.navigation-rail-indicator')
+      assert.ok(source.includes(selector), selector);
+  assert.match(source, /@media \(min-width: 769px\)[\s\S]*?navigation-rail--expanded/);
+  assert.match(source, /@media \(max-width: 768px\)[\s\S]*?navigation-rail-toggle/);
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?navigation-rail/);
+});

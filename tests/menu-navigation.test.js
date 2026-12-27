@@ -219,3 +219,28 @@ test('navigation destinations retain translated visible labels and native title 
 test('expanding a nested navigation group promotes the compact rail before opening the submenu', () => {
 	assert.match(source, /if \(expand && window\.matchMedia\('\(min-width: 769px\)'\)\.matches\)\s*this\.setNavigationRailExpanded\(true\)/);
 });
+
+
+test('collapsing the rail closes open submenus and restores their collapsed ARIA state', () => {
+	const f = fixture();
+	const trigger = {
+		attributes: { 'aria-expanded': 'true' },
+		classList: { remove(name) { this.removed = name; } },
+		setAttribute(name, value) { this.attributes[name] = value; }
+	};
+	const submenu = {
+		previousElementSibling: trigger,
+		classList: { remove(name) { this.removed = name; } },
+		style: { display: 'block', height: '20px', overflow: 'hidden', transition: 'height 200ms' },
+		inert: false
+	};
+	f.sidebar.querySelectorAll = () => [submenu];
+	f.mobile.matches = false;
+	f.menu.setNavigationRailExpanded(true, false);
+	f.menu.setNavigationRailExpanded(false, false);
+	assert.equal(submenu.inert, true);
+	assert.equal(submenu.classList.removed, 'active');
+	assert.equal(submenu.style.display, 'none');
+	assert.equal(submenu.style.height, '');
+	assert.equal(trigger.attributes['aria-expanded'], 'false');
+});
