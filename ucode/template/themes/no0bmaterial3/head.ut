@@ -271,5 +271,6 @@
 	{# LuCI takes the version for dynamically required modules from the first luci.js URL. -#}
 	<script src="{{ resource }}/luci.js?v={{ resource_version }}-no0bmaterial3-{{ readfile('/www' + media + '/js-version', 16) }}"></script>
 	<script defer src="{{ resource }}/no0bmaterial3/range-slider.js?v={{ resource_version }}-no0bmaterial3-{{ readfile('/www' + media + '/js-version', 16) }}"></script>
+	<script defer src="{{ resource }}/no0bmaterial3/snackbar.js?v={{ resource_version }}-no0bmaterial3-{{ readfile('/www' + media + '/js-version', 16) }}"></script>
 	{% endif %}
 </head>

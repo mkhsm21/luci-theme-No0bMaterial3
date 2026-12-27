@@ -471,3 +471,34 @@ test('Material 3 FABs expose small, regular, large and extended primary-action v
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-fab/);
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-fab/);
 });
+
+
+test('Material 3 Snackbar tokens and layouts use the active semantic palette', () => {
+  for (const token of [
+    '--md-sys-component-snackbar-container-color: var(--md-sys-color-inverse-surface)',
+    '--md-sys-component-snackbar-content-color: var(--md-sys-color-inverse-on-surface)',
+    '--md-sys-component-snackbar-action-color: var(--md-sys-color-inverse-primary)',
+    '--md-sys-component-snackbar-container-shape',
+    '--md-sys-component-snackbar-elevation'
+  ])
+    assert.ok(source.includes(token), token);
+
+  for (const selector of [
+    '.m3-snackbar-host',
+    '.m3-snackbar',
+    '.m3-snackbar__message',
+    '.m3-snackbar__actions',
+    '.m3-snackbar__action',
+    '.m3-snackbar__dismiss',
+    '[data-variant="success"]',
+    '[data-variant="warning"]',
+    '[data-variant="error"]',
+    '[data-layout="multi-line"]',
+    '[data-placement$="-center"]'
+  ])
+    assert.ok(source.includes(selector), selector);
+
+  assert.match(source, /@media \(max-width: 600px\)[\s\S]*?\.m3-snackbar-host/);
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-snackbar/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-snackbar/);
+});

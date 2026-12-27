@@ -125,6 +125,30 @@ forced-color states. A small progressive-enhancement script updates only the
 visual rail progress for dynamically inserted sliders; it does not own or
 rewrite the slider value.
 
+### Material 3 Snackbar
+
+Use `window.No0bMaterial3Snackbar.show({ message, ...options })` for a
+brief, non-blocking status message. The API creates a live-region host only
+when the first message is shown; it does not replace or intercept LuCI's
+native notifications.
+
+Options include `variant` (`default`, `success`, `warning`, or `error`),
+`placement` (`bottom-start`, `bottom-center`, `bottom-end`,
+`top-start`, `top-center`, or `top-end`), `layout`
+(`single-line`, `multi-line`, or automatic), `timeout` in milliseconds,
+`dismissible`, `dismissLabel`, and an optional `action` object with
+`label` and either `onClick` or a same-origin/HTTP(S) `href`. A timeout
+of `0` keeps a message visible until it is dismissed. Messages pause their
+timeout while hovered, focused, or the document is hidden. At most three
+messages are shown per placement; older messages are removed when the stack
+exceeds that limit.
+
+Error messages use an assertive alert announcement; other variants use a
+polite status announcement. Message strings are inserted as text, not HTML.
+Pass a translated `dismissLabel` from the consuming view when localizing the
+close control. Use Snackbar for concise feedback, not for critical decisions
+or content that requires a modal confirmation.
+
 ### Material 3 floating action buttons
 
 Use FABs sparingly for the single most important action in a view. Choose
