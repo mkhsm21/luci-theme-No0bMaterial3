@@ -12,8 +12,6 @@
  * Color roles — Hybrid Material 3 Expressive + Antique Celadon
  * ---------------------------------------------------------------------- */
 :root {
-  color-scheme: light;
-
   --md-sys-color-primary: var(--primary);
   --md-sys-color-on-primary: var(--text-on-accent);
   --md-sys-color-primary-container: #D0C8A8;
