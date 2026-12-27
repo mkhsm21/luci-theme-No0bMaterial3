@@ -278,3 +278,17 @@ test('button density remains adaptive on desktop and touch targets expand for co
   assert.ok(source.includes('@media (pointer: coarse)'));
   assert.ok(source.includes('min-height: var(--md-sys-size-touch-target)'));
 });
+
+
+test('LuCI section headings, descriptions, field labels and table body use Material 3 type roles', () => {
+  for (const token of [
+    '--md-sys-typescale-title-large-font-size',
+    '--md-sys-typescale-body-medium-font-size',
+    '--md-sys-typescale-label-large-font-size'
+  ])
+    assert.ok(source.includes(token), token);
+  assert.ok(source.includes('.cbi-section > h3:first-child'));
+  assert.ok(source.includes('.cbi-map-descr'));
+  assert.ok(source.includes('.cbi-value-title'));
+  assert.ok(source.includes('table,'));
+});
