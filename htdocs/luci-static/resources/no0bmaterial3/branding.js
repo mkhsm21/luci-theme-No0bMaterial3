@@ -104,13 +104,28 @@ return baseclass.extend({
 						previews.logo.wordmark.hidden = false;
 					}
 				});
+				var vector = E('svg', {
+					'class': 'no0bmaterial3-wordmark-svg',
+					'xmlns': 'http://www.w3.org/2000/svg',
+					'viewBox': '0 0 130 30',
+					'aria-hidden': 'true',
+					'focusable': 'false'
+				}, [
+					E('text', {
+						'class': 'no0bmaterial3-wordmark-primary',
+						'x': '0', 'y': '23', 'font-size': '25',
+						'font-weight': '700', 'letter-spacing': '-1.1'
+					}, [ 'No0b' ]),
+					E('text', {
+						'class': 'no0bmaterial3-wordmark-secondary',
+						'x': '64', 'y': '23', 'font-size': '25',
+						'font-weight': '700', 'letter-spacing': '-1.1'
+					}, [ 'WRT' ])
+				]);
 				var wordmark = E('span', {
 					'class': 'no0bmaterial3-wordmark no0bmaterial3-branding-preview-wordmark',
 					'role': 'img', 'aria-label': 'No0bWRT'
-				}, [
-					E('span', { 'class': 'no0bmaterial3-wordmark-primary', 'aria-hidden': 'true' }, [ 'No0b' ]),
-					E('span', { 'class': 'no0bmaterial3-wordmark-secondary', 'aria-hidden': 'true' }, [ 'WRT' ])
-				]);
+				}, [ vector ]);
 				preview = E('div', {
 					'class': 'argon-branding-preview no0bmaterial3-branding-preview',
 					'data-branding-preview': 'logo'
