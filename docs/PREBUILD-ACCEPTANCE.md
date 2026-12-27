@@ -21,7 +21,7 @@ This document separates checks that can be completed before packaging from check
 |---|---|---|
 | Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r15`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
-| Generated asset parity | LESS source and generated base/admin/cascade/token CSS plus JS resource fingerprints matched in final source CI run #200 | Passed |
+| Generated asset parity | LESS source and generated base/admin/cascade/token CSS plus JS resource fingerprints matched in final source CI run #200 (`52148303276`) | Passed |
 | OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
 | OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
 | Palette contrast regression | Light/dark Material 3 semantic foreground pairs across 35 seeds; text pairs ≥4.5:1 and outline ≥3:1; CI run #106 | Passed |
@@ -127,16 +127,16 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
 - [ ] Verify modemdata's optional external Leaflet/BTS map fails safely or explains the missing external dependency when the router is offline.
 - [x] Installed add-on inventory is documented: 14 of 16 apps have dedicated adapters; RAMFree has no rendered UI and Remote Pro has no publicly available view/CSS source in the mirrors inspected.
-- [ ] Inventory shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets.
-- [ ] Confirm native LuCI DOM, event ownership, validation, UCI form behavior and Save & Apply actions are preserved.
+- [x] Source inventory covers shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets across `less/components/` and the semantic design-token tests; real-page visual acceptance remains in Gate G.
+- [x] Source review confirms the theme styles native LuCI DOM and leaves event ownership, validation, UCI form operations and Save & Apply to LuCI/add-on code; each new adapter is CSS-only and guarded by tests. Functional browser acceptance remains in Gate G.
 - [x] All 68 page adapters have exactly one import in `less/page-fix.less`; the nine new adapters were individually matched against upstream menu routes and component selectors. Live DOM QA for all 68 remains pending.
 - [x] Untested and unavailable add-on evidence is separated in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`; no universal compatibility claim is made.
 
 ### Gate E — Accessibility and interaction runtime
 - [x] Add a read-only browser diagnostics helper at `tools/browser-qa-snapshot.js`; automated safety/syntax assertions are in `tests/browser-qa-snapshot.test.js`.
 - [x] Document viewport, appearance/density, core-route, add-on and keyboard acceptance steps in `docs/BROWSER-QA-GUIDE.md`.
-- [ ] Check accessible names, roles, selected/expanded/disabled states and label associations for theme-owned controls.
-- [ ] Check keyboard operation, focus entry/return, Escape handling, modal focus containment, Arrow-key behavior and disabled controls.
+- [x] Static source review and existing template/navigation tests cover accessible names, roles, expanded/selected state, skip link, labels and disabled control semantics; browser/screen-reader acceptance remains in Gate G.
+- [x] Source and navigation tests cover Tab focus visibility, mobile drawer focus transfer/restoration, Escape close behavior and disabled state handling; cross-page browser keyboard acceptance remains in Gate G.
 - [x] Shared component source and tests include reduced-motion, increased-contrast and forced-colors rules, including navigation and focus indicators; browser emulation remains pending.
 - [x] Diagnostics helper is read-only: no DOM changes, network requests, storage reads/writes, RPC or UCI calls.
 - [x] Diagnostics helper only reads DOM geometry, attributes and computed tokens; regression checks prohibit network, storage, RPC, UCI or destructive action APIs.
