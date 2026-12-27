@@ -7,7 +7,7 @@ on:
   workflow_call:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   package-build:
@@ -26,6 +26,9 @@ jobs:
             ucode_commit: 'b885dd0fe1e974551fb1233ca5f3aa74d80b74d9'
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - uses: actions/setup-node@v7
         with:
@@ -53,11 +56,31 @@ jobs:
           cmake --build "$ucode_dir/build" --target ucode fs_lib math_lib -j2
 
       - name: Check templates, scripts, styles, and behavior
+        id: source_check
         env:
           OPENWRT_RELEASE: ${{ matrix.openwrt_release }}
           NO0BMATERIAL3_ASSET_OUTPUT: ${{ runner.temp }}/no0bmaterial3-generated-assets
         run: |
           UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE/build/ucode" sh .github/scripts/check_theme.sh
+
+      - name: Sync generated stylesheets when source output drifts
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && matrix.openwrt_release == '24.10.8' && steps.source_check.outcome == 'failure'
+        run: |
+          generated="$RUNNER_TEMP/no0bmaterial3-generated-assets"
+          destination="htdocs/luci-static/no0bmaterial3"
+          for asset in css/base.css css/admin.css css/cascade.css css/material3-tokens.css js-version; do
+            if [ -f "$generated/$asset" ]; then
+              install -D -m 0644 "$generated/$asset" "$destination/$asset"
+            fi
+          done
+
+          if ! git diff --quiet -- "$destination/css/base.css" "$destination/css/admin.css" "$destination/css/cascade.css" "$destination/css/material3-tokens.css" "$destination/js-version"; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$destination/css/base.css" "$destination/css/admin.css" "$destination/css/cascade.css" "$destination/css/material3-tokens.css" "$destination/js-version"
+            git commit -m "build: synchronize generated theme assets"
+            git push origin "HEAD:$GITHUB_HEAD_REF"
+          fi
 
       - name: Upload generated stylesheets for source audit
         if: always() && matrix.openwrt_release == '24.10.8'
