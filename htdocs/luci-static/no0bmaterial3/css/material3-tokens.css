@@ -2205,21 +2205,9 @@ table,
   background-color: var(--md-sys-component-progress-linear-track-color);
 }
 
-.cbi-progressbar::before {
-  position: absolute;
-  inset-block-start: auto;
-  inset-block-end: calc(100% + var(--md-sys-spacing-2));
-  inset-inline-start: 0;
-  content: attr(title);
-  color: var(--md-sys-component-progress-linear-label-color);
-  font-family: var(--md-sys-typescale-label-medium-font-family);
-  font-size: var(--md-sys-typescale-label-medium-font-size);
-  font-weight: var(--md-sys-typescale-label-medium-font-weight);
-  line-height: var(--md-sys-typescale-label-medium-line-height);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+/* Keep the native LuCI track pseudo-element free of label text.
+ * The admin stylesheet renders the single capacity label with ::after.
+ */
 
 .cbi-progressbar > div {
   display: block;
