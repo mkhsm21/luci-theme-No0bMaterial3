@@ -41,7 +41,7 @@ prove compatibility with every firmware version.
 | `Makefile` | Package identity, dependencies and metadata |
 | `less/material3-tokens.css` | Material 3 semantic color, typography, spacing, shape, elevation and motion token source |
 | `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` | Packaged token stylesheet generated from the source above |
-| `htdocs/luci-static/no0bmaterial3/` | Theme CSS, images, fonts, backgrounds and icons |
+| `htdocs/luci-static/no0bmaterial3/` | Theme CSS, images, backgrounds and icons (system font stack; no bundled font binaries) |
 | `htdocs/luci-static/resources/` | LuCI JavaScript modules and views |
 | `ucode/template/themes/no0bmaterial3/` | LuCI theme templates |
 | `root/etc/config/no0bmaterial3` | Default UCI configuration |
