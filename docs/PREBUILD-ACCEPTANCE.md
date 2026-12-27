@@ -107,6 +107,8 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Add source-level route-scoped adapters for `luci-app-adguardhome` and `luci-app-nikki`; regression coverage is in `tests/third-party-adapters.test.js`.
 - [x] Add a route-scoped Internet Detector overview status adapter and regression coverage in `tests/third-party-adapters.test.js`.
 - [x] Add route-scoped SMS Tool JS, Tomato Tunnel and Bandix Plus adapters; regression coverage is in `tests/remaining-addons.test.js`.
+- [x] Add the Crontab Wizard adapter for `admin/system/crontab/wizard`; regression coverage is in `tests/crontab-wizard.test.js`.
+- [ ] Live-test the wizard's five multi-select fields, preview, command field and Add/Reset actions at desktop/mobile widths; verify native crontab writes remain owned by the add-on.
 - [ ] Live-test six SMS Tool JS routes including route changes after its own global style injection; verify modem command/forms retain native behavior.
 - [ ] Live-test Tomato Tunnel status, cards, charts, logs and service actions in Light/Dark/System without changing its dynamic app loader.
 - [ ] Live-test Bandix Plus dashboard, traffic charts, device tables and modals while switching Light/Dark/System; verify its traffic polling remains unchanged.
