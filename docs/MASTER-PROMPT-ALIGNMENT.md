@@ -29,7 +29,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer behavior and navigation tests | Source implementation and automated tests present |
 | Component library | Shared controls, forms, tables, overlays, chips, progress indicators, segmented buttons, FAB and Snackbar styles | Broad source coverage; page-by-page live QA pending |
-| Overview / dashboard | Native LuCI overview styles and optional `luci-mod-dashboard` page adapter exist; overview helper augments native interface counters | Partial: current evidence does not demonstrate a dedicated No0bMaterial3 dashboard that implements every requested memory/storage/CPU/uptime/interface card and charts |
+| Overview / dashboard | Native LuCI overview styles and an optional `luci-mod-dashboard` adapter exist; the overview helper augments native interface counters | Partial: the 2026-12-27 package snapshot contains no `luci-mod-dashboard` entry, and source does not demonstrate a dedicated data-backed No0bMaterial3 dashboard with all requested memory/storage/CPU/uptime/interface cards and charts |
 | Third-party integration | 59 page-specific LESS adapters plus shared LuCI compatibility styles | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 10 of 16 packages from the recorded device snapshot have no clearly matching dedicated adapter |
 | Modem pages | No clearly matching adapters for recorded `luci-app-3ginfo-lite` or `luci-app-modemdata` in current `less/pages/` inventory | Gap: inspect actual routes/DOM before adding scoped adapters |
 | Accessibility | Automated tests cover parts of keyboard/focus/ARIA behavior; CSS includes reduced-motion and forced-colors rules | Source coverage present; real-browser accessibility acceptance pending |
@@ -47,6 +47,18 @@ However, source files still retain documented Argon provenance and historical co
 This is not evidence of a runtime dependency on the Argon package. It is evidence that the source history is not a completely clean-room implementation. Preserve all applicable license and copyright notices. Do not delete or rename compatibility hooks without proving their consumers and impact.
 
 The router's active theme at the 2026-12-24 audit snapshot was a separate theme. No NoobGlass design, source, template or asset is intentionally introduced by this candidate. The project must continue to use the active theme only as a temporary safety fallback and not copy its implementation.
+
+
+## Router state clarification
+
+The latest available device snapshot dated 2026-12-27 reports:
+- Active theme path: `/luci-static/no0bmaterial3`.
+- Installed No0bMaterial3 package: `0.1.1-r11`.
+- `luci-theme-argon` and `luci-app-argon-config` remain installed.
+- `NoobGlass` and `Argon` are registered in `luci.themes`, but are not the active `mediaurlbase` in that snapshot.
+- No `luci-mod-dashboard` package was found in the captured installed-package list.
+
+This is a dated snapshot, not a live query. It does not authorise router-side changes. Do not assume that r14 is installed.
 
 ## 4. Source CI evidence
 
