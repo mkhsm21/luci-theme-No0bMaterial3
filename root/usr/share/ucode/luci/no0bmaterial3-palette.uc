@@ -99,7 +99,7 @@ function tone(seed, lightness, scale) {
 }
 
 export function dark_palette(color, custom) {
-	color = normalize_hex(color) ?? '#5e72e4';
+	color = normalize_hex(color) ?? '#40574b';
 	let seed = oklab(color);
 	let link = tone(seed, 0.82, 0.65);
 	// Field edges keep more chroma than the pale keyboard focus ring.
@@ -135,7 +135,7 @@ function tonal_color(seed, lightness, chroma_scale) {
 // Produce Material 3 semantic roles from a palette seed. The tonal coordinates
 // are mapped through Oklab and gamut-mapped to sRGB for deterministic output.
 export function material3_scheme(color, dark) {
-	color = normalize_hex(color) ?? '#6750a4';
+	color = normalize_hex(color) ?? '#40574b';
 
 	let primary_seed = oklab(color);
 	let secondary_seed = rotate_seed(primary_seed, 0.9396926208, -0.3420201433, 0.42);

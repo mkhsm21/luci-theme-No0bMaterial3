@@ -224,7 +224,7 @@ return view.extend({
 		o.value('material', _('Material 3 Default'));
 		o.value('antique-celadon', _('Antique Celadon'));
 		o.value('custom', _('Custom color'));
-		o.default = 'material';
+		o.default = 'antique-celadon';
 		o.rmempty = false;
 		o.cfgvalue = function(section_id) {
 			var palette = uci.get('no0bmaterial3', section_id, 'palette');
@@ -232,7 +232,7 @@ return view.extend({
 				return palette;
 			// Preserve existing installations created before palette presets existed.
 			var primary = expandHex(uci.get('no0bmaterial3', section_id, 'primary'));
-			return primary ? (primary === '#40574b' ? 'antique-celadon' : 'custom') : 'material';
+			return primary ? (primary === '#40574b' ? 'antique-celadon' : 'custom') : 'antique-celadon';
 		};
 
 		o = s.option(form.ListValue, 'density', _('Interface density'),
@@ -249,7 +249,7 @@ return view.extend({
 
 		o = s.option(ColorValue, 'primary', _('Primary color'),
 			_('A HEX color used as the custom primary color.'));
-		o.default = '#6750A4';
+		o.default = '#40574B';
 		o.rmempty = false;
 		o.depends('palette', 'custom');
 		o.retain = true;

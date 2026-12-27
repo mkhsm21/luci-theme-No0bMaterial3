@@ -34,12 +34,12 @@
 		return type(value) == 'string' && match(value, /^(0|[1-9][0-9]*)(\.[0-9]+)?$/) && +value <= maximum ? value : fallback;
 	}
 
-	const default_primary = '#6750A4';
-	const celadon_primary = '#40574B';
+	const default_primary = '#40574B';
+	const material_default_primary = '#6750A4';
 	let mode = 'normal';
 	let radius_scale = '1';
 	let primary = default_primary;
-	let color_palette = 'material';
+	let color_palette = 'antique-celadon';
 	let density = 'adaptive';
 	let dark_primary = '#A1A58A';
 	let blur_radius = '10';
@@ -57,13 +57,13 @@
 		if (index(['material', 'antique-celadon', 'custom'], configured_palette) >= 0)
 			color_palette = configured_palette;
 		else if (configured_primary == null)
-			color_palette = 'material';
+			color_palette = 'antique-celadon';
 		else
-			color_palette = lc(primary) == lc(celadon_primary) ? 'antique-celadon' : 'custom';
+			color_palette = lc(primary) == lc(default_primary) ? 'antique-celadon' : 'custom';
 		if (color_palette == 'material')
-			primary = default_primary;
+			primary = material_default_primary;
 		else if (color_palette == 'antique-celadon')
-			primary = celadon_primary;
+			primary = default_primary;
 		dark_primary = validColor(cfg.get_first('no0bmaterial3', 'global', 'dark_primary'), dark_primary);
 		blur_radius = validNumber(cfg.get_first('no0bmaterial3', 'global', 'blur'), blur_radius, 100);
 		blur_radius_dark = validNumber(cfg.get_first('no0bmaterial3', 'global', 'blur_dark'), blur_radius_dark, 100);
@@ -83,7 +83,7 @@
 	const palette = dark_palette(dark_modes.color == 'custom' ? dark_primary : primary, dark_modes.color == 'custom');
 	dark_primary = palette.primary;
 	const material3_light = material3_scheme(primary, false);
-	const material3_dark = material3_scheme(dark_primary, true);
+	const material3_dark = material3_scheme(dark_modes.color == 'custom' ? dark_primary : primary, true);
 	if (dark_modes.glass == 'inherit') {
 		blur_radius_dark = blur_radius;
 		blur_opacity_dark = blur_opacity;
@@ -147,15 +147,15 @@
 			--blur-opacity-light:{{ blur_opacity }};
 			--blur-radius-dark:{{ blur_radius_dark }}px;
 			--blur-opacity-dark:{{ blur_opacity_dark }};
-			--no0bmaterial3-wordmark-primary: var(--light-primary);
-			--no0bmaterial3-wordmark-secondary: var(--dark-primary);
+			--no0bmaterial3-wordmark-primary: var(--md-sys-color-primary);
+			--no0bmaterial3-wordmark-secondary: var(--md-sys-color-secondary);
 		}
 		:root[data-argon-mode="dark"] {
 			{% for (let role in material3_dark): %}
 			--md-sys-color-{{ role }}: {{ material3_dark[role] }};
 			{% endfor %}
 			--no0bmaterial3-wordmark-primary: var(--dark-primary);
-			--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
+			--no0bmaterial3-wordmark-secondary: var(--md-sys-color-tertiary);
 		}
 		@media (prefers-color-scheme: dark) {
 			:root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {

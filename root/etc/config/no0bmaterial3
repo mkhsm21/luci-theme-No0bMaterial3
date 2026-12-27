@@ -1,9 +1,9 @@
 config global
 	option login_style 'classic'
 	option radius_scale '1'
-	option palette 'material'
+	option palette 'antique-celadon'
 	option density 'adaptive'
-	option primary '#6750A4'
+	option primary '#40574B'
 	option dark_primary '#A1A58A'
 	option dark_primary_mode 'auto'
 	option dark_glass_mode 'inherit'
