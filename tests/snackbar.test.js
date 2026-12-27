@@ -19,10 +19,11 @@ class FakeElement {
     this.listeners = {};
     this._text = '';
     this._className = '';
+    const classes = new Set();
     this.classList = {
-      add: name => { if (!this._className.split(/\\s+/).includes(name)) this._className = (this._className + ' ' + name).trim(); },
-      remove: name => { this._className = this._className.split(/\\s+/).filter(x => x && x !== name).join(' '); },
-      contains: name => this._className.split(/\\s+/).includes(name)
+      add: name => classes.add(name),
+      remove: name => classes.delete(name),
+      contains: name => classes.has(name)
     };
   }
   set className(value) { this._className = value; }
@@ -83,8 +84,9 @@ test('Snackbar inserts message as text and announces status politely', () => {
   assert.equal(result.element.getAttribute('role'), 'status');
   assert.equal(result.element.getAttribute('aria-live'), 'polite');
   assert.equal(result.element.getAttribute('data-variant'), 'default');
-  assert.equal(result.element.children.length, 1);
+  assert.equal(result.element.children.length, 2);
   assert.equal(result.element.children[0].children[0].textContent, '<img src=x onerror=alert(1)>');
+  assert.equal(result.element.children[1].children.length, 1);
   assert.equal(result.element.children[0].children[0].children.length, 0);
 });
 
