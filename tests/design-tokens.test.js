@@ -500,6 +500,7 @@ test('Material 3 Snackbar tokens and layouts use the active semantic palette', (
 
   assert.match(source, /@media \(max-width: 600px\)[\s\S]*?\.m3-snackbar-host/);
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-snackbar/);
+  assert.match(source, /\.main-left\.navigation-rail:not\(\.navigation-rail--expanded\)[\s\S]*?\.active::before/);
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-snackbar/);
 });
 

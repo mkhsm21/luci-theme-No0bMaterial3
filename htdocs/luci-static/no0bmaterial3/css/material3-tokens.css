@@ -3128,12 +3128,12 @@ table,
     text-align: center;
   }
 
-  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active {
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active {
     color: var(--md-sys-component-navigation-rail-active-color);
     background: transparent;
   }
 
-  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active::before {
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active::before {
     position: absolute;
     z-index: 0;
     inset-block-start: var(--md-sys-spacing-2);
@@ -3146,12 +3146,12 @@ table,
     transform: translateX(-50%);
   }
 
-  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active .menu-icon {
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active .menu-icon {
     z-index: 1;
     color: var(--md-sys-component-navigation-rail-active-color);
   }
 
-  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active .nav-label {
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active .nav-label {
     color: var(--md-sys-component-navigation-rail-active-color);
   }
 
