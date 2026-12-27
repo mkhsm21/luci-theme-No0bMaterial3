@@ -514,13 +514,11 @@ test('Material 3 Navigation Rail uses semantic surface, indicator and adaptive l
     assert.ok(source.includes(declaration), declaration);
   for (const selector of [
     '.main-left.navigation-rail',
-    '.main-left.navigation-rail--expanded',
+    '.main-left.navigation-rail.navigation-rail--expanded',
     '.navigation-rail-toggle',
-    '.nav-label',
-    '.navigation-rail-indicator'
+    '.nav-label'
   ])
-    if (selector !== '.navigation-rail-indicator')
-      assert.ok(source.includes(selector), selector);
+    assert.ok(source.includes(selector), selector);
   assert.match(source, /@media \(min-width: 769px\)[\s\S]*?navigation-rail--expanded/);
   assert.match(source, /@media \(max-width: 768px\)[\s\S]*?navigation-rail-toggle/);
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?navigation-rail/);
