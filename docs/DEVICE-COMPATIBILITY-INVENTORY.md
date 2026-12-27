@@ -15,6 +15,8 @@ A separate read-only check dated 2026-12-27 records:
 
 The application-version table below comes from the earlier 2026-12-24 package inventory; do not conflate its package versions with a live current-state check.
 
+Remote Pro source availability was broadened on 2026-12-28 by checking four public repository mirrors. Their default-branch trees contain no `.js` view, CSS, LESS, menu or template files beyond repository metadata and, in one mirror, a prebuilt IPK. A theme adapter cannot be written responsibly without the installed page route and DOM contract; obtain those from the router/browser QA phase instead of guessing.
+
 ## Status definitions
 
 - **Dedicated adapter present:** a matching page-specific LESS adapter exists in the repository. This is source-level evidence only; it does not prove the live page has passed visual or functional QA.
@@ -38,7 +40,7 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 | `luci-app-nikki` | `1.26.2-r1` | `less/pages/nikki.less`; scoped to `admin/services/nikki/*`, styles native CBI text editor/log views with a responsive monospace control | Dedicated source adapter present; live browser QA pending |
 | `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
 | `luci-app-ramfree` | `1.0-r3` | Upstream `view/ramfree.js` runs `sync` and `sysctl -w vm.drop_caches=3` in `load()`, then redirects to LuCI root; no rendered theme-owned UI | No page adapter applicable; do not add theme styling or change the add-on's memory-clearing behavior |
-| `luci-app-remote-pro` | `2.0.0` | Public repository `lutfiwidianto/luci-app-remote-pro` exposes only `README.md` and `version.json` at the inspected branch; no LuCI view/CSS files were available to inspect | Adapter deferred until exact installed route and rendered DOM/source are available |
+| `luci-app-remote-pro` | `2.0.0` | Four public mirrors checked (`lutfiwidianto`, `tempikanget`, `simin-ben`, `regarstore`) expose only README/version metadata (one also hosts a prebuilt IPK); none contains LuCI view/CSS source in its default branch | Adapter deferred until exact installed route and rendered DOM/source are available |
 | `luci-app-sms-tool-js` | `2.0.41` | `less/pages/sms-tool-js.less`; scoped to six modem messaging routes, adapts SMS table, command output, progress and narrow-screen layout | Dedicated source adapter present; live browser QA pending |
 | `luci-app-tailscale` | `1.2.6-r1` | `less/pages/tailscale.less` | Dedicated adapter present; live QA pending |
 | `luci-app-tomato-tunnel` | `1.8.2-r1` | `less/pages/tomato-tunnel.less`; scoped to `admin/services/tomato-tunnel`, maps its own cards, tiles, charts, status and logs to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
