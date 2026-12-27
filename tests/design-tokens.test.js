@@ -292,3 +292,18 @@ test('LuCI section headings, descriptions, field labels and table body use Mater
   assert.ok(source.includes('.cbi-value-title'));
   assert.ok(source.includes('table,'));
 });
+
+
+test('realtime charts and OpenClash plugin status colors follow Material 3 semantic roles', () => {
+  for (const declaration of [
+    '--md-sys-color-chart-series-1: var(--md-sys-color-primary)',
+    '--md-sys-color-chart-series-2: var(--md-sys-color-secondary)',
+    '--md-sys-color-chart-series-3: var(--md-sys-color-tertiary)',
+    '--md-sys-color-chart-series-4: var(--md-sys-color-info)',
+    '--md-sys-color-chart-series-5: var(--md-sys-color-warning)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  assert.ok(source.includes('[data-page^="admin-services-openclash"]'));
+  assert.ok(source.includes('color: var(--md-sys-color-success) !important'));
+  assert.ok(source.includes('color: var(--md-sys-color-error) !important'));
+});

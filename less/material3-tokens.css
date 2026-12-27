@@ -1694,3 +1694,44 @@ table,
   letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
 }
 
+/* Data visualization and plugin adapters inherit the active palette. */
+:root {
+  --md-sys-color-chart-series-1: var(--md-sys-color-primary);
+  --md-sys-color-chart-series-2: var(--md-sys-color-secondary);
+  --md-sys-color-chart-series-3: var(--md-sys-color-tertiary);
+  --md-sys-color-chart-series-4: var(--md-sys-color-info);
+  --md-sys-color-chart-series-5: var(--md-sys-color-warning);
+  --chart-series-1: var(--md-sys-color-chart-series-1);
+  --chart-series-2: var(--md-sys-color-chart-series-2);
+  --chart-series-3: var(--md-sys-color-chart-series-3);
+  --chart-series-4: var(--md-sys-color-chart-series-4);
+  --chart-series-5: var(--md-sys-color-chart-series-5);
+}
+
+/* OpenClash: derive interaction tones from the live seed and keep status green semantic. */
+[data-page^="admin-services-openclash"] {
+  --oc-accent-hover: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary));
+  --oc-accent-strong: color-mix(in srgb, var(--md-sys-color-primary) 78%, var(--md-sys-color-on-primary));
+}
+[data-page^="admin-services-openclash"] :is(
+  b.oc-txt-good,
+  b[style*="color:green"],
+  b[style*="color: green"],
+  b[color="green"],
+  font[style*="color:green"],
+  font[style*="color: green"],
+  font[color="green"]
+) {
+  color: var(--md-sys-color-success) !important;
+}
+[data-page^="admin-services-openclash"] :is(
+  b[style*="color:red"],
+  b[style*="color: red"],
+  b[color="red"],
+  font[style*="color:red"],
+  font[style*="color: red"],
+  font[color="red"]
+) {
+  color: var(--md-sys-color-error) !important;
+}
+
