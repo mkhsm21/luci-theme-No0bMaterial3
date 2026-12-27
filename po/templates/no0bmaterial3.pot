@@ -17,10 +17,6 @@ msgstr ""
 msgid "A HEX Color (default: #A1A58A)."
 msgstr ""
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr ""
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr ""
