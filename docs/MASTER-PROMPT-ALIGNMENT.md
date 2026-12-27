@@ -24,7 +24,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Native LuCI theme | OpenWrt package Makefile, Ucode theme templates, UCI defaults, menu and RPC registration | Source implementation present |
 | Preserve LuCI behavior | Native LuCI pages and widgets are styled/adapted; no replacement LuCI backend | Source intent present; live functional QA pending |
 | Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles, 35-seed light/dark contrast regression and shared-component semantic color audit | Source and automated contrast/component token tests pass; visual/browser acceptance pending |
-| Typography and font redistribution | System stack uses Roboto/Noto Sans/platform sans-serif fallbacks; no WOFF2 fonts are bundled | Source decision implemented and regression test added; browser typography QA pending |
+| Typography and asset redistribution | System stack uses local Roboto/Noto Sans/platform fallbacks; no WOFF2 binaries are bundled; unverified bg1.webp removed and replaced with project-created SVG; 40 inherited assets are blob-identical to Argon and 5 rebranded/3 project-only assets are recorded | Source and asset provenance regression tests added; browser typography/background QA pending |
 | Light, Dark and System modes | Shared theme tokens and appearance RPC/UI | Source implementation and automated tests present |
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer, focus restoration, locked CSS/JS 768px/769px boundary and safe-area handling with `viewport-fit=cover` | Source implementation, breakpoint and safe-area regressions passed on both OpenWrt targets in run #188; live viewport acceptance pending |
@@ -42,7 +42,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Performance | Vanilla LuCI modules and scoped DOM enhancement; build/check scripts perform syntax and behavior checks | Partial: no current live router CPU/RAM/polling profile is recorded |
 | Offline operation | Local wallpaper option and local assets exist; online wallpaper RPC is optional and configured off by default in shipped UCI defaults | Source design supports offline core use; complete network-disabled runtime test pending |
 | Backup and rollback | Theme configuration preservation, upgrade keep rules and non-destructive registration tests exist | Source-level safety present; end-to-end rollback validation pending |
-| Documentation | README, development guide, release history, upstream-origin record and this audit matrix | Present; continue updating as findings are closed |
+| Documentation | README, development guide, release history, upstream-origin record, asset provenance, device compatibility, browser QA and pre-build acceptance documents | Present; continue updating as findings are closed |
 
 ## 3. Source lineage and independence
 
