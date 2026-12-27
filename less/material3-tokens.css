@@ -1491,3 +1491,160 @@ table tbody tr:hover,
   color: var(--md-sys-color-on-error-container);
 }
 
+/* Form fields and buttons — explicit Material 3 interaction states. */
+:root {
+  --md-sys-component-field-outline: var(--md-sys-color-outline);
+  --md-sys-component-field-outline-focus: var(--md-sys-color-primary);
+  --md-sys-component-field-outline-error: var(--md-sys-color-error);
+  --md-sys-component-field-container: var(--md-sys-color-surface-container-lowest);
+  --md-sys-component-field-container-disabled: var(--md-sys-color-surface-container-high);
+  --md-sys-component-field-label: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-field-label-focus: var(--md-sys-color-primary);
+  --md-sys-component-field-label-error: var(--md-sys-color-error);
+  --md-sys-component-field-focus-ring: color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+}
+
+/* Shared outlined field geometry and tonal fills. */
+.cbi-value-field :is(
+  input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+  select,
+  textarea,
+  .cbi-dropdown:not(.btn, .cbi-button)
+),
+.modal :is(input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), select, textarea) {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-field-container);
+  border: 1px solid var(--md-sys-component-field-outline);
+  border-radius: var(--md-sys-component-input-container-shape);
+  font-family: var(--md-sys-typescale-body-large-font-family);
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  font-weight: var(--md-sys-typescale-body-large-font-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):is(:hover):not(:disabled, [disabled], [readonly]),
+.modal :is(input, select, textarea):hover:not(:disabled, [disabled], [readonly]) {
+  border-color: var(--md-sys-color-on-surface);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):focus-visible,
+.modal :is(input, select, textarea):focus-visible {
+  border-color: var(--md-sys-component-field-outline-focus);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--md-sys-component-field-focus-ring);
+}
+.cbi-value-title {
+  color: var(--md-sys-component-field-label);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+.cbi-value-description {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+.cbi-value:has([aria-invalid="true"]) > .cbi-value-title,
+.cbi-value:has(.cbi-input-invalid) > .cbi-value-title {
+  color: var(--md-sys-component-field-label-error);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown)[aria-invalid="true"],
+.cbi-value-field .cbi-input-invalid,
+.modal :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--md-sys-component-field-outline-error) !important;
+  box-shadow: 0 0 0 1px var(--md-sys-component-field-outline-error);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):is(:disabled, [disabled]),
+.modal :is(input, select, textarea):disabled {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-field-container-disabled);
+  border-color: var(--md-sys-color-outline-variant);
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+/* Semantic button roles preserve LuCI's existing classes and click behavior. */
+:root {
+  --md-sys-component-button-primary-container: var(--md-sys-color-primary);
+  --md-sys-component-button-primary-on-container: var(--md-sys-color-on-primary);
+  --md-sys-component-button-tonal-container: var(--md-sys-color-secondary-container);
+  --md-sys-component-button-tonal-on-container: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-button-neutral-container: var(--md-sys-color-surface-container-high);
+  --md-sys-component-button-neutral-on-container: var(--md-sys-color-on-surface);
+  --md-sys-component-button-danger-container: var(--md-sys-color-error);
+  --md-sys-component-button-danger-on-container: var(--md-sys-color-on-error);
+}
+.btn,
+.cbi-button,
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  min-height: var(--md-sys-size-touch-target);
+  border-radius: var(--md-sys-component-button-container-shape);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+.btn.primary,
+.cbi-button-save,
+.cbi-button-positive,
+.cbi-button-add,
+.cbi-page-actions .cbi-button-save,
+.cbi-button[value="Enable"],
+.cbi-button[value="Scan"],
+.cbi-button[value^="Back"] {
+  color: var(--md-sys-component-button-primary-on-container) !important;
+  background-color: var(--md-sys-component-button-primary-container);
+  border-color: var(--md-sys-component-button-primary-container);
+}
+.cbi-button-edit,
+.cbi-button-apply,
+.cbi-button-reload,
+.cbi-button-action,
+.cbi-button[value="Submit"],
+.cbi-button[value="Upload"],
+.cbi-button[value$="Apply"] {
+  color: var(--md-sys-component-button-tonal-on-container) !important;
+  background-color: var(--md-sys-component-button-tonal-container);
+  border-color: var(--md-sys-component-button-tonal-container);
+}
+.cbi-button-find,
+.cbi-button-neutral,
+.cbi-button-up,
+.cbi-button-down,
+.cbi-button[name="restart"],
+.cbi-button[name="zero"] {
+  color: var(--md-sys-component-button-neutral-on-container) !important;
+  background-color: var(--md-sys-component-button-neutral-container);
+  border-color: var(--md-sys-color-outline-variant);
+}
+.cbi-button-remove,
+.cbi-button-negative,
+.cbi-section-remove > .cbi-button,
+.btn.danger,
+.btn.btn-danger,
+.cbi-button[value="Stop"],
+.cbi-button[value="Kill"] {
+  color: var(--md-sys-component-button-danger-on-container) !important;
+  background-color: var(--md-sys-component-button-danger-container);
+  border-color: var(--md-sys-component-button-danger-container);
+}
+.btn:focus-visible,
+.cbi-button:focus-visible,
+input:where([type="button"], [type="submit"], [type="reset"]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+

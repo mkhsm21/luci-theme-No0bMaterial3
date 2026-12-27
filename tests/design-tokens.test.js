@@ -250,3 +250,24 @@ test('validation errors retain dedicated Material 3 error-container surfaces', (
   assert.ok(source.includes('border-color: var(--md-sys-color-error) !important'));
   assert.ok(source.includes('[aria-invalid="true"]'));
 });
+
+
+test('form fields and button variants share Material 3 interaction and semantic roles', () => {
+  for (const declaration of [
+    '--md-sys-component-field-outline: var(--md-sys-color-outline)',
+    '--md-sys-component-field-outline-focus: var(--md-sys-color-primary)',
+    '--md-sys-component-field-outline-error: var(--md-sys-color-error)',
+    '--md-sys-component-button-primary-container: var(--md-sys-color-primary)',
+    '--md-sys-component-button-tonal-container: var(--md-sys-color-secondary-container)',
+    '--md-sys-component-button-danger-container: var(--md-sys-color-error)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.cbi-value-field :is(input, select, textarea, .cbi-dropdown):focus-visible',
+    '.cbi-value:has([aria-invalid="true"]) > .cbi-value-title',
+    '.cbi-button-action',
+    '.cbi-button-remove',
+    '.btn:focus-visible'
+  ])
+    assert.ok(source.includes(selector), selector);
+});
