@@ -24,10 +24,6 @@ msgstr "0 为完全透明，1 为完全不透明（建议使用 0 或 0.5）。"
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "十六进制颜色值（默认：#A1A58A）。"
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "十六进制颜色值（默认：#40574B）。"
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "操作"
