@@ -41,7 +41,7 @@ Test these viewport sizes in the browser's responsive/device toolbar. Use the CS
 | Desktop | 1440×900 |
 | Large desktop | 1920×1080 |
 
-Also test one width immediately below and above each breakpoint in `less/responsive.less` and the menu navigation module. Record the exact CSS viewport width in each result.
+Also test one width immediately below and above each breakpoint in `less/responsive.less` and the menu navigation module. Record the exact CSS viewport width in each result. On devices with display cutouts or a home indicator, verify the header, drawer controls, content margins and footer remain inside the safe area; on standard desktops, confirm the safe-area fallback adds no spacing.
 
 ## 3. Appearance and density matrix
 
