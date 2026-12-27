@@ -292,7 +292,7 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(image, /aria-label="No0bWRT"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
-		assert.match(image, /img\/bg1.webp/);
+		assert.match(image, /img\/background-default.webp/);
 		assert.doesNotMatch(image, /<video/);
 		assert.match(image, /--dark-primary: #[0-9a-f]{6}/i);
 		assert.match(renderer.render('sysauth', { fuser: 'root' }).html, /Invalid username and\/or password/);
@@ -312,7 +312,7 @@ test('anonymous login renders the alternate Bing image origin for old and new ca
 			});
 			assert.ok(html.includes('src="https://' + host + imagePath.replace('&', '&amp;') + '"'));
 			assert.ok(html.includes('data-mirror="https://' + hosts[1 - index] + imagePath.replace('&', '&amp;') + '"'));
-			assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/bg1\.webp"/);
+			assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/background-default\.webp"/);
 		}
 		const { html } = renderer.render('sysauth', {
 			settings: { online_wallpaper: 'unsplash' },
