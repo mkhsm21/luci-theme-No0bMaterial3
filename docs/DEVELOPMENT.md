@@ -112,6 +112,19 @@ and state markers, but map their presentation to the active palette where
 possible.
 
 
+### Material 3 range slider
+
+The native LuCI `RangeSlider` widget renders `.cbi-range-slider` with an
+`input[type="range"]`, a `cbi-range-slider-value` output, and optional
+calculated output/unit elements. Keep that markup and LuCI's own input/change,
+validation and submission behavior intact.
+
+The theme styles the native control with Material 3 active/inactive rails,
+a primary handle, a tonal value output, keyboard focus, disabled and
+forced-color states. A small progressive-enhancement script updates only the
+visual rail progress for dynamically inserted sliders; it does not own or
+rewrite the slider value.
+
 ### Material 3 chips
 
 Reusable chip markup uses the `.m3-chip` class with one variant modifier:

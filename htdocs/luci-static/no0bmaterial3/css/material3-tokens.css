@@ -1946,3 +1946,210 @@ table,
     outline-color: Highlight;
   }
 }
+
+
+/* Material 3 range slider — LuCI's native RangeSlider widget contract. */
+:root {
+  --md-sys-component-slider-track-height: 0.25rem;
+  --md-sys-component-slider-handle-size: 1.25rem;
+  --md-sys-component-slider-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-slider-active-track-color: var(--md-sys-color-primary);
+  --md-sys-component-slider-handle-color: var(--md-sys-color-primary);
+  --md-sys-component-slider-value-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-slider-value-text-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-slider-focus-halo: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+}
+
+/*
+ * LuCI 24.10 and 25.12 render RangeSlider as:
+ * .cbi-range-slider > input[type=range] + output.cbi-range-slider-value
+ * An optional calculated output and unit suffix follow those elements.
+ */
+.cbi-range-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--md-sys-spacing-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.cbi-range-slider > input[type="range"] {
+  --no0bmaterial3-slider-progress: 0%;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--md-sys-size-touch-target);
+  min-height: var(--md-sys-size-touch-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--md-sys-color-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: linear-gradient(
+    to right,
+    var(--md-sys-component-slider-active-track-color) 0,
+    var(--md-sys-component-slider-active-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) 100%
+  );
+}
+
+.cbi-range-slider > input[type="range"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--md-sys-component-slider-handle-size);
+  height: var(--md-sys-component-slider-handle-size);
+  margin-top: calc((var(--md-sys-component-slider-track-height) - var(--md-sys-component-slider-handle-size)) / 2);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-handle-color);
+  box-shadow: var(--md-sys-elevation-level1);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-track {
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-track-color);
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-progress {
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-active-track-color);
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--md-sys-component-slider-handle-size);
+  height: var(--md-sys-component-slider-handle-size);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-handle-color);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+:root[dir="rtl"] .cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track {
+  background-image: linear-gradient(
+    to left,
+    var(--md-sys-component-slider-active-track-color) 0,
+    var(--md-sys-component-slider-active-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) 100%
+  );
+}
+
+.cbi-range-slider > input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 0.375rem var(--md-sys-component-slider-focus-halo),
+    var(--md-sys-elevation-level1);
+}
+
+.cbi-range-slider > input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 0.375rem var(--md-sys-component-slider-focus-halo),
+    var(--md-sys-elevation-level1);
+}
+
+.cbi-range-slider > input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-webkit-slider-runnable-track {
+  background: var(--md-sys-color-surface-container);
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-webkit-slider-thumb,
+.cbi-range-slider > input[type="range"]:disabled::-moz-range-thumb {
+  background: var(--md-sys-color-outline);
+  box-shadow: none;
+}
+
+.cbi-range-slider > output.cbi-range-slider-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5em;
+  min-height: 2rem;
+  padding: 0 var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-component-slider-value-text-color);
+  background: var(--md-sys-component-slider-value-container-color);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cbi-range-slider > output.cbi-range-slider-calc,
+.cbi-range-slider > .cbi-range-slider-calc-units {
+  grid-row: 2;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+.cbi-range-slider > output.cbi-range-slider-calc {
+  grid-column: 1;
+}
+
+.cbi-range-slider > .cbi-range-slider-calc-units {
+  grid-column: 2;
+}
+
+.cbi-range-slider > br {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cbi-range-slider > input[type="range"]::-webkit-slider-thumb,
+  .cbi-range-slider > input[type="range"]::-moz-range-thumb {
+    transition: box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+}
+
+@media (forced-colors: active) {
+  .cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track,
+  .cbi-range-slider > input[type="range"]::-moz-range-track {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .cbi-range-slider > input[type="range"]::-moz-range-progress {
+    background: Highlight;
+  }
+
+  .cbi-range-slider > input[type="range"]::-webkit-slider-thumb,
+  .cbi-range-slider > input[type="range"]::-moz-range-thumb {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .cbi-range-slider > output.cbi-range-slider-value {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}

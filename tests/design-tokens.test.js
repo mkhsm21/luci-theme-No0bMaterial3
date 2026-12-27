@@ -344,3 +344,41 @@ test('Material 3 chips expose reusable assist, filter, input and suggestion vari
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-chip/);
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-chip/);
 });
+
+
+test('LuCI range sliders use the Material 3 active rail, handle, value and accessible states', () => {
+  for (const declaration of [
+    '--md-sys-component-slider-track-height: 0.25rem',
+    '--md-sys-component-slider-handle-size: 1.25rem',
+    '--md-sys-component-slider-track-color: var(--md-sys-color-surface-container-high)',
+    '--md-sys-component-slider-active-track-color: var(--md-sys-color-primary)',
+    '--md-sys-component-slider-handle-color: var(--md-sys-color-primary)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.cbi-range-slider {',
+    '.cbi-range-slider > input[type="range"]',
+    '::-webkit-slider-runnable-track',
+    '::-webkit-slider-thumb',
+    '::-moz-range-track',
+    '::-moz-range-progress',
+    '::-moz-range-thumb',
+    'output.cbi-range-slider-value',
+    ':focus-visible',
+    ':disabled'
+  ])
+    assert.ok(source.includes(selector), selector);
+
+  const runtime = fs.readFileSync(
+    path.join(root, 'htdocs/luci-static/resources/no0bmaterial3/range-slider.js'),
+    'utf8'
+  );
+  const head = fs.readFileSync(
+    path.join(root, 'ucode/template/themes/no0bmaterial3/head.ut'),
+    'utf8'
+  );
+  assert.match(runtime, /--no0bmaterial3-slider-progress/);
+  assert.match(runtime, /addEventListener\('input'/);
+  assert.match(runtime, /MutationObserver/);
+  assert.match(head, /no0bmaterial3\/range-slider\.js/);
+});
