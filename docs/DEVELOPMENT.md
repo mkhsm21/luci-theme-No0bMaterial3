@@ -125,6 +125,26 @@ forced-color states. A small progressive-enhancement script updates only the
 visual rail progress for dynamically inserted sliders; it does not own or
 rewrite the slider value.
 
+### Material 3 Navigation Rail
+
+The desktop shell uses a single LuCI menu tree in `#mainmenu`. On desktop
+(`min-width: 769px`), `.main-left.navigation-rail` starts as an 80px
+icon-and-label rail. The `.navigation-rail-toggle` button expands it to the
+full 240px sidebar and collapses it back. The expanded preference is stored
+under `no0bmaterial3-navigation-rail` in local storage; storage failures fall
+back to the compact rail for the current page.
+
+Top-level items retain native links or buttons, translated text labels,
+`title` tooltips, active-page semantics and submenu ARIA state. Selecting a
+top-level group while the rail is compact first expands the rail so its child
+items remain visible and operable. Submenu links and tab navigation continue
+to be rendered by LuCI's existing menu tree; no duplicate menu is created.
+
+At 768px and below, the rail toggle is hidden and the existing modal drawer
+interaction remains in control. Reduced-motion and forced-color preferences
+are respected. The rail is a progressive enhancement: if its JavaScript is
+unavailable, the original expanded sidebar remains usable.
+
 ### Material 3 Snackbar
 
 Use `window.No0bMaterial3Snackbar.show({ message, ...options })` for a
