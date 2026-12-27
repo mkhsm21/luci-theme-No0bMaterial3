@@ -5881,6 +5881,86 @@ pre.command-output {
 #cbi-smartdns .cbi-section-node {
   padding: 16px;
 }
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span[style*="success-color-high"] {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--md-sys-color-success);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container) !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span[style*="error-color-high"] {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container) !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-adguardhome"] .cbi-value-field output {
+    flex-wrap: wrap;
+  }
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field textarea,
+body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  overflow-wrap: normal;
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field textarea:focus-visible,
+body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-dynlist,
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-dropdown,
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-input-select {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-services-nikki"] .cbi-section-table,
+body[data-page^="admin-services-nikki"] .table {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-services-nikki"] .cbi-modal {
+  max-width: 56rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-nikki"] .cbi-value-field textarea,
+  body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea {
+    max-height: 58vh;
+    font-size: 0.75rem;
+  }
+  body[data-page^="admin-services-nikki"] .cbi-modal {
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
 #cbi-docker .cbi-section .cbi-section-node {
   box-sizing: border-box;
   padding: 16px;
