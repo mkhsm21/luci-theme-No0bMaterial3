@@ -1,12 +1,12 @@
 ## 预览版 / Preview
 
-- Argon 设置已集成到主题：配色、登录样式、背景和自定义图标在同一版本中维护。
+- No0bMaterial3 的配色、登录样式、背景和自定义图标均由主题统一管理。
 - 新安装只需主题和所需语言包。
-- 已安装旧配置插件时，先安装同一发行版的 `luci-app-argon-config` 空兼容包，再单独升级主题，以保留配置并交接文件。不要合并为同一次安装或强制覆盖。
+- 现有 Argon 配置不会自动迁移、覆盖或删除。升级前请手动备份 `/etc/config/argon`；No0bMaterial3 使用独立的 `/etc/config/no0bmaterial3` 配置。
 
-- Argon settings, wallpaper uploads, login layouts, and branding are included in the theme.
+- No0bMaterial3 appearance, wallpapers, login layouts, and custom branding are managed by the theme itself.
 - Fresh installations need only the theme and desired language packages.
-- If the older configuration plugin is installed, install this release's empty `luci-app-argon-config` compatibility package first, then upgrade the theme in a separate command to preserve configuration and transfer file ownership.
+- Existing Argon configuration is not automatically migrated, overwritten, or deleted. Back up `/etc/config/argon` manually before upgrading; No0bMaterial3 uses its separate `/etc/config/no0bmaterial3` configuration.
 
 | 固件包管理器 / Package manager | 安装包 / Package |
 | --- | --- |

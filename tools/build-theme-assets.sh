@@ -2,13 +2,14 @@
 # Compile styles and fingerprint the resources that LuCI loads by module name.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-output=${1:-"$root/htdocs/luci-static/argon"}
+output=${1:-"$root/htdocs/luci-static/no0bmaterial3"}
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 mkdir -p "$tmpdir/css"
 for sheet in base admin; do
 	"${LESSC:-lessc}" "$root/less/$sheet.less" "$tmpdir/css/$sheet.css"
 done
+cp "$root/less/material3-tokens.css" "$tmpdir/css/material3-tokens.css"
 
 digest() { sha256sum "$1" | cut -c1-16; }
 "${LESSC:-lessc}" --modify-var="base-version='$(digest "$tmpdir/css/base.css")'" \

@@ -1,0 +1,439 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: No0bMaterial3\n"
+"POT-Creation-Date: 2026-12-27 00:04+0700\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:277
+msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:227
+msgid "0 transparent - 1 opaque (suggest: transparent: 0 or translucent preset: 0.5)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:252
+msgid "A HEX Color (default: #A1A58A)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
+msgid "Action"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:165
+msgid "Admin page glass effect"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:161
+msgid "Admin page wallpaper"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:62
+msgid "Another update is running. Please try again."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:125
+msgid "Applies the next time you open the login page."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:241
+msgid "Automatic"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:240
+msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:375
+msgid "Background file list"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:155
+msgid "Bing"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:24
+msgid "Browser icon"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:154
+msgid "Built-in"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:210
+msgid "Buttons"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:122
+msgid "Centered card"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:107
+msgid "Changes apply immediately. Reload open pages to update their icons."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:121
+msgid "Classic sidebar"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:47
+msgid "Close"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:202
+msgid "Corner radius"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:242 htdocs/luci-static/resources/view/no0bmaterial3-config.js:261
+msgid "Custom"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:113
+msgid "Custom branding"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:43 htdocs/luci-static/resources/view/no0bmaterial3-config.js:182
+msgid "Dark mode"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:239
+msgid "Dark mode colors"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:258
+msgid "Dark mode login panel"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:209
+msgid "Default"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-sshkeys.js:33 htdocs/luci-static/resources/view/no0bmaterial3-config.js:370
+msgid "Delete"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-sshkeys.js:34
+msgid "Delete key"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:47
+msgid "Expecting: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:365
+msgid "Failed to delete file: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:103
+msgid "Failed to list background files: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:95
+msgid "Failed to read available space: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:329
+msgid "Failed to upload file: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:344
+msgid "Filename"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:316
+msgid "Files will be uploaded to <code>%s</code>."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:260
+msgid "Follow light mode"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:43 htdocs/luci-static/resources/view/no0bmaterial3-config.js:180
+msgid "Follow system"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:73
+msgid "Go to password configuration..."
+msgstr ""
+
+#: root/usr/share/rpcd/acl.d/luci-theme-no0bmaterial3.json
+msgid "Grant access to No0bMaterial3 theme configuration and services"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:114
+msgid "Here you can set the blur and transparency of the login page of No0bMaterial3, and manage the background pictures and videos."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:60
+msgid "Invalid PNG image or dimensions."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_form.ut:13
+msgid "Invalid username and/or password! Please try again."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:80
+msgid "JavaScript required!"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:234 htdocs/luci-static/resources/view/no0bmaterial3-config.js:286
+msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:43 htdocs/luci-static/resources/view/no0bmaterial3-config.js:181
+msgid "Light mode"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_form.ut:55
+msgid "Log in"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:24
+msgid "Login logo"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:124
+msgid "Login page style"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:233
+msgid "Login panel blur"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:226
+msgid "Login panel opacity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:345
+msgid "Modified date"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_background.ut:77
+msgid "Mute background video"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:44
+msgid "Navigation"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:372
+msgid "No files found."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:70
+msgid "No password set!"
+msgstr ""
+
+#: root/usr/share/luci/menu.d/luci-theme-no0bmaterial3.json
+msgid "No0bMaterial3 Settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:113
+msgid "No0bMaterial3 configuration"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:104
+msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_form.ut:27 ucode/template/themes/no0bmaterial3/login_form.ut:28
+msgid "Password"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_background.ut:76
+msgid "Pause background video"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_background.ut:76
+msgid "Play background video"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
+msgid "Primary color"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-sshkeys.js:47
+msgid "Public key"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:70
+msgid "Read-only"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-overview.js:39
+msgid "Received bytes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:173
+msgid "Required when using Unsplash wallpapers."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:98
+msgid "Restore default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:295
+msgid "Save current settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:293
+msgid "Save settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:140
+msgid "Saving theme mode…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:346
+msgid "Size"
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:38
+msgid "Skip to content"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:203
+msgid "Square corners"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:116
+msgid "Theme configuration"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:114 htdocs/luci-static/resources/no0bmaterial3-appearance.js:46 htdocs/luci-static/resources/no0bmaterial3-appearance.js:61 htdocs/luci-static/resources/view/no0bmaterial3-config.js:179
+msgid "Theme mode"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:166
+msgid "Theme mode saved."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:71
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:55
+msgid "Toggle navigation"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-overview.js:38
+msgid "Transmitted bytes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:166
+msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:110
+msgid "Unable to load custom branding. Reload this page or reinstall the theme."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:64
+msgid "Unable to save custom branding."
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3-appearance.js:155
+msgid "Unable to save theme mode. Please try again."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:156
+msgid "Unsplash"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:172
+msgid "Unsplash API access key"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:97
+msgid "Upload PNG..."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:315
+msgid "Upload background"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:309
+msgid "Upload background (available space: %1024.2mB)"
+msgstr ""
+
+#: htdocs/luci-static/resources/no0bmaterial3/branding.js:106
+msgid "Upload for both..."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:318
+msgid "Upload..."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:259
+msgid "Use the same opacity and blur in both modes, or customize the dark login panel."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/login_form.ut:22 ucode/template/themes/no0bmaterial3/login_form.ut:23
+msgid "Username"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:157
+msgid "Wallhaven"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:153
+msgid "Wallpaper source"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:311
+msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
+msgstr ""
+
+#: ucode/template/themes/no0bmaterial3/header.ut:81
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:285
+msgid "[Dark mode] Frosted Glass Radius"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:251
+msgid "[Dark mode] Primary Color"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:276
+msgid "[Dark mode] Transparency"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:47
+msgid "valid HEX color value"
+msgstr ""
+
+msgid "Color palette"
+msgstr ""
+
+msgid "Select a built-in palette or define a custom primary color."
+msgstr ""
+
+msgid "Material 3 Default"
+msgstr ""
+
+msgid "Antique Celadon"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "A HEX color used as the custom primary color."
+msgstr ""
+
+msgid "Interface density"
+msgstr ""
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr ""
+
+msgid "Adaptive"
+msgstr ""
+
+msgid "Comfortable"
+msgstr ""
+
+msgid "Compact"
+msgstr ""

@@ -1,0 +1,14 @@
+{
+    "admin/system/no0bmaterial3-config": {
+        "title": "No0bMaterial3 Settings",
+        "order": 90,
+        "action": {
+            "type": "view",
+            "path": "no0bmaterial3-config"
+        },
+        "depends": {
+            "acl": [ "luci-theme-no0bmaterial3" ],
+            "uci": { "no0bmaterial3": true }
+        }
+    }
+}

@@ -47,12 +47,12 @@ json_add_int() {
 }
 json_dump() { printf '%s\\n' "$FIXTURE_JSON"; }
 ''')
-        source = (ROOT / 'root/usr/libexec/rpcd/luci.argon_branding').read_text()
+        source = (ROOT / 'root/usr/libexec/rpcd/luci.no0bmaterial3_branding').read_text()
         self.script = self.root / 'rpc.sh'
         self.script.write_text(source.replace('/usr/share/libubox/jshn.sh', str(shim))
-                               .replace('/www/luci-static/argon/branding', str(self.directory))
-                               .replace('/tmp/argon_branding.lock', str(self.lock))
-                               .replace('/tmp/argon_branding_', self.prefix))
+                               .replace('/www/luci-static/no0bmaterial3/branding', str(self.directory))
+                               .replace('/tmp/no0bmaterial3_branding.lock', str(self.lock))
+                               .replace('/tmp/no0bmaterial3_branding_', self.prefix))
 
     def call(self, method, args=None, env=None):
         result = subprocess.run(['sh', str(self.script), 'call', method], input=json.dumps(args or {}) + '\n',
@@ -177,8 +177,8 @@ json_dump() { printf '%s\\n' "$FIXTURE_JSON"; }
 
     def test_backup_directory_contains_all_state_and_assets(self):
         first = self.upload()
-        keep = (ROOT / 'root/lib/upgrade/keep.d/luci-argon-branding').read_text().splitlines()
-        self.assertIn('/www/luci-static/argon/branding/', keep)
+        keep = (ROOT / 'root/lib/upgrade/keep.d/luci-no0bmaterial3-branding').read_text().splitlines()
+        self.assertIn('/www/luci-static/no0bmaterial3/branding/', keep)
         shutil.copytree(self.directory, self.root / 'backup')
         shutil.rmtree(self.directory)
         shutil.copytree(self.root / 'backup', self.directory)
@@ -187,9 +187,9 @@ json_dump() { printf '%s\\n' "$FIXTURE_JSON"; }
         self.assertTrue((self.directory / first['favicon'].replace('.png', '.webmanifest')).is_file())
 
     def test_read_acl_and_fixed_upload_scope(self):
-        acl = json.loads((ROOT / 'root/usr/share/rpcd/acl.d/luci-app-argon-config.json').read_text())['luci-app-argon-config']
-        self.assertEqual(acl['read']['ubus']['luci.argon_branding'], ['get'])
-        self.assertEqual(acl['write']['ubus']['luci.argon_branding'], ['set', 'reset'])
-        self.assertEqual(acl['write']['file']['/tmp/argon_branding_*.png'], ['write'])
+        acl = json.loads((ROOT / 'root/usr/share/rpcd/acl.d/luci-theme-no0bmaterial3.json').read_text())['luci-theme-no0bmaterial3']
+        self.assertEqual(acl['read']['ubus']['luci.no0bmaterial3_branding'], ['get'])
+        self.assertEqual(acl['write']['ubus']['luci.no0bmaterial3_branding'], ['set', 'reset'])
+        self.assertEqual(acl['write']['file']['/tmp/no0bmaterial3_branding_*.png'], ['write'])
         self.assertFalse(any('branding' in name for name in acl['read']['file']))
         self.assertFalse(any(name.startswith('/www') for name in acl['write']['file']))

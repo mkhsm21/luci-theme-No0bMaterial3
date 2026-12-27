@@ -1,148 +1,309 @@
-# Developing Argon 3.0
+# Developing No0bMaterial3
 
 [简体中文](DEVELOPMENT_ZH.md) · [README](../README.md)
 
+## Project identity
+
+No0bMaterial3 is an OpenWrt LuCI theme package.
+
+Package name: `luci-theme-no0bmaterial3`
+
+Theme identifier: `no0bmaterial3`
+
+The package has its own UCI configuration, RPC services, ACL definition,
+menu entry, static resources and LuCI template namespace.
+
 ## Build with OpenWrt
 
-From an OpenWrt build tree:
+Use an OpenWrt build tree with the LuCI feed configured.
+
+When the package is integrated through the LuCI feed:
 
 ```sh
-cd package
-git clone https://github.com/jerrykuku/luci-theme-argon.git
-cd ..
+cd ~/openwrt-24.10
 make menuconfig
-# LuCI → Themes → luci-theme-argon
-make package/luci-theme-argon/compile V=s
+make package/feeds/luci/luci-theme-no0bmaterial3/compile V=s
 ```
 
-Theme settings are included. Select the nested `compat/luci-app-argon-config` package under LuCI applications only when building the migration package. Existing translation names remain `luci-i18n-argon-config-*`.
+When the package source is placed directly under `package/`, use the
+corresponding direct package path instead.
 
-Firmware and GitHub Actions build scripts should stop cloning the old standalone `luci-app-argon-config` repository and deselect that plugin. The old `1.0-r20261008` plugin duplicates the configuration, RPC services, settings page and icons now owned by the theme, causing APK's `trying to overwrite ... owned by luci-theme-argon` errors. New firmware only needs the theme. If the old package name is required, use this repository's empty migration package and keep exactly one definition of that package in the build tree. After updating an existing build tree, run `make defconfig` and clean the old plugin's build outputs before rebuilding.
+Select No0bMaterial3 under the LuCI theme package options in menuconfig.
 
-The older `does not support ucode template precompilation` log line is LuCI's skip message, separate from the file conflict. This package disables precompilation and ships `.ut` source to avoid SDK/target ucode bytecode incompatibilities; other LuCI packages can retain precompilation.
+Build outputs depend on the configured OpenWrt target, package manager,
+SDK and feed revisions. An SDK build for another OpenWrt release does not
+prove compatibility with every firmware version.
 
-Release CI builds IPK with the OpenWrt 23.05.5 SDK and APK v3 with the 25.12.5 SDK. Ucode templates ship as source to avoid tying packages to one runtime's bytecode format.
+## Source tree
 
-Translations use `PKG_PO_VERSION` to follow the theme release, including `-r<revision>` for APK. IPK translations retain a `v` prefix (for example, `v3.0.1`) so ordinary installation upgrades the broken v3.0.0 `unknown` version. Keep that prefix in future IPK releases. CI reads each translation's internal package metadata and blocks artifact upload and publication if the version is wrong.
-
-## Source map
-
-| Location | Responsibility |
+| Path | Purpose |
 | --- | --- |
-| `less/base.less`, `less/admin.less`, `less/cascade.less` | Style entry point and import order |
-| `less/theme.less` | Light/dark palette and semantic color tokens |
-| `less/spacing.less`, `less/shape.less` | Spacing and corner tokens |
-| `less/components/` | Shared controls, tables, tabs, dialogs and appearance menu |
-| `less/pages/`, `less/page-fix.less` | LuCI/plugin adaptations and their import index |
-| `less/responsive.less` | Viewport adaptations |
-| `htdocs/luci-static/argon/` | Compiled CSS, images, fonts and SVG icons |
-| `htdocs/luci-static/resources/` | Theme settings and LuCI JavaScript modules |
-| `ucode/template/themes/argon/` | Login and application templates |
-| `root/` | UCI defaults, RPC services, ACLs and integration files |
-| `po/` | Argon Config translations |
-| `tests/` | Behavior and integration checks |
+| `Makefile` | Package identity, dependencies and metadata |
+| `less/material3-tokens.css` | Material 3 semantic color, typography, spacing, shape, elevation and motion token source |
+| `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` | Packaged token stylesheet generated from the source above |
+| `htdocs/luci-static/no0bmaterial3/` | Theme CSS, images, fonts, backgrounds and icons |
+| `htdocs/luci-static/resources/` | LuCI JavaScript modules and views |
+| `ucode/template/themes/no0bmaterial3/` | LuCI theme templates |
+| `root/etc/config/no0bmaterial3` | Default UCI configuration |
+| `root/usr/libexec/rpcd/` | RPC service implementations |
+| `root/usr/share/rpcd/acl.d/` | RPC, UCI and file permissions |
+| `root/usr/share/luci/menu.d/` | LuCI menu registration |
+| `root/usr/share/ucode/luci/` | Theme Ucode modules |
+| `po/` | Translation catalogs |
+| `tests/` | Automated tests |
+| `tools/` | Theme asset generation |
+| `.github/workflows/` | CI and release workflows |
+| `.github/scripts/` | Validation and release scripts |
 
-## Styles
+## Runtime configuration
 
-Edit LESS sources, then regenerate the committed stylesheets with LESS 4.1.3:
+The theme configuration is stored at `/etc/config/no0bmaterial3`.
+
+The LuCI settings menu node is `admin/system/no0bmaterial3-config`.
+
+The theme uses these RPC services:
+
+- `luci.no0bmaterial3`
+- `luci.no0bmaterial3_appearance`
+- `luci.no0bmaterial3_branding`
+- `luci.no0bmaterial3_wallpaper`
+
+Static resources use `/www/luci-static/no0bmaterial3/`.
+
+Ucode modules use the `luci.no0bmaterial3-*` namespace.
+
+The default palette is Antique Celadon. Material 3 Default and custom primary
+colors are available as alternatives, alongside Adaptive/Comfortable/Compact
+density settings.
+The selected density is exposed on the document root as `data-density`. Adaptive
+density responds to viewport width; coarse-pointer controls retain a comfortable
+touch target.
+
+Keep new runtime interfaces consistent with these identities. Do not
+reintroduce old Argon package, UCI, RPC or static-resource identifiers.
+
+## Styles and theme assets
+
+LESS sources maintain the theme styles. Generated stylesheets are shipped in
+`htdocs/luci-static/no0bmaterial3/css/`.
+
+After changing LESS files, rebuild the committed assets:
 
 ```sh
 npm install --global less@4.1.3
 sh tools/build-theme-assets.sh
 ```
 
-Both appearances use `base.css`. Admin pages and custom authentication interfaces also load `admin.css`. Each file has its own cache version. The standalone `cascade.css` imports both files with content hashes. Run the same command after editing theme JavaScript to regenerate `js-version` for the LuCI module loader. Each `@theme-palette` row in `theme.less` defines `role: light, dark;`; one value means both modes share it. Use semantic tokens for text, surfaces, borders and states. Legacy variable aliases exist for LuCI compatibility.
+Review `base.css`, `admin.css`, `cascade.css`, `material3-tokens.css` and `js-version`. The Material 3 token stylesheet is copied from `less/material3-tokens.css` by the build script. Do not edit the packaged copy instead of updating its source.
 
-Imports run from tokens and base controls through login/application layout, shared components, page adaptations, and responsive rules. Add common behavior to its component module; keep plugin selectors in `pages/`. The `page-fix.less` file is an import index.
+Page-specific LuCI and plugin adapters live in `less/pages/` and are
+registered through `less/page-fix.less`. Keep shared components in
+`less/components/`; page adapters should only handle markup or behavior that
+is unique to a page or application. The `tests/page-adapters.test.js` check
+ensures every page adapter is imported exactly once and that the adapter layer
+remains between shared components and responsive rules.
 
-Maintain page/card insets and section, field, control and action gaps through spacing tokens. Small screens reduce outer and card insets to `1rem`. Keep long labels wrapping and let form controls shrink to their containers. Escape native CSS `min()` expressions when LESS would evaluate them prematurely.
+Material 3 semantic component roles are authored in
+`less/material3-tokens.css` and packaged as
+`htdocs/luci-static/no0bmaterial3/css/material3-tokens.css`. Use those roles
+for cards, forms, buttons, navigation, tabs, menus, dialogs, status feedback,
+tables, tooltips and data-visualization series. Preserve plugin-specific DOM
+and state markers, but map their presentation to the active palette where
+possible.
 
-Corner tokens cover labels, controls, panels, cards and dialogs. Keep the inside edges of joined controls square. Avoid clipping entire cards: dropdowns and tooltips can extend beyond them. Tables handle their own final-row corners and narrow-screen layout.
 
-Preserve native LuCI structures and interactions. Tab bars join their following content containers; section content owns its vertical spacing. Modal actions wrap or stack as space requires, and long content scrolls through the overlay. Dropdown positioning and scrolling remain controlled by LuCI. Restrict hover effects to hover-capable devices and respect reduced motion.
+### Material 3 range slider
 
-## Templates
+The native LuCI `RangeSlider` widget renders `.cbi-range-slider` with an
+`input[type="range"]`, a `cbi-range-slider-value` output, and optional
+calculated output/unit elements. Keep that markup and LuCI's own input/change,
+validation and submission behavior intact.
 
-LuCI's `header`, `header_login`, `out_header_login`, `sysauth` and footer entry points remain available.
+The theme styles the native control with Material 3 active/inactive rails,
+a primary handle, a tonal value output, keyboard focus, disabled and
+forced-color states. A small progressive-enhancement script updates only the
+visual rail progress for dynamically inserted sliders; it does not own or
+rewrite the slider value.
 
-| Template | Responsibility |
-| --- | --- |
-| `head.ut` | Validated settings, metadata, styles and conditional application resources |
-| `sysauth.ut` | Login layout and shared template assembly |
-| `login_background.ut` | Wallpaper selection and image/video output |
-| `login_form.ut` | Authentication fields, messages and plugin content |
-| `page_scripts.ut` | Scripts shared by the footer entry points |
+### Material 3 Navigation Rail
 
-Pass local values through the second argument of `include`. Login pages do not load application LuCI modules. Only `classic` and `centered` are accepted as `login_style`; unknown values fall back to `classic`.
+The desktop shell uses a single LuCI menu tree in `#mainmenu`. On desktop
+(`min-width: 769px`), `.main-left.navigation-rail` starts as an 80px
+icon-and-label rail. The `.navigation-rail-toggle` button expands it to the
+full 240px sidebar and collapses it back. The expanded preference is stored
+under `no0bmaterial3-navigation-rail` in local storage; storage failures fall
+back to the compact rail for the current page.
 
-## Configuration and branding
+Top-level items retain native links or buttons, translated text labels,
+`title` tooltips, active-page semantics and submenu ARIA state. Selecting a
+top-level group while the rail is compact first expands the rail so its child
+items remain visible and operable. Submenu links and tab navigation continue
+to be rendered by LuCI's existing menu tree; no duplicate menu is created.
 
-Settings stay in `/etc/config/argon`; the settings route remains `/admin/system/argon-config`. Fresh installs use local backgrounds, classic login, 10px blur and 0.5 panel opacity. Existing options survive upgrades.
+At 768px and below, the rail toggle is hidden and the existing modal drawer
+interaction remains in control. Reduced-motion and forced-color preferences
+are respected. The rail is a progressive enhancement: if its JavaScript is
+unavailable, the original expanded sidebar remains usable.
 
-New installations derive dark colors from the primary seed. Existing explicit dark colors stay custom. Dark login glass settings can inherit the light values or keep independent overrides. Switching back to automatic/inherited settings retains custom values for later use.
+### Material 3 Snackbar
 
-The header appearance menu saves only its mode through `luci.argon_appearance`. The preference is device-wide and requires Argon write access. Keep this independent from pending form settings; failed saves reconcile with the stored mode.
+Use `window.No0bMaterial3Snackbar.show({ message, ...options })` for a
+brief, non-blocking status message. The API creates a live-region host only
+when the first message is shown; it does not replace or intercept LuCI's
+native notifications.
 
-Uploaded branding lives in `/www/luci-static/argon/branding/`; backgrounds live in `/www/luci-static/argon/background/`. Upload/reset operations apply immediately. Branding does not replace packaged images, and both directories are included in configuration-preserving upgrade backups. The browser icon also supplies the touch icon and manifest; existing home-screen shortcuts may need to be added again.
+Options include `variant` (`default`, `success`, `warning`, or `error`),
+`placement` (`bottom-start`, `bottom-center`, `bottom-end`,
+`top-start`, `top-center`, or `top-end`), `layout`
+(`single-line`, `multi-line`, or automatic), `timeout` in milliseconds,
+`dismissible`, `dismissLabel`, and an optional `action` object with
+`label` and either `onClick` or a root-relative/HTTP(S) `href`. A timeout
+of `0` keeps a message visible until it is dismissed. Messages pause their
+timeout while hovered, focused, or the document is hidden. At most three
+messages are shown per placement; older messages are removed when the stack
+exceeds that limit.
 
-## Menu icons
+Error messages use an assertive alert announcement; other variants use a
+polite status announcement. Message strings are inserted as text, not HTML.
+Pass a translated `dismissLabel` from the consuming view when localizing the
+close control. Use Snackbar for concise feedback, not for critical decisions
+or content that requires a modal confirmation.
 
-Top-level menu nodes resolve `htdocs/luci-static/argon/icon/<node-name>.svg`, independently of translated titles. Filenames are case-sensitive and accept letters, digits, underscores and hyphens. Missing icons use `default.svg`.
+### Material 3 floating action buttons
 
-Use monochrome SVGs with a `viewBox` and transparent background. CSS masks supply theme and interaction colors. Shared chevrons use the same 24×24 grid and 2px round strokes. See the [icon index](../htdocs/luci-static/argon/icon/README.md) for available assets. This mechanism is separate from uploaded browser icons and login logos.
+Use FABs sparingly for the single most important action in a view. Choose
+`.m3-fab` for the regular icon button, with `.m3-fab--small`,
+`.m3-fab--large`, or `.m3-fab--extended` for the corresponding size and
+labelled variant. Put an icon inside `.m3-fab__icon`; extended FABs can add a
+text node inside `.m3-fab__label`.
 
-## Static update feed deployment
+Use a native `button type="button"` for an in-place action or an `a` element
+when the action navigates. Icon-only FABs need an accessible name
+(`aria-label`); do not add redundant `role="button"` to native buttons or
+links. Keep the placement and safe-area spacing owned by the page-level view
+rather than fixing all FABs globally. The variants inherit the active
+Material 3 semantic palette and elevation, with focus, disabled, coarse-pointer,
+reduced-motion and forced-color treatments.
 
-The router reads a static `/updates/stable.json` manifest without calling the GitHub API. After publication, CI uses its own `GITHUB_TOKEN` to retrieve the official release, verifies theme and translation package SHA256 digests and sizes, and generates one artifact. GitHub Pages publishes that artifact directly; Cloudflare Pages deploys the same files from a dedicated `updates` Git branch. Packages continue to download from the pinned GitHub Release. The installer includes matching packages for existing Argon translations and the configured LuCI language when available.
+### Material 3 segmented buttons
 
-Initial maintainer setup:
+Use a labelled `role="group"` wrapper with `.m3-segmented-button` and
+native `button type="button"` children using `.m3-segmented-button__item`.
+Expose each toggle state with `aria-pressed="true|false"`; the consuming
+view owns the selection logic and updates this state. This supports both
+single-choice and multi-choice groups without replacing native keyboard or
+button behavior.
 
-1. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Allow the default branch and release tags in the `github-pages` environment. The workflow needs `contents: write` to publish the `updates` branch.
-2. Once this code is on the default branch, manually run **Publish update feeds**. This initializes GitHub Pages and creates the `updates` branch from the latest stable release, without publishing a new version or requiring CF setup first.
-3. Create a Cloudflare Pages **Git integration** project connected to this GitHub repository. Set production branch to `updates`, framework to **None**, build command to `exit 0`, output directory to `.`, and preview branches to **None**. Use the assigned `pages.dev` hostname or your own domain. Existing Direct Upload projects need to be replaced with a new Git integration project.
-4. Set these repository **Variables** under **Settings → Secrets and variables → Actions**:
+Optional children use `.m3-segmented-button__icon`,
+`.m3-segmented-button__label`, and `.m3-segmented-button__check`.
+Use `.m3-segmented-button--vertical` for a vertical group. Keep accessible
+names on icon-only buttons and do not use this component as a replacement
+for page navigation tabs. The component follows active semantic colors,
+keyboard focus, disabled state, coarse-pointer touch targets, reduced-motion
+preferences and forced-color mode.
 
-   | Variable | Value |
-   | --- | --- |
-   | `ARGON_UPDATE_PRIMARY_URL` | Complete URL, e.g. `https://<assigned-hostname>/updates/stable.json` |
-   | `ARGON_UPDATES_ENABLED` | `true` to synchronize after stable releases |
-   | `ARGON_UPDATE_FALLBACK_URL` | Optional; defaults to `https://jerrykuku.github.io/luci-theme-argon/updates/stable.json`. Override for a custom fallback domain. |
+### Material 3 progress indicators
 
-5. Choose how CF is triggered. By default, keep automatic production branch deployments enabled: pushing `updates` triggers CF without a CF secret in GitHub. For Deploy Hooks, create a hook bound to `updates` under CF **Settings → Builds → Add deploy hook**. Save the complete URL as the GitHub repository Actions **Secret** `CF_PAGES_DEPLOY_HOOK`, then disable **Enable automatic production branch deployments** to avoid building each publication twice.
-6. Compare `/updates/stable.json` on both hosts byte for byte. Verify primary access, fallback access and actual package downloads from the target router's network. New release packages embed the configured source URLs; changing repository variables does not change themes already installed on devices.
+Native LuCI upload progress remains compatible with `.cbi-progressbar`: the
+parent `title` supplies the visible percentage label and its child element's
+inline width is updated by LuCI's upload handler. Do not replace that native
+markup or intercept its upload events.
 
-`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_PAGES_PROJECT` are no longer used. The Hook URL contains its own trigger credential and belongs in a Secret. A successful Hook response means CF accepted the build request; check Pages for the actual deployment result.
+Reusable progress markup uses `.m3-progress-linear` with a
+`.m3-progress-linear__indicator` child. Determinate progress exposes
+`role="progressbar"`, an accessible name, `aria-valuemin`,
+`aria-valuemax` and `aria-valuenow`; set the indicator width to the current
+percentage. Indeterminate progress uses
+`.m3-progress-linear--indeterminate` and omits `aria-valuenow`.
 
-Only successful stable publications update the feed. Previews are excluded, and a delayed old-release job skips publication when its tag is no longer Latest. The `updates` branch contains generated static files, preserves commit history and rejects conflicting pushes. The publisher refuses to overwrite an existing unrelated branch with that name.
+Use `.m3-progress-circular` for a circular indeterminate indicator with
+`role="progressbar"` and an accessible label. The components inherit the
+active semantic palette and include RTL, reduced-motion and forced-color
+treatments.
 
-Run **Publish update feeds** again to republish GitHub Pages. Identical artifacts do not create another branch commit. With a Hook configured, reruns still trigger CF when the branch is unchanged, allowing failed deployments to be retried. With Git auto-deployment only, retry the build in CF or publish changed feed content. Both publication jobs are independent, so either side can publish if the other fails.
+### Material 3 chips
 
-The manifest contains `schema`, `repository`, `tag`, `published_at`, `notes`, and the `apk`/`ipk` filenames with `_sha256`/`_size` fields. Metadata comes from the published package bytes rather than master's Makefile. Both formats must be complete and match the tag. Malformed feeds trigger fallback and never overwrite the previous successful cache. Checks are manual, with a five-minute success cache, a one-minute failure cooldown and a lock that coalesces concurrent requests.
+Reusable chip markup uses the `.m3-chip` class with one variant modifier:
 
-Schema 1 also supports an optional `translations` object keyed by language package suffix, such as `zh-cn`. Each entry has the same six package fields for both formats. Names must match the theme's release, each translation is limited to 1 MiB, and at most 32 languages are accepted. Existing translations without verified metadata disable automatic installation. All required packages are downloaded and verified before the package manager runs; storage checks use their combined size, and completion requires the expected installed versions. The theme's pre-install hook and UCI initialization preserve bundled catalogs across a first upgrade made by an older updater, without replacing catalogs already supplied by independent language packages.
+- `.m3-chip--assist` for contextual actions.
+- `.m3-chip--filter` for selectable filters; expose selection with
+  `aria-pressed="true|false"`.
+- `.m3-chip--input` for entered values, with an optional avatar/icon and
+  a separately focusable `.m3-chip__remove` button.
+- `.m3-chip--suggestion` for suggested actions or query refinements.
 
-Source builds default to an empty CF primary. Configure one before packaging:
+Use `.m3-chip__label`, `.m3-chip__icon`, and `.m3-chip__avatar` for
+consistent internal alignment. Use native buttons for interactive chips and
+retain their native keyboard behavior. The component follows the active
+semantic palette, density-independent 32px base height, coarse-pointer touch
+targets, reduced-motion preferences and forced-color mode. This API is
+additive; existing LuCI `.label`, `.badge` and `.cbi-badge` classes keep
+their current meaning.
+
+## LuCI templates and Ucode
+
+Theme templates are stored in `ucode/template/themes/no0bmaterial3/`.
+Ucode modules are installed under `root/usr/share/ucode/luci/` and use the
+`luci.no0bmaterial3-*` namespace.
+
+Keep imports, template paths and module names aligned. Login templates must
+not import modules that are only available on authenticated admin pages.
+
+Use a Ucode executable compatible with the target runtime and provide its
+required shared libraries and modules. Host-side syntax checks do not replace
+testing on the target firmware.
+
+## Translations
+
+Translation catalogs are stored in `po/<locale>/no0bmaterial3.po` and the
+template catalog is `po/templates/no0bmaterial3.pot`.
+
+Translation packages use the `luci-i18n-no0bmaterial3-*` naming scheme.
+
+Validate catalogs with GNU gettext:
 
 ```sh
-python3 .github/scripts/generate_update_site.py sources \
-  --primary 'https://YOUR_DOMAIN/updates/stable.json' \
-  --output root/usr/share/argon/update-sources.json
+for file in po/*/no0bmaterial3.po; do
+    msgfmt --check -o /dev/null "$file"
+done
 ```
 
-Sources must be complete HTTPS URLs without credentials, ports, query strings or fragments. Runtime sources live in `/usr/share/argon/update-sources.json`, which is updated by theme packages separately from `/etc/config/argon`. The installer constructs fixed official release download URLs; manifests cannot supply arbitrary download URLs.
+Keep the POT synchronized with source messages. Review untranslated and
+fuzzy entries before a release.
 
-References: [Cloudflare GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/), [Deploy Hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/), [branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/), [custom GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+## Automated checks
 
-## Checks
-
-Use Node.js 22+, Python 3, LESS 4.1.3 and a Ucode build matching the supported OpenWrt runtime:
+Run the JavaScript and Python tests from the theme source root:
 
 ```sh
-UCODE_BIN=/path/to/ucode sh .github/scripts/check_theme.sh
+node --test tests/*.test.js
+python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-The script checks JavaScript, shell and Ucode syntax, verifies compiled CSS against LESS, and runs the Node/Python tests. CI's Ucode build is defined in [check.yml](../.github/workflows/check.yml).
+The CI check script also validates shell and Ucode syntax and compares
+generated assets with committed files:
 
-For UI changes, check the actual affected LuCI pages in light/dark modes and desktop/mobile widths, including keyboard focus, long text and reduced motion where relevant. Network and hardware behavior still needs a suitable OpenWrt environment.
+```sh
+UCODE_BIN=/path/to/compatible/ucode sh .github/scripts/check_theme.sh
+```
 
-Include Firefox ESR 115, 128, 140 and 153 when checking login and theme settings. Leave browser feature preferences at their defaults. `argon-compat.js` supplies DOM markers for joined controls and dropdown table sections only when native `:has()` is unavailable; use forgiving `:is()` lists to keep those fallback selectors valid. Keep new browser API use feature-detected, and avoid unsupported selectors in JavaScript queries. The fallback covers common theme controls; plugin-specific layouts need their own checks.
+Ensure the selected Ucode binary can load the required runtime modules.
+Run checks in a clean candidate copy and inspect their output.
+
+## Release workflow
+
+Stable releases use the repository's GitHub Actions workflows. The configured
+workflow builds theme and translation packages using the SDK and package
+formats defined in the workflow files, validates artifacts and publishes
+a GitHub Release.
+
+Release scripts update package version metadata, README release-status
+markers and project release history. Preview releases do not update stable
+release documentation.
+
+Users download published packages from GitHub Releases and install them
+with the firmware's native package manager. No in-router theme updater is
+required.
+
+Check workflow configuration before changing SDK versions, package formats,
+release branches or release automation.

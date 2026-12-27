@@ -7,7 +7,48 @@ const { createHash } = require('node:crypto');
 const { test } = require('node:test');
 const createRenderer = require('./helpers/render-templates');
 
-const templates = path.join(__dirname, '../ucode/template/themes/argon');
+const templates = path.join(__dirname, '../ucode/template/themes/no0bmaterial3');
+
+test('No0bMaterial3 browser and PWA icons use project-owned assets', () => {
+	const root = path.resolve(__dirname, '../htdocs/luci-static/no0bmaterial3');
+	const manifest = JSON.parse(fs.readFileSync(path.join(root, 'icon/manifest.json'), 'utf8'));
+	assert.equal(manifest.name, 'No0bMaterial3');
+	assert.equal(manifest.short_name, 'No0bMaterial3');
+	assert.equal(manifest.theme_color, '#40574B');
+	assert.equal(manifest.icons[0].src, 'android-icon-192x192.png');
+	for (const file of [
+		'favicon.ico', 'icon/favicon-16x16.png', 'icon/favicon-32x32.png',
+		'icon/apple-icon-144x144.png', 'icon/android-icon-192x192.png',
+		'img/no0bmaterial3.svg', 'icon/no0bmaterial3.svg'
+	]) assert.ok(fs.statSync(path.join(root, file)).size > 0, file);
+	assert.deepEqual([...fs.readFileSync(path.join(root, 'favicon.ico')).subarray(0, 4)], [0, 0, 1, 0]);
+	assert.equal(fs.readFileSync(path.join(root, 'icon/favicon-32x32.png')).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+	assert.match(fs.readFileSync(path.join(root, 'img/no0bmaterial3.svg'), 'utf8'), /<title id="title">No0bMaterial3<\/title>/);
+});
+
+test('No0bWRT wordmark uses live palette tokens on the application sidebar and default login', () => {
+	const renderer = createRenderer(templates);
+	try {
+		for (const entry of ['application', 'sysauth']) {
+			const { html } = renderer.render(entry, { settings: { primary: '#6750A4', mode: 'normal' } });
+			assert.match(html, /class="no0bmaterial3-wordmark"/);
+			assert.match(html, /<svg[^>]*class="no0bmaterial3-wordmark-svg"/);
+			assert.match(html, /<text class="no0bmaterial3-wordmark-primary" x="0"[^>]*>No0b<\/text>/);
+			assert.match(html, /<text class="no0bmaterial3-wordmark-secondary" x="64"[^>]*>WRT<\/text>/);
+			assert.match(html, /\.no0bmaterial3-wordmark-primary\s*\{\s*fill:\s*var\(--md-sys-color-primary\);\s*\}/);
+			assert.match(html, /\.no0bmaterial3-wordmark-secondary\s*\{\s*fill:\s*var\(--md-sys-color-secondary\);\s*\}/);
+			assert.match(html, /--md-sys-color-primary:\s*#[0-9a-f]{6}/i);
+			assert.match(html, /--md-sys-color-secondary:\s*#[0-9a-f]{6}/i);
+			assert.match(html, /:root\[data-argon-mode="dark"\]/);
+		}
+		const application = renderer.render('application', {}).html;
+		assert.match(application, /class="brand no0bmaterial3-sidebar-brand"/);
+		assert.match(application, /class="brand no0bmaterial3-header-brand"/);
+		const custom = renderer.render('sysauth', { branding: { logo: 'custom.png' } }).html;
+		assert.match(custom, /branding\/custom\.png/);
+		assert.doesNotMatch(custom, /class="no0bmaterial3-login-brand"/);
+	} finally { renderer.close(); }
+});
 
 test('application and login compose the same head with their own resource boundaries', () => {
 	const renderer = createRenderer(templates);
@@ -32,14 +73,14 @@ test('application and login compose the same head with their own resource bounda
 			if (entry === 'application') {
 				assert.ok(html.indexOf('/css/admin.css') > html.indexOf('/css/base.css'));
 				assert.ok(html.indexOf('/css/admin.css') < html.indexOf('/extra.css'));
-				assert.match(html, /name="argon-menu-icons" content="default.svg status.svg"/);
+				assert.match(html, /name="no0bmaterial3-menu-icons" content="default.svg status.svg"/);
 				assert.match(html, /\/luci\.js\?v=test-build/);
-				assert.match(html, /L\.require\('menu-argon'\)/);
-				assert.match(html, /L\.require\('argon-sshkeys'\)/);
+				assert.match(html, /L\.require\('menu-no0bmaterial3'\)/);
+				assert.match(html, /L\.require\('no0bmaterial3-sshkeys'\)/);
 				assert.match(html, /id="argon-appearance" hidden/);
-				assert.match(html, /L\.require\('argon-appearance'\)/);
+				assert.match(html, /L\.require\('no0bmaterial3-appearance'\)/);
 			} else {
-				assert.doesNotMatch(html, /admin\.css|argon-menu-icons|argon-appearance|\/luci\.js|\/cbi\.js|L\.require/);
+				assert.doesNotMatch(html, /admin\.css|no0bmaterial3-menu-icons|argon-appearance|\/luci\.js|\/cbi\.js|L\.require/);
 			}
 		}
 		assert.equal((renderer.render('headers-twice').html.match(/<!DOCTYPE html>/g) || []).length, 1);
@@ -91,7 +132,7 @@ test('login and admin pages apply only supported radius scales before first pain
 test('application and login use the selected primary color with white text', () => {
 	const renderer = createRenderer(templates);
 	try {
-		const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/argon/css/base.css'), 'utf8');
+		const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/no0bmaterial3/css/base.css'), 'utf8');
 		assert.match(css, /--text-on-accent: #fff;/);
 		assert.match(css, /--header-color: var\(--text-on-accent\);/);
 		assert.match(css, /--header-bg: var\(--accent-fill\);/);
@@ -101,7 +142,7 @@ test('application and login use the selected primary color with white text', () 
 		assert.match(css, /--accent-fill: var\(--primary\);/);
 		for (const entry of ['application', 'sysauth']) {
 			for (const [primary, color] of [
-				[undefined, '#5e72e4'], ['#5E72E4', '#5E72E4'], ['invalid', '#5e72e4'],
+				[undefined, '#40574B'], ['#5E72E4', '#5E72E4'], ['invalid', '#40574B'],
 				['#fff', '#fff'], ['#123456', '#123456']
 			]) {
 				const { html } = renderer.render(entry, { settings: { primary } });
@@ -113,7 +154,7 @@ test('application and login use the selected primary color with white text', () 
 });
 
 test('OpenClash primary buttons and selected tabs keep white text on the theme color', () => {
-	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/argon/css/admin.css'), 'utf8');
+	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/no0bmaterial3/css/admin.css'), 'utf8');
 	const buttons = css.match(/admin-services-openclash"\] \.cbi-button\.cbi-button-apply,[^{}]*\{([^}]*)\}/)[1];
 	assert.match(buttons, /color: var\(--primary-button-text\) !important;/);
 	assert.match(buttons, /background: var\(--primary-button-bg\) !important;/);
@@ -123,14 +164,14 @@ test('OpenClash primary buttons and selected tabs keep white text on the theme c
 });
 
 test('the shared light palette opts out of browser auto-darkening while both dark modes stay native', () => {
-	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/argon/css/base.css'), 'utf8');
+	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/no0bmaterial3/css/base.css'), 'utf8');
 	assert.match(css, /:root\s*\{[^}]*color-scheme: only light;/);
 	assert.match(css, /:root\[data-argon-mode="dark"\]\s*\{[^}]*color-scheme: dark;/);
 	assert.match(css, /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-argon-mode="light"\]\)[^{]*\{[^}]*color-scheme: dark;/);
 });
 
 test('light login hostnames use regular text in the theme color and dark mode keeps the brand face', () => {
-	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/argon/css/base.css'), 'utf8');
+	const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/no0bmaterial3/css/base.css'), 'utf8');
 	const light = css.match(/:root\s*\{[^}]*\}/)[0];
 	assert.match(light, /--login-brand-color: var\(--primary\);/);
 	assert.match(light, /--login-brand-font: var\(--font-family-sans-serif\);/);
@@ -147,27 +188,28 @@ test('light login hostnames use regular text in the theme color and dark mode ke
 test('stylesheet URLs track source rebuilds and preserved timestamps on application and login pages', () => {
 	const renderer = createRenderer(templates);
 	try {
-		const base = '/www/luci-static/argon/css/base.css';
-		const admin = '/www/luci-static/argon/css/admin.css';
+		const base = '/www/luci-static/no0bmaterial3/css/base.css';
+		const admin = '/www/luci-static/no0bmaterial3/css/admin.css';
+		const tokens = '/www/luci-static/no0bmaterial3/css/material3-tokens.css';
 		const original = { mtime: 10, ctime: 11, size: 12 };
 		const links = (entry, stats, extra = {}) => [...renderer.render(entry, {
 			stylesheetStats: stats, ...extra
 		}).html.matchAll(/href="[^"]*\/css\/([^"]+\.css\?v=[^"]+)"/g)].map(m => m[1]);
-		const stats = { [base]: original, [admin]: { ...original, size: 50 } };
-		assert.deepEqual(links('sysauth', stats), ['base.css?v=10-11-12']);
-		assert.deepEqual(links('application', stats), ['base.css?v=10-11-12', 'admin.css?v=10-11-50']);
+		const stats = { [base]: original, [admin]: { ...original, size: 50 }, [tokens]: { ...original, size: 75 } };
+		assert.deepEqual(links('sysauth', stats), ['base.css?v=10-11-12', 'material3-tokens.css?v=10-11-75']);
+		assert.deepEqual(links('application', stats), ['base.css?v=10-11-12', 'admin.css?v=10-11-50', 'material3-tokens.css?v=10-11-75']);
 		assert.deepEqual(links('sysauth', stats, { auth_html: '<div>Plugin UI</div>' }), links('application', stats));
 		for (const field of ['mtime', 'ctime', 'size']) {
 			const changed = { ...stats, [base]: { ...original, [field]: 90 } };
 			assert.notEqual(links('sysauth', changed)[0], links('sysauth', stats)[0]);
 			assert.equal(links('application', changed)[1], links('application', stats)[1]);
 		}
-		assert.deepEqual(links('sysauth', {}), ['base.css?v=0']);
+		assert.deepEqual(links('sysauth', {}), ['base.css?v=0', 'material3-tokens.css?v=0']);
 	} finally { renderer.close(); }
 });
 
 test('standalone stylesheet imports follow the contents of each compiled sheet', () => {
-	const css = path.join(__dirname, '../htdocs/luci-static/argon/css');
+	const css = path.join(__dirname, '../htdocs/luci-static/no0bmaterial3/css');
 	const imports = ['base', 'admin'].map(name => {
 		const content = fs.readFileSync(path.join(css, name + '.css'));
 		const revision = createHash('sha256').update(content).digest('hex').slice(0, 16);
@@ -176,14 +218,14 @@ test('standalone stylesheet imports follow the contents of each compiled sheet',
 	assert.deepEqual(fs.readFileSync(path.join(css, 'cascade.css'), 'utf8').trim().split('\n'), imports);
 });
 
-test('LuCI modules track package updates and Argon builds independently', () => {
+test('LuCI modules track package updates independently', () => {
 	const renderer = createRenderer(templates);
 	try {
 		for (const pkgs_update_time of [undefined, 0, 1700000000, 1700000001]) {
 			const version = pkgs_update_time ? 'test-build-' + pkgs_update_time : 'test-build';
 			for (const scriptVersion of ['f1a2b3c4', '99887766']) {
 				const { html } = renderer.render('application', { pkgs_update_time, scriptVersion });
-				assert.ok(html.includes('/luci.js?v=' + version + '-argon-' + scriptVersion + '"'));
+				assert.ok(html.includes('/luci.js?v=' + version + '-no0bmaterial3-' + scriptVersion + '"'));
 				assert.ok(html.includes('/cbi.js?v=' + version + '"'));
 				assert.ok(html.includes('/translations/en?v=' + version + '"'));
 			}
@@ -225,6 +267,10 @@ test('login partials retain image/video, branding and authentication scope and s
 		});
 		assert.match(html, /data-login-style="centered"/);
 		assert.match(html, /\/branding\/custom.png/);
+		assert.match(html, /src="\/luci-static\/no0bmaterial3\/branding\/custom\.png"/);
+		assert.doesNotMatch(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\.svg"/);
+		assert.match(html, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
+		assert.doesNotMatch(html, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		assert.match(html, /<video loop muted playsinline id="video"/);
 		assert.match(html, /background.webm" type="video\/webm"/);
 		assert.match(html, /prefers-reduced-motion: reduce/);
@@ -235,12 +281,20 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(html, /autocomplete="one-time-code"/);
 		assert.ok(html.indexOf('id="auth-widget"') < html.indexOf('src="/auth-plugin.js"'));
 		assert.ok(html.indexOf('src="/auth-plugin.js"') < html.indexOf('input.focus()'));
+		const application = renderer.render('application', {}).html;
+		assert.match(application, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
+		assert.doesNotMatch(application, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		const image = renderer.render('sysauth', { configExists: false, backgrounds: [] }).html;
+		assert.match(image, /class="no0bmaterial3-wordmark"/);
+		assert.match(image, /<svg[^>]*class="no0bmaterial3-wordmark-svg"/);
+		assert.match(image, /<text class="no0bmaterial3-wordmark-primary" x="0"[^>]*>No0b<\/text>/);
+		assert.match(image, /<text class="no0bmaterial3-wordmark-secondary" x="64"[^>]*>WRT<\/text>/);
+		assert.match(image, /aria-label="No0bWRT"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
 		assert.match(image, /img\/bg1.webp/);
 		assert.doesNotMatch(image, /<video/);
-		assert.match(image, /--dark-primary: #5a6cc5/);
+		assert.match(image, /--dark-primary: #[0-9a-f]{6}/i);
 		assert.match(renderer.render('sysauth', { fuser: 'root' }).html, /Invalid username and\/or password/);
 	} finally { renderer.close(); }
 });
@@ -258,7 +312,7 @@ test('anonymous login renders the alternate Bing image origin for old and new ca
 			});
 			assert.ok(html.includes('src="https://' + host + imagePath.replace('&', '&amp;') + '"'));
 			assert.ok(html.includes('data-mirror="https://' + hosts[1 - index] + imagePath.replace('&', '&amp;') + '"'));
-			assert.match(html, /data-fallback="\/luci-static\/argon\/img\/bg1\.webp"/);
+			assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/bg1\.webp"/);
 		}
 		const { html } = renderer.render('sysauth', {
 			settings: { online_wallpaper: 'unsplash' },
@@ -315,6 +369,23 @@ test('automatic palette and shared glass are emitted on application and anonymou
 			assert.match(custom, /--dark-primary: #ffffff/);
 			assert.match(custom, /--blur-radius-dark:20px/);
 			assert.match(custom, /--blur-opacity-dark:0.9/);
+		}
+	} finally { renderer.close(); }
+});
+
+
+test('density preference is serialized onto the shared HTML root for login and admin pages', () => {
+	const renderer = createRenderer(templates);
+	try {
+		for (const entry of ['application', 'sysauth']) {
+			for (const [setting, expected] of [
+				['adaptive', 'adaptive'], ['comfortable', 'comfortable'], ['compact', 'compact'],
+				['invalid', 'adaptive'], [undefined, 'adaptive']
+			]) {
+				const settings = setting === undefined ? {} : { density: setting };
+				const { html } = renderer.render(entry, { settings });
+				assert.match(html, new RegExp('data-density="' + expected + '"'));
+			}
 		}
 	} finally { renderer.close(); }
 });

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/menu-argon.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/menu-no0bmaterial3.js'), 'utf8');
 
 function fixture() {
 	function element() {
@@ -27,12 +27,13 @@ function fixture() {
 	}
 
 	const button = element(), sidebar = element(), mask = element(), content = element();
+	const railToggle = element();
 	const close = element(), header = element(), mobile = element();
 	mobile.matches = true;
 	sidebar.contains = node => node === close;
 	const firstLink = element();
 	sidebar.querySelector = () => firstLink;
-	const nodes = { '.sidebar-close': close, '.showSide': button, '#mainmenu': sidebar, '.darkMask': mask, '.main-right': content };
+	const nodes = { '.sidebar-close': close, '.showSide': button, '#mainmenu': sidebar, '.darkMask': mask, '.main-right': content, '.navigation-rail-toggle': railToggle };
 	const document = {
 		body: element(),
 		listeners: {},
@@ -42,8 +43,17 @@ function fixture() {
 	};
 	let finishLoad;
 	const loaded = new Promise(resolve => { finishLoad = resolve; });
-	const window = { matchMedia: () => mobile };
-	const menu = new Function('baseclass', 'ui', 'L', 'document', 'window', source)(
+	const desktop = { get matches() { return !mobile.matches; } };
+	const storage = {
+		value: null,
+		getItem() { return this.value; },
+		setItem(key, value) { this.value = value; }
+	};
+	const window = {
+		matchMedia: query => query === '(min-width: 769px)' ? desktop : mobile,
+		localStorage: storage
+	};
+	const menu = new Function('baseclass', 'ui', 'L', 'document', 'window', '_', source)(
 		{ extend: object => object },
 		{
 			menu: { load: () => loaded },
@@ -53,12 +63,12 @@ function fixture() {
 			bind: (fn, context) => fn.bind(context),
 			env: { dispatchpath: ['admin', 'status', 'overview'] }
 		},
-		document, window
+		document, window, value => value
 	);
 	let mainRenders = 0, tabRenders = 0;
 	menu.renderModeMenu = () => { mainRenders++; };
 	menu.renderTabMenu = () => { tabRenders++; };
-	return { menu, button, close, firstLink, header, mobile, sidebar, mask, content, document, window, loaded, finishLoad,
+	return { menu, button, close, railToggle, firstLink, header, mobile, sidebar, mask, content, document, window, storage, loaded, finishLoad,
 		mainRenders: () => mainRenders, tabRenders: () => tabRenders };
 }
 
@@ -168,4 +178,93 @@ test('widening a closed drawer transfers focus from the mobile trigger to deskto
 	f.mobile.matches = false;
 	f.mobile.listeners.change[0]();
 	assert.equal(f.document.activeElement, f.firstLink);
+});
+
+
+test('desktop navigation rail toggles between compact and expanded states and saves preference', () => {
+	const f = fixture();
+	f.mobile.matches = false;
+	f.menu.__init__();
+	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), false);
+	assert.equal(f.railToggle.attributes['aria-expanded'], 'false');
+	assert.equal(f.railToggle.attributes['aria-label'], 'Toggle navigation');
+
+	f.railToggle.click();
+	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), true);
+	assert.equal(f.railToggle.attributes['aria-expanded'], 'true');
+	assert.equal(f.railToggle.attributes['aria-label'], 'Toggle navigation');
+	assert.equal(f.storage.value, 'expanded');
+
+	f.railToggle.click();
+	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), false);
+	assert.equal(f.storage.value, 'collapsed');
+});
+
+test('navigation rail restores the saved expanded preference', () => {
+	const f = fixture();
+	f.mobile.matches = false;
+	f.storage.value = 'expanded';
+	f.menu.__init__();
+	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), true);
+	assert.equal(f.railToggle.attributes['aria-expanded'], 'true');
+});
+
+test('navigation destinations retain translated visible labels and native title tooltips', () => {
+	assert.match(source, /var translatedTitle = _\(child\.title\)/);
+	assert.match(source, /'title': translatedTitle/);
+	assert.match(source, /class': 'nav-label'/);
+	assert.match(source, /'aria-current': !hasChildren && isActive \? 'page' : null/);
+});
+
+test('expanding a nested navigation group promotes the compact rail before opening the submenu', () => {
+	assert.match(source, /const compactDesktopRail = !this\.navigationRailExpanded[\s\S]*?window\.matchMedia\('\(min-width: 769px\)'\)\.matches[\s\S]*?if \(compactDesktopRail\)[\s\S]*?this\.setNavigationRailExpanded\(true\)/);
+});
+
+
+test('collapsing the rail closes open submenus and restores their collapsed ARIA state', () => {
+	const f = fixture();
+	const trigger = {
+		attributes: { 'aria-expanded': 'true' },
+		classList: { remove(name) { this.removed = name; } },
+		setAttribute(name, value) { this.attributes[name] = value; }
+	};
+	const submenu = {
+		previousElementSibling: trigger,
+		classList: { remove(name) { this.removed = name; } },
+		style: { display: 'block', height: '20px', overflow: 'hidden', transition: 'height 200ms' },
+		inert: false
+	};
+	f.sidebar.querySelectorAll = () => [submenu];
+	f.mobile.matches = false;
+	f.menu.setNavigationRailExpanded(true, false);
+	f.menu.setNavigationRailExpanded(false, false);
+	assert.equal(submenu.inert, true);
+	assert.equal(submenu.classList.removed, 'active');
+	assert.equal(submenu.style.display, 'none');
+	assert.equal(submenu.style.height, '');
+	assert.equal(trigger.attributes['aria-expanded'], 'false');
+});
+
+
+test('clicking the current open group expands a compact rail without closing its submenu', () => {
+	const f = fixture();
+	f.mobile.matches = false;
+	f.menu.navigationRailExpanded = false;
+	let closeCalls = 0;
+	const submenu = {
+		classList: { add() {}, remove() { closeCalls++; } },
+		inert: false
+	};
+	const trigger = {
+		attributes: { 'aria-expanded': 'true' },
+		nextElementSibling: submenu,
+		getAttribute(name) { return this.attributes[name]; },
+		classList: { remove() {}, add() {} },
+		setAttribute(name, value) { this.attributes[name] = value; }
+	};
+	f.menu.handleMenuExpand({ currentTarget: trigger });
+	assert.equal(f.menu.navigationRailExpanded, true);
+	assert.equal(trigger.attributes['aria-expanded'], 'true');
+	assert.equal(submenu.inert, false);
+	assert.equal(closeCalls, 0);
 });

@@ -13,7 +13,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / '.github/scripts/check_translatio
 SPEC = importlib.util.spec_from_file_location('translation_versions', SCRIPT)
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)
-PACKAGE = 'luci-i18n-argon-config-zh-cn'
+PACKAGE = 'luci-i18n-no0bmaterial3-zh-cn'
 
 
 def tar_bytes(name, data):

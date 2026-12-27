@@ -1,0 +1,334 @@
+name: Build packages
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.package_format }} for OpenWrt ${{ matrix.openwrt_release }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package_format: ipk
+            openwrt_release: '24.10.8'
+            sdk_base_url: https://downloads.openwrt.org/releases/24.10.8/targets/x86/64
+            sdk_pattern: openwrt-sdk-24.10.8-x86-64_.*Linux-x86_64.tar.zst
+          - package_format: apk
+            openwrt_release: '25.12.7'
+            sdk_base_url: https://downloads.openwrt.org/releases/25.12.7/targets/x86/64
+            sdk_pattern: openwrt-sdk-25.12.7-x86-64_.*Linux-x86_64.tar.zst
+
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential bison clang curl file flex g++ g++-multilib \
+            gawk gcc-multilib gettext git libncurses-dev libssl-dev \
+            python3 python3-setuptools python3-venv rsync unzip wget \
+            xz-utils zstd zlib1g-dev
+
+      - name: Resolve SDK metadata
+        id: sdk
+        env:
+          SDK_BASE_URL: ${{ matrix.sdk_base_url }}
+          SDK_PATTERN: ${{ matrix.sdk_pattern }}
+        run: |
+          checksums="$(mktemp)"
+          trap 'rm -f "$checksums"' EXIT
+          curl --http1.1 -fsSL --retry 5 --retry-all-errors \
+            --connect-timeout 30 --max-time 120 \
+            "$SDK_BASE_URL/sha256sums" -o "$checksums"
+
+          sdk_line="$(grep -E "[[:space:]]+\*?$SDK_PATTERN$" "$checksums" | head -n 1)"
+          if [ -z "$sdk_line" ]; then
+            echo "::error::SDK archive not found: $SDK_PATTERN"
+            exit 1
+          fi
+
+          sdk_sha256="$(printf '%s\n' "$sdk_line" | awk '{print $1}')"
+          sdk_file="$(printf '%s\n' "$sdk_line" | awk '{print $2}' | sed 's/^\*//')"
+          echo "sdk_file=$sdk_file" >> "$GITHUB_OUTPUT"
+          echo "sdk_sha256=$sdk_sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Download and verify SDK
+        env:
+          SDK_BASE_URL: ${{ matrix.sdk_base_url }}
+          SDK_FILE: ${{ steps.sdk.outputs.sdk_file }}
+          SDK_SHA256: ${{ steps.sdk.outputs.sdk_sha256 }}
+        run: |
+          mkdir -p .cache/openwrt-sdk sdk
+          archive=".cache/openwrt-sdk/$SDK_FILE"
+          partial="$archive.part"
+          trap 'rm -f "$partial"' EXIT
+
+          curl --http1.1 -fL --retry 5 --retry-all-errors \
+            --connect-timeout 30 --max-time 1800 \
+            "$SDK_BASE_URL/$SDK_FILE" -o "$partial"
+          printf '%s  %s\n' "$SDK_SHA256" "$partial" | sha256sum -c -
+          mv "$partial" "$archive"
+          tar --zstd -xf "$archive" -C sdk --strip-components=1
+
+      - name: Prepare OpenWrt feeds
+        working-directory: sdk
+        run: |
+          cp feeds.conf.default feeds.conf
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Prepare No0bMaterial3 package source
+        run: |
+          mkdir -p sdk/package
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='sdk' \
+            --exclude='artifacts' \
+            "$GITHUB_WORKSPACE/" \
+            sdk/package/luci-theme-no0bmaterial3/
+
+      - name: Configure theme and translation packages
+        working-directory: sdk
+        run: |
+          cat > .config <<'EOF'
+          CONFIG_ALL_NONSHARED=n
+          CONFIG_ALL_KMODS=n
+          CONFIG_ALL=n
+          CONFIG_AUTOREMOVE=n
+          CONFIG_PACKAGE_luci-theme-no0bmaterial3=m
+          EOF
+          sed -i 's/^[[:space:]]*//' .config
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          luci_mk = Path('feeds/luci/luci.mk').read_text()
+          supported = set(re.findall(r'^LUCI_LANG\.([A-Za-z0-9_]+)=', luci_mk, re.M))
+          aliases = dict(re.findall(r'^LUCI_LC_ALIAS\.([A-Za-z0-9_]+)=(\S+)', luci_mk, re.M))
+          languages = sorted({po.parent.name for po in Path('package/luci-theme-no0bmaterial3/po').glob('*/*.po')})
+          if not languages:
+              raise SystemExit('::error::No No0bMaterial3 translation catalogs found.')
+          unsupported = set(languages) - supported
+          if unsupported:
+              raise SystemExit('::error::Unsupported language directories: ' + ', '.join(sorted(unsupported)))
+
+          with Path('.config').open('a') as config, Path('../no0bmaterial3-i18n-packages.txt').open('w') as manifest:
+              for language in languages:
+                  package = f'luci-i18n-no0bmaterial3-{aliases.get(language, language)}'
+                  config.write(f'CONFIG_LUCI_LANG_{language}=y\nCONFIG_PACKAGE_{package}=m\n')
+                  manifest.write(package + '\n')
+                  print(f'Enable translation: {language} -> {package}')
+          PY
+
+          make defconfig
+          while IFS= read -r package; do
+            grep -Fxq "CONFIG_PACKAGE_$package=m" .config || {
+              echo "::error::Translation package not enabled: $package"
+              exit 1
+            }
+          done < ../no0bmaterial3-i18n-packages.txt
+
+      - name: Compile theme and translation packages
+        working-directory: sdk
+        run: |
+          make package/luci-theme-no0bmaterial3/clean
+          make package/luci-theme-no0bmaterial3/compile -j"$(nproc)" V=s
+
+      - name: Verify built package set
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          mkdir -p "artifacts/$PACKAGE_FORMAT"
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            find sdk/bin/packages -type f \
+              \( -name 'luci-theme-no0bmaterial3-*.apk' -o -name 'luci-i18n-no0bmaterial3-*.apk' \) \
+              -exec cp -v {} "artifacts/$PACKAGE_FORMAT/" \;
+            theme_count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name 'luci-theme-no0bmaterial3-*.apk' | wc -l)"
+          else
+            find sdk/bin/packages -type f \
+              \( -name 'luci-theme-no0bmaterial3_*.ipk' -o -name 'luci-i18n-no0bmaterial3-*.ipk' \) \
+              -exec cp -v {} "artifacts/$PACKAGE_FORMAT/" \;
+            theme_count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name 'luci-theme-no0bmaterial3_*.ipk' | wc -l)"
+          fi
+
+          test "$theme_count" -ge 1 || {
+            echo "::error::No No0bMaterial3 theme package was built."
+            exit 1
+          }
+
+          while IFS= read -r package; do
+            if [ "$PACKAGE_FORMAT" = apk ]; then
+              pattern="${package}-*.apk"
+            else
+              pattern="${package}_*.ipk"
+            fi
+            count="$(find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -name "$pattern" | wc -l)"
+            test "$count" -eq 1 || {
+              echo "::error::Expected exactly one $PACKAGE_FORMAT translation package for $package; found $count"
+              exit 1
+            }
+          done < no0bmaterial3-i18n-packages.txt
+
+          (cd "artifacts/$PACKAGE_FORMAT" && sha256sum * > SHA256SUMS)
+          echo "Built package files:"
+          find "artifacts/$PACKAGE_FORMAT" -maxdepth 1 -type f -printf '%f\n' | sort
+
+      - name: Verify main theme package identity and dependencies
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          PKG_VERSION="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
+          PKG_RELEASE="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
+          EXPECTED_VERSION="${PKG_VERSION}-r${PKG_RELEASE}"
+
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-no0bmaterial3-*.apk |
+              python3 -c '
+          import json, sys
+          info = json.load(sys.stdin)["info"]
+          required = {"uclient-fetch", "wget-ssl"}
+          missing = required.difference(info.get("depends", []))
+          if info.get("name") != "luci-theme-no0bmaterial3":
+              sys.exit("::error::Unexpected APK theme package name: " + str(info.get("name")))
+          if info.get("version") != sys.argv[1]:
+              sys.exit("::error::Unexpected APK theme version: " + str(info.get("version")))
+          if missing:
+              sys.exit("::error::Missing APK theme dependencies: " + ", ".join(sorted(missing)))
+          print("Verified APK theme identity, version and downloader dependencies.")
+          ' "$EXPECTED_VERSION"
+          else
+            python3 - artifacts/ipk/luci-theme-no0bmaterial3_*.ipk "$EXPECTED_VERSION" <<'PY'
+          import io
+          import sys
+          import tarfile
+
+          path, expected_version = sys.argv[1:]
+          with tarfile.open(path, mode="r:*") as outer:
+              member = next(m for m in outer.getmembers() if m.name.lstrip("./").startswith("control.tar"))
+              control_data = outer.extractfile(member).read()
+          with tarfile.open(fileobj=io.BytesIO(control_data), mode="r:*") as control:
+              member = next(m for m in control.getmembers() if m.name.lstrip("./") == "control")
+              fields = {}
+              for line in control.extractfile(member).read().decode().splitlines():
+                  if line and not line[0].isspace() and ":" in line:
+                      key, value = line.split(":", 1)
+                      fields[key] = value.strip()
+          if fields.get("Package") != "luci-theme-no0bmaterial3":
+              raise SystemExit("::error::Unexpected IPK theme package name: " + str(fields.get("Package")))
+          if fields.get("Version") != expected_version:
+              raise SystemExit("::error::Unexpected IPK theme version: " + str(fields.get("Version")))
+          required = {"luci-base", "jshn", "wget-ssl", "ca-bundle", "jsonfilter",
+                      "ucode-mod-math", "flock", "coreutils", "coreutils-timeout"}
+          actual = set(fields.get("Depends", "").split(", "))
+          missing = required - actual
+          if missing:
+              raise SystemExit("::error::Missing IPK theme dependencies: " + ", ".join(sorted(missing)))
+          print("Verified IPK theme identity, version and runtime dependencies.")
+          PY
+          fi
+
+      - name: Verify automatic LuCI theme registration payload
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          set -eu
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            tmpdir="$(mktemp -d)"
+            trap 'rm -rf "$tmpdir"' EXIT
+            sdk/staging_dir/host/bin/apk extract --allow-untrusted --no-chown \
+              --destination "$tmpdir" artifacts/apk/luci-theme-no0bmaterial3-*.apk
+            registration="$tmpdir/etc/uci-defaults/luci-theme-no0bmaterial3"
+            python3 - "$registration" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          path = Path(sys.argv[1])
+          if not path.is_file():
+              raise SystemExit("::error::APK is missing No0bMaterial3 UCI defaults.")
+          if not path.stat().st_mode & 0o111:
+              raise SystemExit("::error::APK UCI defaults is not executable.")
+          text = path.read_text(encoding="utf-8")
+          if "uci set luci.themes.No0bMaterial3='/luci-static/no0bmaterial3'" not in text:
+              raise SystemExit("::error::APK UCI defaults does not register No0bMaterial3.")
+          if re.search(r"(?m)^\s*uci\s+(?:set|delete|add|batch)\b.*luci\.main\.mediaurlbase", text):
+              raise SystemExit("::error::APK UCI defaults changes the active LuCI theme.")
+          print("Verified APK UCI defaults path, executable mode and active-theme preservation.")
+          PY
+          else
+            python3 - artifacts/ipk/luci-theme-no0bmaterial3_*.ipk <<'PY'
+          import io
+          import re
+          import sys
+          import tarfile
+
+          path, = sys.argv[1:]
+          with tarfile.open(path, mode="r:*") as outer:
+              data_member = next(m for m in outer.getmembers()
+                                 if m.name.lstrip("./").startswith("data.tar"))
+              control_member = next(m for m in outer.getmembers()
+                                    if m.name.lstrip("./").startswith("control.tar"))
+              data_bytes = outer.extractfile(data_member).read()
+              control_bytes = outer.extractfile(control_member).read()
+
+          with tarfile.open(fileobj=io.BytesIO(data_bytes), mode="r:*") as data:
+              name = "./etc/uci-defaults/luci-theme-no0bmaterial3"
+              try:
+                  member = data.getmember(name)
+              except KeyError:
+                  raise SystemExit("::error::IPK is missing No0bMaterial3 UCI defaults.")
+              if not member.isfile() or not member.mode & 0o111:
+                  raise SystemExit("::error::IPK UCI defaults is not an executable regular file.")
+              registration = data.extractfile(member).read().decode("utf-8")
+
+          if "uci set luci.themes.No0bMaterial3='/luci-static/no0bmaterial3'" not in registration:
+              raise SystemExit("::error::IPK UCI defaults does not register No0bMaterial3.")
+          if re.search(r"(?m)^\s*uci\s+(?:set|delete|add|batch)\b.*luci\.main\.mediaurlbase", registration):
+              raise SystemExit("::error::IPK UCI defaults changes the active LuCI theme.")
+
+          with tarfile.open(fileobj=io.BytesIO(control_bytes), mode="r:*") as control:
+              postinst = control.extractfile("./postinst").read().decode("utf-8")
+          if "default_postinst" not in postinst:
+              raise SystemExit("::error::IPK does not use OpenWrt's standard post-install hook.")
+          print("Verified IPK UCI defaults, executable mode, standard postinst and active-theme preservation.")
+          PY
+          fi
+
+      - name: Verify translation package versions
+        env:
+          PACKAGE_FORMAT: ${{ matrix.package_format }}
+        run: |
+          PKG_VERSION="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
+          PKG_RELEASE="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
+          if [ "$PACKAGE_FORMAT" = apk ]; then
+            EXPECTED_VERSION="${PKG_VERSION}-r${PKG_RELEASE}"
+          else
+            EXPECTED_VERSION="v${PKG_VERSION}"
+          fi
+          python3 .github/scripts/check_translation_versions.py \
+            --format "$PACKAGE_FORMAT" \
+            --directory "artifacts/$PACKAGE_FORMAT" \
+            --manifest no0bmaterial3-i18n-packages.txt \
+            --expected-version "$EXPECTED_VERSION" \
+            --apk-tool "$GITHUB_WORKSPACE/sdk/staging_dir/host/bin/apk"
+
+      - name: Upload package build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: no0bmaterial3-${{ matrix.package_format }}-openwrt-${{ matrix.openwrt_release }}
+          path: artifacts/${{ matrix.package_format }}/*
+          if-no-files-found: error
+          retention-days: 14

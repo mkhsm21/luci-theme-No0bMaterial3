@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 // imports are replaced; markup, conditions, escaping and includes stay intact.
 module.exports = function createRenderer(sourceDir) {
 	const dir = fs.mkdtempSync(path.join(tmpdir(), 'argon-templates-'));
-	const target = path.join(dir, 'themes/argon');
+	const target = path.join(dir, 'themes/no0bmaterial3');
 	fs.mkdirSync(target, { recursive: true });
 	for (const name of fs.readdirSync(sourceDir).filter(name => name.endsWith('.ut'))) {
 		const source = fs.readFileSync(path.join(sourceDir, name), 'utf8')
@@ -25,7 +25,7 @@ let fs = { access: path => fixture.configExists ?? true,
   lsdir: path => fixture.backgrounds ?? ['photo.jpg'] };`)
 			.replace("import { cursor } from 'uci';", 'function cursor() { return { get_first: (p, s, key) => fixture.settings?.[key] }; }')
 			.replace("import { getuid, getspnam } from 'luci.core';", "function getuid() { return 0; } function getspnam(name) { return { pwdp: fixture.no_password ? '' : 'x' }; }")
-			.replace("import { get_branding } from 'luci.argon-branding';", 'function get_branding() { return fixture.branding ?? {}; }');
+			.replace("import { get_branding } from 'luci.no0bmaterial3-branding';", 'function get_branding() { return fixture.branding ?? {}; }');
 		fs.writeFileSync(path.join(target, name), source);
 	}
 	const script = path.join(dir, 'render.uc');
@@ -42,12 +42,12 @@ function include_template(name, scope) {
   pop(scopes);
 }
 const env = proto({
-  theme: 'argon', media: '/luci-static/argon', resource: '/luci-static/resources',
+  theme: 'no0bmaterial3', media: '/luci-static/no0bmaterial3', resource: '/luci-static/resources',
   pkgs_update_time: fixture.pkgs_update_time,
   dispatcher: { lang: 'en', build_url: (...parts) => '/cgi-bin/luci/' + join('/', parts), lookup: () => true },
   http: { prepare_content: value => push(contentTypes, value), getenv: name => '/cgi-bin/luci/',
     urlencode: value => replace(replace(replace(value, ' ', '%20'), '#', '%23'), '?', '%3F') },
-  ubus: { call: (object, method) => object == 'luci.argon_wallpaper'
+  ubus: { call: (object, method) => object == 'luci.no0bmaterial3_wallpaper'
     ? (method == 'get_cached_url' ? fixture.wallpaper : null) : { hostname: fixture.hostname ?? 'Router' } },
   ctx: fixture.ctx ?? { path: ['admin', 'status', 'overview'], request_path: ['admin', 'status', 'overview'], authsession: 'session' },
   version: { luciname: 'LuCI', luciversion: 'test-build', distname: 'OpenWrt', distversion: '25.12.5', distrevision: 'test', disturl: 'https://openwrt.org/' },
@@ -60,16 +60,16 @@ const env = proto({
 push(scopes, env);
 const html = render(() => {
   if (entry == 'application') {
-    include_template('themes/argon/header');
+    include_template('themes/no0bmaterial3/header');
     print('<div id="view">Fixture</div>');
-    include_template('themes/argon/footer');
+    include_template('themes/no0bmaterial3/footer');
   }
   else if (entry == 'headers-twice') {
-    include_template('themes/argon/out_header_login');
-    include_template('themes/argon/out_header_login');
+    include_template('themes/no0bmaterial3/out_header_login');
+    include_template('themes/no0bmaterial3/out_header_login');
   }
   else {
-    include_template('themes/argon/' + entry);
+    include_template('themes/no0bmaterial3/' + entry);
   }
 });
 print(sprintf('%J', { html, contentTypes }));

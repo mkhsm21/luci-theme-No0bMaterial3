@@ -10,8 +10,20 @@ permissions:
   contents: read
 
 jobs:
+  package-build:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/package-build.yml
+
   check:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - openwrt_release: '24.10.8'
+            ucode_commit: '3f64c8089bf3ea4847c96b91df09fbfcaec19e1d'
+          - openwrt_release: '25.12.7'
+            ucode_commit: 'b885dd0fe1e974551fb1233ca5f3aa74d80b74d9'
     steps:
       - uses: actions/checkout@v7
 
@@ -25,18 +37,23 @@ jobs:
           sudo apt-get install -y cmake libjson-c-dev libmd-dev bsdextrautils
           npm install --global less@4.1.3
 
-      - name: Build Ucode matching OpenWrt 25.12
+      - name: Build Ucode matching OpenWrt ${{ matrix.openwrt_release }}
+        env:
+          OPENWRT_RELEASE: ${{ matrix.openwrt_release }}
+          UCODE_COMMIT: ${{ matrix.ucode_commit }}
         run: |
-          mkdir -p "$RUNNER_TEMP/argon-ucode"
-          git -C "$RUNNER_TEMP/argon-ucode" init
-          git -C "$RUNNER_TEMP/argon-ucode" remote add origin https://github.com/jow-/ucode.git
-          # OpenWrt 25.12.5 runtime: ucode 2026-01-16.
-          git -C "$RUNNER_TEMP/argon-ucode" fetch --depth 1 origin 85922056ef7abeace3cca3ab28bc1ac2d88e31b1
-          git -C "$RUNNER_TEMP/argon-ucode" checkout FETCH_HEAD
-          cmake -S "$RUNNER_TEMP/argon-ucode" -B "$RUNNER_TEMP/argon-ucode/build" \
+          ucode_dir="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE"
+          mkdir -p "$ucode_dir"
+          git -C "$ucode_dir" init
+          git -C "$ucode_dir" remote add origin https://github.com/jow-/ucode.git
+          git -C "$ucode_dir" fetch --depth 1 origin "$UCODE_COMMIT"
+          git -C "$ucode_dir" checkout FETCH_HEAD
+          cmake -S "$ucode_dir" -B "$ucode_dir/build" \
             -DUBUS_SUPPORT=OFF -DUCI_SUPPORT=OFF -DULOOP_SUPPORT=OFF -DFFI_SUPPORT=OFF
-          cmake --build "$RUNNER_TEMP/argon-ucode/build" --target ucode fs_lib math_lib -j2
+          cmake --build "$ucode_dir/build" --target ucode fs_lib math_lib -j2
 
       - name: Check templates, scripts, styles, and behavior
+        env:
+          OPENWRT_RELEASE: ${{ matrix.openwrt_release }}
         run: |
-          UCODE_BIN="$RUNNER_TEMP/argon-ucode/build/ucode" sh .github/scripts/check_theme.sh
+          UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE/build/ucode" sh .github/scripts/check_theme.sh

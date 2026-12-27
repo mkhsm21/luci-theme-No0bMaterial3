@@ -56,10 +56,10 @@ json_dump() { printf '{"url":"%s"}\\n' "$json_url"; }
 json_cleanup() { :; }
 `;
 	const script = path.join(dir, 'rpc.sh');
-	const source = fs.readFileSync(path.join(__dirname, '../root/usr/libexec/rpcd/luci.argon_wallpaper'), 'utf8')
+	const source = fs.readFileSync(path.join(__dirname, '../root/usr/libexec/rpcd/luci.no0bmaterial3_wallpaper'), 'utf8')
 		.replace('. /lib/functions.sh\n. /usr/share/libubox/jshn.sh', stub)
-		.replace('CACHE="/var/run/argon_${WEB_PIC_SRC}.url"', `CACHE="${cache}"`)
-		.replace('WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"', `WRLOCK="${dir}/lock"`)
+		.replace('CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"', `CACHE="${cache}"`)
+		.replace('WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"', `WRLOCK="${dir}/lock"`)
 		.replace('WGET=/usr/libexec/wget-ssl', `WGET="${ssl}"`)
 		.replace('timeout -k 1 "${2:-6}"', `timeout -k 1 ${budget}`);
 	fs.writeFileSync(script, source);

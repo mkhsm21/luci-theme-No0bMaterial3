@@ -4,8 +4,7 @@
 import argparse
 import re
 
-# Rebuilds published under the same tag must upgrade existing installations.
-PACKAGE_REVISIONS = {"2.5.0-beta.1": 2, "3.0.0": 2}
+# No0bMaterial3 uses an independent package identity and revision sequence.
 
 
 def resolve(tag):
@@ -13,14 +12,14 @@ def resolve(tag):
         r"v?([0-9]+(?:\.[0-9]+){1,3})(?:-(alpha|beta|rc)\.([1-9][0-9]*))?", tag
     )
     if not match:
-        raise ValueError("Use a version such as v2.5.0 or v2.5.0-beta.1.")
+        raise ValueError("Use a version such as v0.1.1 or v0.1.2-beta.1.")
 
     base, stage, number = match.groups()
     version = tag.removeprefix("v")
-    revision = PACKAGE_REVISIONS.get(version, 1)
+    revision = 1
     apk_version = f"{base}_{stage}{number}" if stage else base
-    # A tilde sorts before the final version in opkg. LuCI 23.05 ignores
-    # PKG_RELEASE, so include the package revision in PKG_VERSION there.
+    # A tilde sorts preview builds before the final version in opkg.
+    # Include a non-default rebuild revision in the IPK package version.
     ipk_version = (f"{base}~{stage}{number}-{revision}" if stage else
                    f"{base}-{revision}" if revision > 1 else base)
     return {
@@ -32,7 +31,7 @@ def resolve(tag):
         "apk_version": apk_version,
         "ipk_version": ipk_version,
         "apk_i18n_version": f"{apk_version}-r{revision}",
-        # Retain the prefix: it sorts above the broken v3.0.0 "unknown" IPKs.
+        # Keep the v prefix used by LuCI's IPK translation package convention.
         "ipk_i18n_version": f"v{ipk_version}",
     }
 
@@ -40,7 +39,7 @@ def resolve(tag):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag")
-    parser.add_argument("--field", choices=resolve("v2.5.0").keys())
+    parser.add_argument("--field", choices=resolve("v0.1.1").keys())
     args = parser.parse_args()
     try:
         metadata = resolve(args.tag)

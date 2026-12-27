@@ -1,0 +1,10 @@
+#!/bin/sh
+# Register No0bMaterial3 as a selectable LuCI theme.
+# Do not change luci.main.mediaurlbase: installation must preserve the active theme.
+
+current="$(uci -q get luci.themes.No0bMaterial3 2>/dev/null)"
+[ "$current" = "/luci-static/no0bmaterial3" ] && exit 0
+
+uci set luci.themes.No0bMaterial3='/luci-static/no0bmaterial3' || exit 1
+uci commit luci || exit 1
+exit 0

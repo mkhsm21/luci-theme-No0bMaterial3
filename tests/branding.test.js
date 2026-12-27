@@ -4,16 +4,20 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const { webcrypto } = require('node:crypto');
-const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/argon/branding.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resources/no0bmaterial3/branding.js'), 'utf8');
+const wordmarkTemplate = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/brand_wordmark.ut'), 'utf8');
+const headTemplate = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/head.ut'), 'utf8');
 const image = 'image-' + 'a'.repeat(64) + '.png';
 
 function fixture(options = {}) {
-	const state = { notifications: [], uploads: [], calls: [], cleanups: [], buttons: [], images: [], ...options };
+	const state = { notifications: [], uploads: [], calls: [], cleanups: [], buttons: [], images: [], previewContainers: [], ...options };
 	let config = { result: 0, favicon: '', logo: '' };
 	const E = (tag, attrs, children) => {
-		const node = { tag, attrs, children, ...attrs, appendChild(child) { this.children.push(child); } };
+		const node = { tag, attrs, children: children || [], ...attrs, appendChild(child) { this.children.push(child); } };
 		if (tag === 'button') state.buttons.push(node);
 		if (tag === 'img') state.images.push(node);
+		if (tag === 'div' && attrs?.['data-branding-preview'])
+			state.previewContainers.push(node);
 		return node;
 	};
 	const rpc = { declare: spec => async (...args) => {
@@ -46,20 +50,47 @@ test('branding can be set independently, shared, and restored without reloading 
 	const state = fixture();
 	await state.render();
 	assert.equal(state.buttons[1].disabled, true);
+	const logo = state.previewContainers[0];
+	const logoImage = logo.children[0];
+	const wordmark = logo.children[1];
+	assert.ok(state.images[0].src.endsWith('favicon-32x32.png'));
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
+	const wordmarkSvg = wordmark.children[0];
+	assert.equal(wordmarkSvg.tag, 'svg');
+	assert.equal(wordmarkSvg.attrs.viewBox, '0 0 130 30');
+	assert.equal(wordmarkSvg.attrs['aria-hidden'], 'true');
+	assert.equal(wordmarkSvg.children[0].attrs.class, 'no0bmaterial3-wordmark-primary');
+	assert.equal(wordmarkSvg.children[0].children[0], 'No0b');
+	assert.equal(wordmarkSvg.children[1].attrs.class, 'no0bmaterial3-wordmark-secondary');
+	assert.equal(wordmarkSvg.children[1].children[0], 'WRT');
+
 	await state.click(0);
 	assert.ok(state.images[0].src.endsWith(image));
-	assert.ok(state.images[1].src.endsWith('argon.svg'));
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
 	assert.equal(state.buttons[1].disabled, false);
+
 	await state.click(2);
+	assert.ok(logoImage.src.endsWith(image));
+	assert.equal(logoImage.hidden, false);
+	assert.equal(wordmark.hidden, true);
+
 	await state.click(1);
 	assert.ok(state.images[0].src.endsWith('favicon-32x32.png'));
-	assert.ok(state.images[1].src.endsWith(image));
+	await state.click(3);
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
+
 	await state.click(4);
-	assert.ok(state.images.every(node => node.src.endsWith(image)));
+	assert.ok(state.images[0].src.endsWith(image));
+	assert.ok(logoImage.src.endsWith(image));
+	assert.equal(logoImage.hidden, false);
+	assert.equal(wordmark.hidden, true);
 	assert.equal(state.notifications.length, 0);
 	assert.equal(new Set(state.uploads).size, 3);
 	assert.deepEqual(state.cleanups, state.uploads);
-	for (const file of state.uploads) assert.match(file, /^\/tmp\/argon_branding_[0-9a-f]{32}\.png$/);
+	for (const file of state.uploads) assert.match(file, /^\/tmp\/no0bmaterial3_branding_[0-9a-f]{32}\.png$/);
 });
 
 test('failed uploads and RPC operations keep the previews and restore the controls', async () => {
@@ -99,4 +130,22 @@ test('pending uploads prevent overlapping updates and leave controls usable afte
 	finish();
 	await upload;
 	assert.ok(state.buttons.every(button => !button.disabled));
+});
+
+
+
+test('default wordmark is an accessible vector using active Material 3 semantic colors', () => {
+	assert.ok(wordmarkTemplate.includes('<span class="no0bmaterial3-wordmark" role="img" aria-label="No0bWRT">'));
+	assert.ok(wordmarkTemplate.includes('<svg'));
+	assert.ok(wordmarkTemplate.includes('viewBox="0 0 130 30"'));
+	assert.ok(wordmarkTemplate.includes('class="no0bmaterial3-wordmark-primary" x="0"'));
+	assert.ok(wordmarkTemplate.includes('class="no0bmaterial3-wordmark-secondary" x="64"'));
+	assert.ok(headTemplate.includes('.no0bmaterial3-wordmark-primary {'));
+	assert.ok(headTemplate.includes('fill: var(--md-sys-color-primary);'));
+	assert.ok(headTemplate.includes('.no0bmaterial3-wordmark-secondary {'));
+	assert.ok(headTemplate.includes('fill: var(--md-sys-color-secondary);'));
+	assert.ok(headTemplate.includes('for (let role in material3_light)'));
+	assert.ok(headTemplate.includes('for (let role in material3_dark)'));
+	assert.ok(!headTemplate.includes('--no0bmaterial3-wordmark-primary:'));
+	assert.ok(!headTemplate.includes('--no0bmaterial3-wordmark-secondary:'));
 });

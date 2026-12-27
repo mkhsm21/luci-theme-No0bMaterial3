@@ -1,0 +1,3226 @@
+/*
+ * No0bMaterial3 — Material 3 design-token contract
+ *
+ * Source: less/material3-tokens.css
+ * Generated package asset: htdocs/luci-static/no0bmaterial3/css/material3-tokens.css
+ *
+ * Keep component styles bound to these semantic roles. The legacy Argon-facing
+ * variables remain available as compatibility aliases while pages are migrated.
+ */
+
+/* -------------------------------------------------------------------------
+ * Color roles — Hybrid Material 3 Expressive + Antique Celadon
+ * ---------------------------------------------------------------------- */
+:root {
+  --md-sys-color-primary: var(--primary);
+  --md-sys-color-on-primary: var(--text-on-accent);
+  --md-sys-color-primary-container: #D0C8A8;
+  --md-sys-color-on-primary-container: #202B27;
+
+  --md-sys-color-secondary: #536B5C;
+  --md-sys-color-on-secondary: #F2EBDD;
+  --md-sys-color-secondary-container: #DDE5D6;
+  --md-sys-color-on-secondary-container: #26352C;
+
+  --md-sys-color-tertiary: #A1A58A;
+  --md-sys-color-on-tertiary: #202B27;
+  --md-sys-color-tertiary-container: #E9E6D0;
+  --md-sys-color-on-tertiary-container: #363B2D;
+
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #F9DEDC;
+  --md-sys-color-on-error-container: #410E0B;
+
+  --md-sys-color-background: var(--background-color);
+  --md-sys-color-on-background: var(--text-strong);
+  --md-sys-color-surface: var(--surface-color);
+  --md-sys-color-on-surface: var(--text-strong);
+  --md-sys-color-surface-variant: var(--surface-muted);
+  --md-sys-color-on-surface-variant: var(--muted-text);
+  --md-sys-color-outline: var(--border-emphasis);
+  --md-sys-color-outline-variant: var(--border-muted);
+
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-inverse-surface: #303A34;
+  --md-sys-color-inverse-on-surface: #F1F1E6;
+  --md-sys-color-inverse-primary: #B3CEB9;
+
+  --md-sys-color-surface-dim: #DCD8C8;
+  --md-sys-color-surface-bright: #F9F5E8;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F5F1E4;
+  --md-sys-color-surface-container: #EFEBDD;
+  --md-sys-color-surface-container-high: #E9E5D8;
+  --md-sys-color-surface-container-highest: #E3DFD2;
+  --md-sys-color-surface-tint: var(--md-sys-color-primary);
+
+  /* Semantic status roles are separate from the brand palette. */
+  --md-sys-color-success: #176B45;
+  --md-sys-color-on-success: #FFFFFF;
+  --md-sys-color-success-container: #B9F1CF;
+  --md-sys-color-on-success-container: #002110;
+  --md-sys-color-warning: #785900;
+  --md-sys-color-on-warning: #FFFFFF;
+  --md-sys-color-warning-container: #FFDEA6;
+  --md-sys-color-on-warning-container: #261900;
+  --md-sys-color-info: #315D75;
+  --md-sys-color-on-info: #FFFFFF;
+  --md-sys-color-info-container: #CBE6F8;
+  --md-sys-color-on-info-container: #071E2B;
+
+  /* Typography — Material 3 type scale, expressed in rem for browser zoom. */
+  --md-sys-typescale-display-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-large-font-size: 3.5625rem;
+  --md-sys-typescale-display-large-font-weight: 400;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-large-letter-spacing: -0.015625rem;
+
+  --md-sys-typescale-display-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-medium-font-size: 2.8125rem;
+  --md-sys-typescale-display-medium-font-weight: 400;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-medium-letter-spacing: 0;
+
+  --md-sys-typescale-display-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-display-small-font-size: 2.25rem;
+  --md-sys-typescale-display-small-font-weight: 400;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-display-small-letter-spacing: 0;
+
+  --md-sys-typescale-headline-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-large-font-size: 2rem;
+  --md-sys-typescale-headline-large-font-weight: 400;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-large-letter-spacing: 0;
+
+  --md-sys-typescale-headline-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-medium-font-size: 1.75rem;
+  --md-sys-typescale-headline-medium-font-weight: 400;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-medium-letter-spacing: 0;
+
+  --md-sys-typescale-headline-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-headline-small-font-size: 1.5rem;
+  --md-sys-typescale-headline-small-font-weight: 400;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-headline-small-letter-spacing: 0;
+
+  --md-sys-typescale-title-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-large-font-size: 1.375rem;
+  --md-sys-typescale-title-large-font-weight: 400;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-large-letter-spacing: 0;
+
+  --md-sys-typescale-title-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-medium-font-size: 1rem;
+  --md-sys-typescale-title-medium-font-weight: 500;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-medium-letter-spacing: 0.009375rem;
+
+  --md-sys-typescale-title-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-title-small-font-size: 0.875rem;
+  --md-sys-typescale-title-small-font-weight: 500;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+  --md-sys-typescale-title-small-letter-spacing: 0.00625rem;
+
+  --md-sys-typescale-body-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-large-font-size: 1rem;
+  --md-sys-typescale-body-large-font-weight: 400;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-large-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-body-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-medium-font-size: 0.875rem;
+  --md-sys-typescale-body-medium-font-weight: 400;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-medium-letter-spacing: 0.015625rem;
+
+  --md-sys-typescale-body-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-body-small-font-size: 0.75rem;
+  --md-sys-typescale-body-small-font-weight: 400;
+  --md-sys-typescale-body-small-line-height: 1rem;
+  --md-sys-typescale-body-small-letter-spacing: 0.025rem;
+
+  --md-sys-typescale-label-large-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-large-font-size: 0.875rem;
+  --md-sys-typescale-label-large-font-weight: 500;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-large-letter-spacing: 0.00625rem;
+
+  --md-sys-typescale-label-medium-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-medium-font-size: 0.75rem;
+  --md-sys-typescale-label-medium-font-weight: 500;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-medium-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-label-small-font-family: var(--font-family-sans-serif);
+  --md-sys-typescale-label-small-font-size: 0.6875rem;
+  --md-sys-typescale-label-small-font-weight: 500;
+  --md-sys-typescale-label-small-line-height: 1rem;
+  --md-sys-typescale-label-small-letter-spacing: 0.03125rem;
+
+  --md-sys-typescale-technical-font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --md-sys-typescale-technical-font-variant-numeric: tabular-nums;
+
+  /* 4px base grid. Legacy page and control spacing stays intact during migration. */
+  --md-sys-spacing-0: 0;
+  --md-sys-spacing-1: 0.25rem;
+  --md-sys-spacing-2: 0.5rem;
+  --md-sys-spacing-3: 0.75rem;
+  --md-sys-spacing-4: 1rem;
+  --md-sys-spacing-5: 1.25rem;
+  --md-sys-spacing-6: 1.5rem;
+  --md-sys-spacing-7: 1.75rem;
+  --md-sys-spacing-8: 2rem;
+  --md-sys-spacing-9: 2.25rem;
+  --md-sys-spacing-10: 2.5rem;
+  --md-sys-spacing-12: 3rem;
+  --md-sys-spacing-16: 4rem;
+
+  --md-sys-density-scale: 1;
+  --md-sys-layout-page-inset: calc(var(--md-sys-spacing-5) * var(--md-sys-density-scale));
+  --md-sys-layout-section-gap: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-card-inset: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-control-gap: calc(var(--md-sys-spacing-2) * var(--md-sys-density-scale));
+  --md-sys-layout-field-gap: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-action-gap: calc(var(--md-sys-spacing-3) * var(--md-sys-density-scale));
+  --md-sys-size-control-height: calc(2.5rem * var(--md-sys-density-scale));
+  --md-sys-size-touch-target: 2.75rem;
+
+  /* Material 3 shape scale. Existing radius settings remain the compatibility API. */
+  --md-sys-shape-corner-none: 0;
+  --md-sys-shape-corner-extra-small: calc(0.25rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-small: calc(0.5rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-medium: calc(0.75rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-large: calc(1rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-large-increased: calc(1.25rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-large: calc(1.75rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-large-increased: calc(2rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-extra-extra-large: calc(3rem * var(--radius-scale, 1));
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Tonal surfaces and elevation levels. */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 1px 2px rgb(32 43 39 / 0.12), 0 1px 3px 1px rgb(32 43 39 / 0.08);
+  --md-sys-elevation-level2: 0 1px 2px rgb(32 43 39 / 0.16), 0 2px 6px 2px rgb(32 43 39 / 0.10);
+  --md-sys-elevation-level3: 0 1px 3px rgb(32 43 39 / 0.18), 0 4px 8px 3px rgb(32 43 39 / 0.12);
+  --md-sys-elevation-level4: 0 2px 3px rgb(32 43 39 / 0.18), 0 6px 10px 4px rgb(32 43 39 / 0.12);
+  --md-sys-elevation-level5: 0 4px 4px rgb(32 43 39 / 0.20), 0 8px 12px 6px rgb(32 43 39 / 0.14);
+
+  /* Motion tokens — short feedback and longer, expressive transitions. */
+  --md-sys-motion-duration-short1: 50ms;
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium1: 250ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium3: 350ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long1: 450ms;
+  --md-sys-motion-duration-long2: 500ms;
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  /* State-layer opacity values. Use with semantic foreground colors. */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-state-dragged-opacity: 0.16;
+  --md-sys-state-disabled-content-opacity: 0.38;
+  --md-sys-state-disabled-container-opacity: 0.12;
+
+  /* Density scales are consumed by layout and control component dimensions. */
+  --md-sys-density-compact-scale: 0.875;
+  --md-sys-density-comfortable-scale: 1;
+  --md-sys-density-spacious-scale: 1.125;
+  --md-sys-density-adaptive-breakpoint: 60rem;
+}
+
+/* Dark semantic roles follow the active theme mode, including system mode. */
+:root[data-argon-mode="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: var(--primary);
+  --md-sys-color-on-primary: var(--text-on-accent);
+  --md-sys-color-primary-container: var(--dark-selected-bg);
+  --md-sys-color-on-primary-container: #DDE8D8;
+
+  --md-sys-color-secondary: #B8C9B8;
+  --md-sys-color-on-secondary: #24352A;
+  --md-sys-color-secondary-container: #3F5145;
+  --md-sys-color-on-secondary-container: #DCE7D8;
+
+  --md-sys-color-tertiary: #D0CFAE;
+  --md-sys-color-on-tertiary: #343B2D;
+  --md-sys-color-tertiary-container: #4D533E;
+  --md-sys-color-on-tertiary-container: #EBE9D0;
+
+  --md-sys-color-error: #F2B8B5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8C1D18;
+  --md-sys-color-on-error-container: #F9DEDC;
+
+  --md-sys-color-background: #151D18;
+  --md-sys-color-on-background: #E1E3D9;
+  --md-sys-color-surface: #151D18;
+  --md-sys-color-on-surface: #E1E3D9;
+  --md-sys-color-surface-variant: #414941;
+  --md-sys-color-on-surface-variant: #C1C9BF;
+  --md-sys-color-outline: #8B9389;
+  --md-sys-color-outline-variant: #414941;
+
+  --md-sys-color-inverse-surface: #E1E3D9;
+  --md-sys-color-inverse-on-surface: #2E352F;
+  --md-sys-color-inverse-primary: #40574B;
+
+  --md-sys-color-surface-dim: #101712;
+  --md-sys-color-surface-bright: #3A423B;
+  --md-sys-color-surface-container-lowest: #0F1511;
+  --md-sys-color-surface-container-low: #1A241E;
+  --md-sys-color-surface-container: #1F2922;
+  --md-sys-color-surface-container-high: #29332C;
+  --md-sys-color-surface-container-highest: #343E36;
+
+  --md-sys-color-success: #86DDAA;
+  --md-sys-color-on-success: #00391F;
+  --md-sys-color-success-container: #145332;
+  --md-sys-color-on-success-container: #A4F4C1;
+  --md-sys-color-warning: #E9C16C;
+  --md-sys-color-on-warning: #3E2E00;
+  --md-sys-color-warning-container: #5A4300;
+  --md-sys-color-on-warning-container: #F8DFA5;
+  --md-sys-color-info: #A7CBE0;
+  --md-sys-color-on-info: #123345;
+  --md-sys-color-info-container: #244A61;
+  --md-sys-color-on-info-container: #CBE6F8;
+
+  --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 3px 1px rgb(0 0 0 / 0.18);
+  --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.32), 0 2px 6px 2px rgb(0 0 0 / 0.22);
+  --md-sys-elevation-level3: 0 1px 3px rgb(0 0 0 / 0.36), 0 4px 8px 3px rgb(0 0 0 / 0.24);
+  --md-sys-elevation-level4: 0 2px 3px rgb(0 0 0 / 0.38), 0 6px 10px 4px rgb(0 0 0 / 0.26);
+  --md-sys-elevation-level5: 0 4px 4px rgb(0 0 0 / 0.42), 0 8px 12px 6px rgb(0 0 0 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
+    color-scheme: dark;
+
+    --md-sys-color-primary: var(--primary);
+    --md-sys-color-on-primary: var(--text-on-accent);
+    --md-sys-color-primary-container: var(--dark-selected-bg);
+    --md-sys-color-on-primary-container: #DDE8D8;
+
+    --md-sys-color-secondary: #B8C9B8;
+    --md-sys-color-on-secondary: #24352A;
+    --md-sys-color-secondary-container: #3F5145;
+    --md-sys-color-on-secondary-container: #DCE7D8;
+
+    --md-sys-color-tertiary: #D0CFAE;
+    --md-sys-color-on-tertiary: #343B2D;
+    --md-sys-color-tertiary-container: #4D533E;
+    --md-sys-color-on-tertiary-container: #EBE9D0;
+
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-on-error: #601410;
+    --md-sys-color-error-container: #8C1D18;
+    --md-sys-color-on-error-container: #F9DEDC;
+
+    --md-sys-color-background: #151D18;
+    --md-sys-color-on-background: #E1E3D9;
+    --md-sys-color-surface: #151D18;
+    --md-sys-color-on-surface: #E1E3D9;
+    --md-sys-color-surface-variant: #414941;
+    --md-sys-color-on-surface-variant: #C1C9BF;
+    --md-sys-color-outline: #8B9389;
+    --md-sys-color-outline-variant: #414941;
+
+    --md-sys-color-inverse-surface: #E1E3D9;
+    --md-sys-color-inverse-on-surface: #2E352F;
+    --md-sys-color-inverse-primary: #40574B;
+
+    --md-sys-color-surface-dim: #101712;
+    --md-sys-color-surface-bright: #3A423B;
+    --md-sys-color-surface-container-lowest: #0F1511;
+    --md-sys-color-surface-container-low: #1A241E;
+    --md-sys-color-surface-container: #1F2922;
+    --md-sys-color-surface-container-high: #29332C;
+    --md-sys-color-surface-container-highest: #343E36;
+
+    --md-sys-color-success: #86DDAA;
+    --md-sys-color-on-success: #00391F;
+    --md-sys-color-success-container: #145332;
+    --md-sys-color-on-success-container: #A4F4C1;
+    --md-sys-color-warning: #E9C16C;
+    --md-sys-color-on-warning: #3E2E00;
+    --md-sys-color-warning-container: #5A4300;
+    --md-sys-color-on-warning-container: #F8DFA5;
+    --md-sys-color-info: #A7CBE0;
+    --md-sys-color-on-info: #123345;
+    --md-sys-color-info-container: #244A61;
+    --md-sys-color-on-info-container: #CBE6F8;
+
+    --md-sys-elevation-level1: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 3px 1px rgb(0 0 0 / 0.18);
+    --md-sys-elevation-level2: 0 1px 2px rgb(0 0 0 / 0.32), 0 2px 6px 2px rgb(0 0 0 / 0.22);
+    --md-sys-elevation-level3: 0 1px 3px rgb(0 0 0 / 0.36), 0 4px 8px 3px rgb(0 0 0 / 0.24);
+    --md-sys-elevation-level4: 0 2px 3px rgb(0 0 0 / 0.38), 0 6px 10px 4px rgb(0 0 0 / 0.26);
+    --md-sys-elevation-level5: 0 4px 4px rgb(0 0 0 / 0.42), 0 8px 12px 6px rgb(0 0 0 / 0.28);
+  }
+}
+
+/* Compatibility aliases will be added as components migrate to the M3 contract. */
+
+/* -------------------------------------------------------------------------
+ * Typography application — Material 3 roles on native LuCI elements
+ * ---------------------------------------------------------------------- */
+.m3-type-display-large {
+  font-family: var(--md-sys-typescale-display-large-font-family);
+  font-size: var(--md-sys-typescale-display-large-font-size);
+  font-weight: var(--md-sys-typescale-display-large-font-weight);
+  line-height: var(--md-sys-typescale-display-large-line-height);
+  letter-spacing: var(--md-sys-typescale-display-large-letter-spacing);
+}
+.m3-type-display-medium {
+  font-family: var(--md-sys-typescale-display-medium-font-family);
+  font-size: var(--md-sys-typescale-display-medium-font-size);
+  font-weight: var(--md-sys-typescale-display-medium-font-weight);
+  line-height: var(--md-sys-typescale-display-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-display-medium-letter-spacing);
+}
+.m3-type-display-small {
+  font-family: var(--md-sys-typescale-display-small-font-family);
+  font-size: var(--md-sys-typescale-display-small-font-size);
+  font-weight: var(--md-sys-typescale-display-small-font-weight);
+  line-height: var(--md-sys-typescale-display-small-line-height);
+  letter-spacing: var(--md-sys-typescale-display-small-letter-spacing);
+}
+.m3-type-headline-large {
+  font-family: var(--md-sys-typescale-headline-large-font-family);
+  font-size: var(--md-sys-typescale-headline-large-font-size);
+  font-weight: var(--md-sys-typescale-headline-large-font-weight);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-large-letter-spacing);
+}
+.m3-type-headline-medium {
+  font-family: var(--md-sys-typescale-headline-medium-font-family);
+  font-size: var(--md-sys-typescale-headline-medium-font-size);
+  font-weight: var(--md-sys-typescale-headline-medium-font-weight);
+  line-height: var(--md-sys-typescale-headline-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-medium-letter-spacing);
+}
+.m3-type-headline-small {
+  font-family: var(--md-sys-typescale-headline-small-font-family);
+  font-size: var(--md-sys-typescale-headline-small-font-size);
+  font-weight: var(--md-sys-typescale-headline-small-font-weight);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing);
+}
+.m3-type-title-large {
+  font-family: var(--md-sys-typescale-title-large-font-family);
+  font-size: var(--md-sys-typescale-title-large-font-size);
+  font-weight: var(--md-sys-typescale-title-large-font-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-letter-spacing);
+}
+.m3-type-title-medium {
+  font-family: var(--md-sys-typescale-title-medium-font-family);
+  font-size: var(--md-sys-typescale-title-medium-font-size);
+  font-weight: var(--md-sys-typescale-title-medium-font-weight);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-letter-spacing);
+}
+.m3-type-title-small {
+  font-family: var(--md-sys-typescale-title-small-font-family);
+  font-size: var(--md-sys-typescale-title-small-font-size);
+  font-weight: var(--md-sys-typescale-title-small-font-weight);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  letter-spacing: var(--md-sys-typescale-title-small-letter-spacing);
+}
+.m3-type-body-large {
+  font-family: var(--md-sys-typescale-body-large-font-family);
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  font-weight: var(--md-sys-typescale-body-large-font-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-letter-spacing);
+}
+.m3-type-body-medium {
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+}
+.m3-type-body-small {
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  font-weight: var(--md-sys-typescale-body-small-font-weight);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+}
+.m3-type-label-large {
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+.m3-type-label-medium {
+  font-family: var(--md-sys-typescale-label-medium-font-family);
+  font-size: var(--md-sys-typescale-label-medium-font-size);
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing);
+}
+.m3-type-label-small {
+  font-family: var(--md-sys-typescale-label-small-font-family);
+  font-size: var(--md-sys-typescale-label-small-font-size);
+  font-weight: var(--md-sys-typescale-label-small-font-weight);
+  line-height: var(--md-sys-typescale-label-small-line-height);
+  letter-spacing: var(--md-sys-typescale-label-small-letter-spacing);
+}
+
+html,
+body {
+  font-family: var(--font-family-sans-serif);
+}
+body {
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+}
+h1, .h1 {
+  font-family: var(--md-sys-typescale-headline-large-font-family);
+  font-size: var(--md-sys-typescale-headline-large-font-size);
+  font-weight: var(--md-sys-typescale-headline-large-font-weight);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-large-letter-spacing);
+}
+h2, .h2 {
+  font-family: var(--md-sys-typescale-headline-medium-font-family);
+  font-size: var(--md-sys-typescale-headline-medium-font-size);
+  font-weight: var(--md-sys-typescale-headline-medium-font-weight);
+  line-height: var(--md-sys-typescale-headline-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-medium-letter-spacing);
+}
+h3, .h3 {
+  font-family: var(--md-sys-typescale-headline-small-font-family);
+  font-size: var(--md-sys-typescale-headline-small-font-size);
+  font-weight: var(--md-sys-typescale-headline-small-font-weight);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing);
+}
+h4, .h4 {
+  font-family: var(--md-sys-typescale-title-large-font-family);
+  font-size: var(--md-sys-typescale-title-large-font-size);
+  font-weight: var(--md-sys-typescale-title-large-font-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-letter-spacing);
+}
+h5, .h5 {
+  font-family: var(--md-sys-typescale-title-medium-font-family);
+  font-size: var(--md-sys-typescale-title-medium-font-size);
+  font-weight: var(--md-sys-typescale-title-medium-font-weight);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-title-medium-letter-spacing);
+}
+h6, .h6 {
+  font-family: var(--md-sys-typescale-title-small-font-family);
+  font-size: var(--md-sys-typescale-title-small-font-size);
+  font-weight: var(--md-sys-typescale-title-small-font-weight);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  letter-spacing: var(--md-sys-typescale-title-small-letter-spacing);
+}
+
+p, li, dd, dt, blockquote {
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+}
+button,
+.btn,
+.cbi-button,
+input:where([type="button"], [type="submit"], [type="reset"]),
+.cbi-page-actions .cbi-button {
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]),
+select,
+textarea,
+.cbi-dropdown {
+  font-family: var(--md-sys-typescale-body-large-font-family);
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-letter-spacing);
+}
+label,
+.cbi-value-title,
+.cbi-section-table .th,
+.table .th {
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+small,
+.cbi-value-description,
+.cbi-map-descr,
+.cbi-section-descr,
+.help-text,
+.text-muted {
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+}
+.cbi-section > h3:first-child,
+.cbi-section > h4:first-child,
+[data-tab-title] > h3:first-child,
+[data-tab-title] > h4:first-child,
+.panel-title {
+  font-family: var(--md-sys-typescale-title-large-font-family);
+  font-size: var(--md-sys-typescale-title-large-font-size);
+  font-weight: var(--md-sys-typescale-title-large-font-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-letter-spacing);
+}
+
+table,
+.table {
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+pre,
+code,
+kbd,
+samp,
+tt,
+.m3-type-technical,
+[data-technical="true"] {
+  font-family: var(--md-sys-typescale-technical-font-family);
+  font-variant-numeric: var(--md-sys-typescale-technical-font-variant-numeric);
+  font-feature-settings: "tnum";
+}
+.cbi-value-field input[type="number"],
+input.cbi-input-number,
+.numeric,
+[data-numeric="true"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+ * Semantic bridge — retain legacy LuCI variable contracts while sourcing
+ * their values from the active Material 3 color scheme.
+ * ---------------------------------------------------------------------- */
+:root {
+  --background-color: var(--md-sys-color-background);
+  --main-bg: var(--md-sys-color-background);
+  --surface-color: var(--md-sys-color-surface);
+  --surface-raised: var(--md-sys-color-surface-container-low);
+  --surface-panel: var(--md-sys-color-surface-container);
+  --surface-muted: var(--md-sys-color-surface-container-low);
+  --surface-inset: var(--md-sys-color-surface-container-high);
+  --surface-active: var(--md-sys-color-surface-container-highest);
+  --surface-contrast: var(--md-sys-color-surface-container-high);
+  --row-color: var(--md-sys-color-surface);
+  --row-alt: var(--md-sys-color-surface-container-low);
+
+  --text-strong: var(--md-sys-color-on-surface);
+  --text-color: var(--md-sys-color-on-surface-variant);
+  --muted-text: var(--md-sys-color-on-surface-variant);
+  --control-text: var(--md-sys-color-on-surface);
+  --text-on-accent: var(--md-sys-color-on-primary);
+  --text-inverse: var(--md-sys-color-inverse-on-surface);
+  --overlay-text: var(--md-sys-color-on-surface);
+  --code-text: var(--md-sys-color-on-surface);
+  --log-text: var(--md-sys-color-on-surface);
+  --placeholder-color: var(--md-sys-color-on-surface-variant);
+
+  --primary: var(--md-sys-color-primary);
+  --accent-fill: var(--md-sys-color-primary);
+  --primary-button-bg: var(--md-sys-color-primary);
+  --primary-button-text: var(--md-sys-color-on-primary);
+  --link-color: var(--md-sys-color-primary);
+  --help-text: var(--md-sys-color-primary);
+  --control-focus: var(--md-sys-color-primary);
+  --focus-ring: var(--md-sys-color-primary);
+  --accent-border: var(--md-sys-color-outline);
+  --accent-shadow-color: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+
+  --success: var(--md-sys-color-success);
+  --info: var(--md-sys-color-info);
+  --warning: var(--md-sys-color-warning);
+  --danger: var(--md-sys-color-error);
+  --error-text: var(--md-sys-color-error);
+  --success-bg: var(--md-sys-color-success);
+  --warning-bg: var(--md-sys-color-warning);
+  --danger-bg: var(--md-sys-color-error);
+
+  --border-color: var(--md-sys-color-outline-variant);
+  --border-subtle: var(--md-sys-color-outline-variant);
+  --border-muted: var(--md-sys-color-outline-variant);
+  --border-strong: var(--md-sys-color-outline);
+  --border-emphasis: var(--md-sys-color-outline);
+  --control-border: var(--md-sys-color-outline-variant);
+  --control-subtle-border: var(--md-sys-color-outline-variant);
+  --separator-color: var(--md-sys-color-outline-variant);
+  --table-border: thin solid var(--md-sys-color-outline-variant);
+
+  --input-bg: var(--md-sys-color-surface-container-lowest);
+  --select-bg: var(--md-sys-color-surface-container-lowest);
+  --dropdown-control-bg: var(--md-sys-color-surface-container-lowest);
+  --control-disabled-bg: var(--md-sys-color-surface-container-high);
+  --badge-bg: var(--md-sys-color-surface-container-high);
+  --tab-item-bg: var(--md-sys-color-surface-container-high);
+  --tab-inactive-color: var(--md-sys-color-on-surface-variant);
+  --progress-bg: var(--md-sys-color-surface-container-high);
+  --progress-fill: var(--md-sys-color-primary);
+}
+
+/* Material 3 shape roles preserve the user's existing global radius scale. */
+:root {
+  --radius-small: var(--md-sys-shape-corner-extra-small);
+  --radius-control: var(--md-sys-shape-corner-small);
+  --radius-menu: var(--md-sys-shape-corner-medium);
+  --radius-panel: var(--md-sys-shape-corner-medium);
+  --radius-card: var(--md-sys-shape-corner-large);
+  --radius-dialog: var(--md-sys-shape-corner-extra-large);
+
+  /* Tonal elevation replaces theme-wide legacy shadow values. */
+  --section-shadow: var(--md-sys-elevation-level1);
+  --sidebar-shadow: var(--md-sys-elevation-level2);
+  --dropdown-shadow: var(--md-sys-elevation-level3);
+  --button-hover-shadow: var(--md-sys-elevation-level1);
+
+  /* Legacy spacing properties now resolve through the shared 4px scale. */
+  --page-gutter: var(--md-sys-layout-page-inset);
+  --section-inset: var(--md-sys-layout-card-inset);
+  --section-gap: var(--md-sys-layout-section-gap);
+  --field-gap: var(--md-sys-layout-field-gap);
+  --control-gap: var(--md-sys-layout-control-gap);
+  --action-gap: var(--md-sys-layout-action-gap);
+}
+
+/* Adaptive density — the user preference remains separate from breakpoints. */
+:root[data-density="compact"] {
+  --md-sys-density-scale: var(--md-sys-density-compact-scale);
+}
+:root[data-density="comfortable"] {
+  --md-sys-density-scale: var(--md-sys-density-comfortable-scale);
+}
+:root[data-density="adaptive"] {
+  --md-sys-density-scale: var(--md-sys-density-comfortable-scale);
+}
+@media (max-width: 60rem) {
+  :root[data-density="adaptive"] {
+    --md-sys-density-scale: 0.9375;
+  }
+}
+@media (min-width: 100rem) {
+  :root[data-density="adaptive"] {
+    --md-sys-density-scale: var(--md-sys-density-spacious-scale);
+  }
+}
+/* Keep touch controls comfortable even when content spacing becomes compact. */
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  input:where([type="button"], [type="submit"], [type="reset"]),
+  select,
+  .cbi-dropdown {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+/* Only native LuCI action controls are density-scaled; toolbar icon buttons
+ * and custom application controls retain their own carefully-sized geometry. */
+.btn,
+.cbi-button,
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  height: var(--md-sys-size-control-height);
+  min-height: var(--md-sys-size-control-height);
+}
+
+/* -------------------------------------------------------------------------
+ * Motion, state layers and accessibility
+ * ---------------------------------------------------------------------- */
+.m3-motion-standard {
+  transition-timing-function: var(--md-sys-motion-easing-standard);
+}
+.m3-motion-emphasized {
+  transition-timing-function: var(--md-sys-motion-easing-emphasized);
+}
+.m3-state-layer-host {
+  position: relative;
+  isolation: isolate;
+}
+.m3-state-layer-host::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+@media (hover: hover) {
+  .m3-state-layer-host:hover::after {
+    opacity: var(--md-sys-state-hover-opacity);
+  }
+}
+.m3-state-layer-host:focus-visible::after,
+.m3-state-layer-host:focus-within::after {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+.m3-state-layer-host:active::after {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+.m3-state-layer-host[aria-disabled="true"]::after,
+.m3-state-layer-host:disabled::after,
+.m3-state-layer-host[disabled]::after {
+  opacity: var(--md-sys-state-disabled-container-opacity);
+}
+
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+::selection {
+  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary);
+}
+@media (prefers-contrast: more) {
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+  :where(input, select, textarea, .cbi-dropdown) {
+    border-color: var(--md-sys-color-outline);
+  }
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .m3-state-layer-host::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Material 3 component shape, density and layout contracts
+ * ---------------------------------------------------------------------- */
+:root {
+  /* Component roles resolve through the existing radius_scale preference. */
+  --radius-pill: calc(999px * var(--radius-scale, 1));
+  --md-sys-component-button-container-shape: var(--radius-pill);
+  --md-sys-component-input-container-shape: var(--radius-small);
+  --md-sys-component-menu-container-shape: var(--radius-menu);
+  --md-sys-component-card-container-shape: var(--radius-card);
+  --md-sys-component-dialog-container-shape: var(--radius-dialog);
+  --md-sys-component-chip-container-shape: var(--radius-small);
+
+  --md-sys-component-card-container-elevation: var(--md-sys-elevation-level1);
+  --md-sys-component-menu-container-elevation: var(--md-sys-elevation-level2);
+  --md-sys-component-dialog-container-elevation: var(--md-sys-elevation-level3);
+
+  --md-sys-layout-table-cell-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-layout-table-cell-inset-block: var(--md-sys-spacing-3);
+  --md-sys-layout-list-item-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-layout-list-item-inset-block: var(--md-sys-spacing-3);
+}
+
+/* Buttons use the Material 3 full shape while respecting radius_scale. */
+.btn:not(.cbi-dropdown),
+.cbi-button:not(.cbi-dropdown),
+button:not(.cbi-dropdown),
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  min-height: var(--md-sys-size-control-height);
+  height: auto;
+  padding-block: calc(0.5rem * var(--md-sys-density-scale));
+  border-radius: var(--md-sys-component-button-container-shape);
+  transition:
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+/* Text fields and single-select controls use the compact extra-small shape. */
+input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+select:not([multiple]),
+textarea,
+.cbi-dropdown:not([multiple]) {
+  min-height: var(--md-sys-size-control-height);
+  height: auto;
+  padding-block: calc(0.5rem * var(--md-sys-density-scale));
+  border-radius: var(--md-sys-component-input-container-shape);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* Menus, dialog surfaces and compact chips each use a semantic shape role. */
+.cbi-dropdown[open] > ul.dropdown,
+.dropdown-menu,
+.dropdown-menu > li,
+.cbi-dropdown > ul.dropdown {
+  border-radius: var(--md-sys-component-menu-container-shape);
+}
+.modal {
+  border-radius: var(--md-sys-component-dialog-container-shape);
+  box-shadow: var(--md-sys-component-dialog-container-elevation);
+}
+.label,
+.badge,
+.cbi-badge {
+  border-radius: var(--md-sys-component-chip-container-shape);
+}
+
+/* Table density is consistent across native tables and legacy CBI tables. */
+table :where(th, td),
+.table :where(.th, .td),
+.cbi-section-table-cell {
+  padding-block: var(--md-sys-layout-table-cell-inset-block);
+  padding-inline: var(--md-sys-layout-table-cell-inset-inline);
+}
+
+/* Coarse pointers keep comfortable hit targets regardless of content density. */
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  button,
+  input:where([type="button"], [type="submit"], [type="reset"]),
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+  select,
+  .cbi-dropdown {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+/* Desktop application shell — Material 3 top app bar and navigation drawer. */
+:root {
+  --header-bg: var(--md-sys-color-surface-container);
+  --header-color: var(--md-sys-color-on-surface);
+  --menu-color: var(--md-sys-color-on-surface-variant);
+  --menu-highlight-text: var(--md-sys-color-on-secondary-container);
+  --menu-highlight-bg: var(--md-sys-color-secondary-container);
+  --menu-hover-text: var(--md-sys-color-on-surface);
+  --menu-hover-bg: var(--md-sys-color-surface-container-high);
+
+  --md-sys-layout-navigation-item-height: 3rem;
+  --md-sys-layout-navigation-item-inset-inline: var(--md-sys-spacing-3);
+  --md-sys-layout-navigation-item-icon-size: 1.25rem;
+  --md-sys-component-navigation-item-container-shape: var(--radius-pill);
+}
+
+.main-left .nav > li > :is(a, button):first-child {
+  min-height: var(--md-sys-layout-navigation-item-height);
+  padding-block: var(--md-sys-spacing-3);
+  padding-inline-end: var(--md-sys-layout-navigation-item-inset-inline);
+  border-radius: var(--md-sys-component-navigation-item-container-shape);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+.main-left .nav > li > :is(a, button):first-child.active {
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+.main-left .nav > li > :is(a, button):first-child.active::after {
+  color: var(--md-sys-color-on-secondary-container);
+}
+@media (hover: hover) {
+  .main-left .nav > li > :is(a, button):first-child:hover:not(.active) {
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
+  }
+  .main-left .nav > li > :is(a, button):first-child:hover:not(.active) .menu-icon {
+    color: var(--md-sys-color-primary);
+  }
+}
+.main-left .nav > li > :is(a, button):first-child .menu-icon {
+  width: var(--md-sys-layout-navigation-item-icon-size);
+  height: var(--md-sys-layout-navigation-item-icon-size);
+  margin-top: calc(var(--md-sys-layout-navigation-item-icon-size) / -2);
+}
+
+/* Status, feedback and native selection controls share semantic roles. */
+:root {
+  --danger-bg: var(--md-sys-color-error-container);
+  --error-bg: var(--md-sys-color-error-container);
+  --success-bg: var(--md-sys-color-success-container);
+  --warning-bg: var(--md-sys-color-warning-container);
+  --notice-bg: var(--md-sys-color-info-container);
+  --negative-bg: var(--md-sys-color-error-container);
+
+  --feedback-text: var(--md-sys-color-on-surface);
+  --notice-text: var(--md-sys-color-on-info-container);
+  --label-bg: var(--md-sys-color-surface-variant);
+  --warning-badge-bg: var(--md-sys-color-warning-container);
+  --warning-heading-bg: var(--md-sys-color-warning-container);
+  --warning-heading-color: var(--md-sys-color-on-warning-container);
+  --feedback-heading-bg: var(--md-sys-color-surface-container-high);
+  --feedback-heading-text: var(--md-sys-color-on-surface);
+
+  --reset-bg: var(--md-sys-color-warning-container);
+  --reset-border: var(--md-sys-color-outline);
+  --reset-action-bg: var(--md-sys-color-error);
+  --success-action-bg: var(--md-sys-color-success);
+  --success-action-border: var(--md-sys-color-outline);
+  --warning-action-bg: var(--md-sys-color-warning);
+  --neutral-action-bg: var(--md-sys-color-surface-container-high);
+  --progress-bg: var(--md-sys-color-surface-container-high);
+  --progress-fill: var(--md-sys-color-primary);
+}
+
+/* Native controls preserve platform behavior while following the active seed. */
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--md-sys-color-primary);
+}
+input[type="checkbox"] {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* Feedback surfaces pair container roles with their accessible foregrounds. */
+.danger {
+  color: var(--md-sys-color-on-error-container) !important;
+}
+.warning {
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+.success {
+  color: var(--md-sys-color-on-success-container) !important;
+}
+.notice {
+  color: var(--md-sys-color-on-info-container) !important;
+}
+.alert.error,
+.alert-message.error {
+  color: var(--md-sys-color-on-error-container);
+  background-color: var(--md-sys-color-error-container);
+}
+.label,
+.badge,
+.cbi-badge {
+  text-transform: none;
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  color: var(--md-sys-color-on-surface-variant) !important;
+  background-color: var(--md-sys-color-surface-variant);
+}
+.label:is(.success, .positive),
+.badge:is(.success, .positive) {
+  color: var(--md-sys-color-on-success-container) !important;
+  background-color: var(--md-sys-color-success-container) !important;
+}
+.label:is(.warning, .caution),
+.badge:is(.warning, .caution) {
+  color: var(--md-sys-color-on-warning-container) !important;
+  background-color: var(--md-sys-color-warning-container) !important;
+}
+.label:is(.danger, .error, .negative),
+.badge:is(.danger, .error, .negative) {
+  color: var(--md-sys-color-on-error-container) !important;
+  background-color: var(--md-sys-color-error-container) !important;
+}
+.label:is(.notice, .info),
+.badge:is(.notice, .info) {
+  color: var(--md-sys-color-on-info-container) !important;
+  background-color: var(--md-sys-color-info-container) !important;
+}
+.cbi-progressbar::before {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+.cbi-progressbar > div {
+  background-color: var(--md-sys-color-primary);
+}
+
+/* Selection controls — native semantics, M3 roles and predictable hit areas. */
+:root {
+  --md-sys-component-checkbox-size: 1.125rem;
+  --md-sys-component-radio-size: 1.125rem;
+  --md-sys-component-switch-track-width: 3.25rem;
+  --md-sys-component-switch-track-height: 2rem;
+  --md-sys-component-switch-thumb-size: 1rem;
+  --md-sys-component-switch-thumb-selected-size: 1.5rem;
+  --md-sys-component-switch-shape: var(--md-sys-shape-corner-full);
+}
+
+input:is([type="checkbox"], [type="radio"]):not([role="switch"]) {
+  accent-color: var(--md-sys-color-primary);
+  width: var(--md-sys-component-checkbox-size);
+  height: var(--md-sys-component-checkbox-size);
+  min-width: var(--md-sys-component-checkbox-size);
+  min-height: var(--md-sys-component-checkbox-size);
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type="radio"]:not([role="switch"]) {
+  width: var(--md-sys-component-radio-size);
+  height: var(--md-sys-component-radio-size);
+  min-width: var(--md-sys-component-radio-size);
+  min-height: var(--md-sys-component-radio-size);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+input:is([type="checkbox"], [type="radio"]):not([role="switch"]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+input:is([type="checkbox"], [type="radio"]):disabled {
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+/* Explicit ARIA switch controls receive the M3 track/thumb geometry.
+ * Other checkboxes retain the native checkbox affordance and semantics. */
+input[type="checkbox"][role="switch"] {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--md-sys-component-switch-track-width);
+  min-width: var(--md-sys-component-switch-track-width);
+  height: var(--md-sys-component-switch-track-height);
+  min-height: var(--md-sys-component-switch-track-height);
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-component-switch-shape);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+input[type="checkbox"][role="switch"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .375rem;
+  width: var(--md-sys-component-switch-thumb-size);
+  height: var(--md-sys-component-switch-thumb-size);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-on-surface-variant);
+  transform: translateY(-50%);
+  transition:
+    inset-inline-start var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+    width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+input[type="checkbox"][role="switch"]:checked {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
+}
+input[type="checkbox"][role="switch"]:checked::after {
+  inset-inline-start: calc(100% - .375rem - var(--md-sys-component-switch-thumb-selected-size));
+  width: var(--md-sys-component-switch-thumb-selected-size);
+  height: var(--md-sys-component-switch-thumb-selected-size);
+  background: var(--md-sys-color-on-primary);
+}
+input[type="checkbox"][role="switch"]:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+input[type="checkbox"][role="switch"]:disabled {
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"][role="switch"] {
+    border-color: ButtonText;
+  }
+  input[type="checkbox"][role="switch"]:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  input[type="checkbox"][role="switch"]::after {
+    background: ButtonText;
+  }
+  input[type="checkbox"][role="switch"]:checked::after {
+    background: HighlightText;
+  }
+}
+
+/* Tabs, lists and menus — semantic surface and state roles. */
+:root {
+  --md-sys-component-tab-active-indicator-color: var(--md-sys-color-primary);
+  --md-sys-component-tab-active-indicator-height: 0.1875rem;
+  --md-sys-component-tab-active-container: var(--md-sys-color-secondary-container);
+  --md-sys-component-tab-active-on-container: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-menu-row-height: 2.75rem;
+  --md-sys-component-menu-row-shape: var(--md-sys-shape-corner-small);
+  --md-sys-component-list-row-shape: var(--md-sys-shape-corner-small);
+}
+
+.tabs {
+  gap: var(--md-sys-spacing-1);
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level0);
+}
+.tabs > li {
+  border-block-end: var(--md-sys-component-tab-active-indicator-height) solid transparent;
+  border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0;
+  padding-block: var(--md-sys-spacing-3);
+  font: var(--md-sys-typescale-label-large-font-weight)
+    var(--md-sys-typescale-label-large-font-size) /
+    var(--md-sys-typescale-label-large-line-height)
+    var(--md-sys-typescale-label-large-font-family);
+}
+.tabs > li[class~="active"] {
+  color: var(--md-sys-color-primary);
+  background: transparent;
+  border-block-end-color: var(--md-sys-component-tab-active-indicator-color);
+}
+.tabs > li[class~="active"] > a,
+.tabs > li > a {
+  color: inherit;
+}
+@media (hover: hover) {
+  .tabs > li:hover:not(.active) {
+    background: var(--md-sys-color-surface-container-high);
+  }
+}
+.cbi-tabmenu {
+  gap: var(--md-sys-spacing-1);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
+}
+.cbi-tabmenu > li {
+  background: transparent;
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+  border-block-end: var(--md-sys-component-tab-active-indicator-height) solid transparent;
+}
+.cbi-tabmenu > li[class~="cbi-tab"] {
+  color: var(--md-sys-component-tab-active-on-container);
+  background: var(--md-sys-component-tab-active-container);
+  border-block-end-color: var(--md-sys-component-tab-active-container);
+}
+.cbi-tabmenu > li > a {
+  color: inherit;
+  font: var(--md-sys-typescale-label-large-font-weight)
+    var(--md-sys-typescale-label-large-font-size) /
+    var(--md-sys-typescale-label-large-line-height)
+    var(--md-sys-typescale-label-large-font-family);
+}
+.cbi-tab-descr {
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-body-small-font-weight)
+    var(--md-sys-typescale-body-small-font-size) /
+    var(--md-sys-typescale-body-small-line-height)
+    var(--md-sys-typescale-body-small-font-family);
+}
+
+/* Pop-up menu surfaces use a tonal container, subtle outline and M3 elevation. */
+.cbi-dropdown[open] > ul.dropdown,
+.cbi-dropdown > ul.dropdown,
+.dropdown-menu,
+.dropdown-menu > li > ul {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level2);
+}
+.cbi-dropdown[open] > ul.dropdown > li,
+.dropdown-menu > li {
+  min-height: var(--md-sys-component-menu-row-height);
+  border-radius: var(--md-sys-component-menu-row-shape);
+  color: var(--md-sys-color-on-surface);
+}
+.cbi-dropdown[open] > ul.dropdown > li:hover,
+.dropdown-menu > li:hover {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-high);
+}
+.cbi-dropdown[open] > ul.dropdown > li[ selected ],
+.cbi-dropdown[open] > ul.dropdown > li[selected],
+.dropdown-menu > li[aria-selected="true"] {
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+
+/* Dynamic list rows become restrained tonal surfaces without changing DOM order. */
+.cbi-dynlist > .item,
+.cbi-dynlist > .add-item {
+  border-radius: var(--md-sys-component-list-row-shape);
+}
+.cbi-dynlist > .item:focus-within,
+.cbi-dynlist > .add-item:focus-within {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+.cbi-dynlist > .item.drag-over,
+.cbi-dynlist > .add-item:has(.drag-over) {
+  background: var(--md-sys-color-secondary-container);
+  outline-color: var(--md-sys-color-primary);
+}
+
+/* Dialogs and overlays — Material 3 scrim, surface, elevation and typography. */
+:root {
+  --md-sys-component-dialog-container-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-dialog-container-outline: var(--md-sys-color-outline-variant);
+  --md-sys-component-dialog-container-elevation: var(--md-sys-elevation-level3);
+  --md-sys-component-dialog-scrim: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  --md-sys-component-dialog-headline-font: var(--md-sys-typescale-headline-small-font-family);
+  --md-sys-component-dialog-headline-size: var(--md-sys-typescale-headline-small-font-size);
+  --md-sys-component-dialog-headline-line-height: var(--md-sys-typescale-headline-small-line-height);
+}
+
+#modal_overlay {
+  background: var(--md-sys-component-dialog-scrim);
+  transition:
+    opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+.modal,
+dialog {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-component-dialog-container-color);
+  border: 1px solid var(--md-sys-component-dialog-container-outline);
+  border-radius: var(--md-sys-component-dialog-container-shape);
+  box-shadow: var(--md-sys-component-dialog-container-elevation);
+}
+.modal > h4,
+dialog > h1,
+dialog > h2,
+dialog > h3,
+dialog > h4 {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-component-dialog-headline-font);
+  font-size: var(--md-sys-component-dialog-headline-size);
+  font-weight: var(--md-sys-typescale-headline-small-font-weight);
+  line-height: var(--md-sys-component-dialog-headline-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing);
+}
+.modal > p,
+dialog > p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.modal .right:has(> :is(.btn, .cbi-button)),
+.modal .button-row {
+  gap: var(--md-sys-spacing-2);
+}
+.modal .right > .btn,
+.modal .right > .cbi-button,
+.modal .button-row > .btn,
+.modal .button-row > .cbi-button {
+  min-height: var(--md-sys-size-touch-target);
+  border-radius: var(--md-sys-component-button-container-shape);
+}
+.modal > .alert-message,
+dialog > .alert-message {
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.modal > .alert-message.error,
+.modal > .alert-message.danger,
+dialog > .alert-message.error,
+dialog > .alert-message.danger {
+  border-color: var(--md-sys-color-error);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.modal > .alert-message.warning,
+dialog > .alert-message.warning {
+  border-color: var(--md-sys-color-warning);
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+.modal > .alert-message.success,
+dialog > .alert-message.success {
+  border-color: var(--md-sys-color-success);
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+
+/* Data surfaces — cards, interface summaries, tables and tooltips. */
+:root {
+  --md-sys-component-card-container-color: var(--md-sys-color-surface-container-low);
+  --md-sys-component-card-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-card-container-elevation: var(--md-sys-elevation-level1);
+  --md-sys-component-card-outline: var(--md-sys-color-outline-variant);
+  --md-sys-component-table-header-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-table-header-text: var(--md-sys-color-on-surface);
+  --md-sys-component-table-row-hover: var(--md-sys-color-surface-container-high);
+  --md-sys-component-table-row-alternate: var(--md-sys-color-surface-container-low);
+  --md-sys-component-tooltip-color: var(--md-sys-color-inverse-surface);
+  --md-sys-component-tooltip-text: var(--md-sys-color-inverse-on-surface);
+  --md-sys-component-tooltip-elevation: var(--md-sys-elevation-level2);
+}
+
+.cbi-section:not(.cbi-section-error),
+[data-tab-title],
+.ifacebox,
+.native-page-card {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-card-container-color);
+  border: 1px solid var(--md-sys-component-card-outline);
+  border-radius: var(--md-sys-component-card-container-shape);
+  box-shadow: var(--md-sys-component-card-container-elevation);
+}
+.cbi-modal .cbi-section,
+.cbi-section .cbi-section {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.ifacebox {
+  min-width: 0;
+  overflow: hidden;
+}
+.ifacebox-head {
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+.ifacebox-head.active {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+}
+.ifacebox-head.active * {
+  color: inherit;
+}
+.ifacebox-body {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+/* Data tables use tonal headers and restrained row separation. */
+table,
+.table {
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline-variant);
+}
+table :where(th, .th),
+.table :where(.th, .cbi-section-table-titles .cbi-section-table-cell) {
+  color: var(--md-sys-component-table-header-text);
+  background-color: var(--md-sys-component-table-header-color);
+  font-family: var(--md-sys-typescale-label-medium-font-family);
+  font-size: var(--md-sys-typescale-label-medium-font-size);
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing);
+}
+table :where(td, th),
+.table :where(.td, .th) {
+  border-color: var(--md-sys-color-outline-variant);
+}
+table tbody tr + tr,
+.table > .tbody > .tr + .tr {
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+table tbody tr:nth-child(even),
+.table > .tbody > .tr:nth-child(even) {
+  background-color: var(--md-sys-component-table-row-alternate);
+}
+table tbody tr:hover,
+.table > .tbody > .tr:hover {
+  background-color: var(--md-sys-component-table-row-hover);
+}
+.tr.placeholder,
+.table .tr.placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Tooltips behave as elevated inverse-surface containers. */
+.cbi-tooltip {
+  color: var(--md-sys-component-tooltip-text);
+  background-color: var(--md-sys-component-tooltip-color);
+  border: 1px solid color-mix(in srgb, var(--md-sys-component-tooltip-text) 18%, transparent);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-component-tooltip-elevation);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  font-weight: var(--md-sys-typescale-body-small-font-weight);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+}
+
+/* Error sections and invalid fields must remain semantically distinct surfaces. */
+.cbi-section-error {
+  color: var(--md-sys-color-on-error-container);
+  background-color: var(--md-sys-color-error-container);
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+.cbi-input-invalid,
+[aria-invalid="true"] {
+  border-color: var(--md-sys-color-error) !important;
+  outline-color: var(--md-sys-color-error);
+}
+.cbi-value-description[aria-invalid="true"],
+.cbi-value-field [role="alert"] {
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Form fields and buttons — explicit Material 3 interaction states. */
+:root {
+  --md-sys-component-field-outline: var(--md-sys-color-outline);
+  --md-sys-component-field-outline-focus: var(--md-sys-color-primary);
+  --md-sys-component-field-outline-error: var(--md-sys-color-error);
+  --md-sys-component-field-container: var(--md-sys-color-surface-container-lowest);
+  --md-sys-component-field-container-disabled: var(--md-sys-color-surface-container-high);
+  --md-sys-component-field-label: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-field-label-focus: var(--md-sys-color-primary);
+  --md-sys-component-field-label-error: var(--md-sys-color-error);
+  --md-sys-component-field-focus-ring: color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+}
+
+/* Shared outlined field geometry and tonal fills. */
+.cbi-value-field :is(
+  input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+  select,
+  textarea,
+  .cbi-dropdown:not(.btn, .cbi-button)
+),
+.modal :is(input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]), select, textarea) {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-field-container);
+  border: 1px solid var(--md-sys-component-field-outline);
+  border-radius: var(--md-sys-component-input-container-shape);
+  font-family: var(--md-sys-typescale-body-large-font-family);
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  font-weight: var(--md-sys-typescale-body-large-font-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):is(:hover):not(:disabled, [disabled], [readonly]),
+.modal :is(input, select, textarea):hover:not(:disabled, [disabled], [readonly]) {
+  border-color: var(--md-sys-color-on-surface);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):focus-visible,
+.modal :is(input, select, textarea):focus-visible {
+  border-color: var(--md-sys-component-field-outline-focus);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--md-sys-component-field-focus-ring);
+}
+.cbi-value-title {
+  color: var(--md-sys-component-field-label);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+.cbi-value-description {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+.cbi-value:has([aria-invalid="true"]) > .cbi-value-title,
+.cbi-value:has(.cbi-input-invalid) > .cbi-value-title {
+  color: var(--md-sys-component-field-label-error);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown)[aria-invalid="true"],
+.cbi-value-field .cbi-input-invalid,
+.modal :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--md-sys-component-field-outline-error) !important;
+  box-shadow: 0 0 0 1px var(--md-sys-component-field-outline-error);
+}
+.cbi-value-field :is(input, select, textarea, .cbi-dropdown):is(:disabled, [disabled]),
+.modal :is(input, select, textarea):disabled {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-field-container-disabled);
+  border-color: var(--md-sys-color-outline-variant);
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+/* Semantic button roles preserve LuCI's existing classes and click behavior. */
+:root {
+  --md-sys-component-button-primary-container: var(--md-sys-color-primary);
+  --md-sys-component-button-primary-on-container: var(--md-sys-color-on-primary);
+  --md-sys-component-button-tonal-container: var(--md-sys-color-secondary-container);
+  --md-sys-component-button-tonal-on-container: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-button-neutral-container: var(--md-sys-color-surface-container-high);
+  --md-sys-component-button-neutral-on-container: var(--md-sys-color-on-surface);
+  --md-sys-component-button-danger-container: var(--md-sys-color-error);
+  --md-sys-component-button-danger-on-container: var(--md-sys-color-on-error);
+}
+.btn,
+.cbi-button,
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  min-height: var(--md-sys-size-control-height);
+  border-radius: var(--md-sys-component-button-container-shape);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+.btn.primary,
+.cbi-button-save,
+.cbi-button-positive,
+.cbi-button-add,
+.cbi-page-actions .cbi-button-save,
+.cbi-button[value="Enable"],
+.cbi-button[value="Scan"],
+.cbi-button[value^="Back"] {
+  color: var(--md-sys-component-button-primary-on-container) !important;
+  background-color: var(--md-sys-component-button-primary-container);
+  border-color: var(--md-sys-component-button-primary-container);
+}
+.cbi-button-edit,
+.cbi-button-apply,
+.cbi-button-reload,
+.cbi-button-action,
+.cbi-button[value="Submit"],
+.cbi-button[value="Upload"],
+.cbi-button[value$="Apply"] {
+  color: var(--md-sys-component-button-tonal-on-container) !important;
+  background-color: var(--md-sys-component-button-tonal-container);
+  border-color: var(--md-sys-component-button-tonal-container);
+}
+.cbi-button-find,
+.cbi-button-neutral,
+.cbi-button-up,
+.cbi-button-down,
+.cbi-button[name="restart"],
+.cbi-button[name="zero"] {
+  color: var(--md-sys-component-button-neutral-on-container) !important;
+  background-color: var(--md-sys-component-button-neutral-container);
+  border-color: var(--md-sys-color-outline-variant);
+}
+.cbi-button-remove,
+.cbi-button-negative,
+.cbi-section-remove > .cbi-button,
+.btn.danger,
+.btn.btn-danger,
+.cbi-button[value="Stop"],
+.cbi-button[value="Kill"] {
+  color: var(--md-sys-component-button-danger-on-container) !important;
+  background-color: var(--md-sys-component-button-danger-container);
+  border-color: var(--md-sys-component-button-danger-container);
+}
+.btn:focus-visible,
+.cbi-button:focus-visible,
+input:where([type="button"], [type="submit"], [type="reset"]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  input:where([type="button"], [type="submit"], [type="reset"]) {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+/* LuCI section typography — Material 3 type roles, not page-local guesses. */
+.cbi-section > h3:first-child,
+.cbi-section > h4:first-child,
+[data-tab-title] > h3:first-child,
+[data-tab-title] > h4:first-child,
+.panel-title {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-title-large-font-family);
+  font-size: var(--md-sys-typescale-title-large-font-size);
+  font-weight: var(--md-sys-typescale-title-large-font-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-letter-spacing);
+}
+.cbi-map-descr,
+.cbi-section-descr,
+.cbi-tab-descr {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+}
+.cbi-value-title {
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+}
+table,
+.table {
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+}
+
+/* Data visualization and plugin adapters inherit the active palette. */
+:root {
+  --md-sys-color-chart-series-1: var(--md-sys-color-primary);
+  --md-sys-color-chart-series-2: var(--md-sys-color-secondary);
+  --md-sys-color-chart-series-3: var(--md-sys-color-tertiary);
+  --md-sys-color-chart-series-4: var(--md-sys-color-info);
+  --md-sys-color-chart-series-5: var(--md-sys-color-warning);
+  --chart-series-1: var(--md-sys-color-chart-series-1);
+  --chart-series-2: var(--md-sys-color-chart-series-2);
+  --chart-series-3: var(--md-sys-color-chart-series-3);
+  --chart-series-4: var(--md-sys-color-chart-series-4);
+  --chart-series-5: var(--md-sys-color-chart-series-5);
+}
+
+/* OpenClash: derive interaction tones from the live seed and keep status green semantic. */
+[data-page^="admin-services-openclash"] {
+  --oc-accent-hover: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary));
+  --oc-accent-strong: color-mix(in srgb, var(--md-sys-color-primary) 78%, var(--md-sys-color-on-primary));
+}
+[data-page^="admin-services-openclash"] :is(
+  b.oc-txt-good,
+  b[style*="color:green"],
+  b[style*="color: green"],
+  b[color="green"],
+  font[style*="color:green"],
+  font[style*="color: green"],
+  font[color="green"]
+) {
+  color: var(--md-sys-color-success) !important;
+}
+[data-page^="admin-services-openclash"] :is(
+  b[style*="color:red"],
+  b[style*="color: red"],
+  b[color="red"],
+  font[style*="color:red"],
+  font[style*="color: red"],
+  font[color="red"]
+) {
+  color: var(--md-sys-color-error) !important;
+}
+
+/* Loading indicators — retain LuCI's animation mechanics, use tonal roles. */
+:root {
+  --spinner-accent: var(--md-sys-color-primary);
+  --spinner-track: var(--md-sys-color-surface-container-high);
+}
+.spinning::before,
+.cbi-loading::before,
+.loading::before {
+  border-color: var(--spinner-track);
+  border-block-start-color: var(--spinner-accent);
+}
+.cbi-progressbar {
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+/* Material 3 chips — assist, filter, input and suggestion variants. */
+:root {
+  --md-sys-component-chip-container-color: var(--md-sys-color-surface);
+  --md-sys-component-chip-container-outline: var(--md-sys-color-outline);
+  --md-sys-component-chip-label-color: var(--md-sys-color-on-surface);
+  --md-sys-component-chip-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-chip-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-chip-selected-label-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-chip-selected-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-chip-container-height: 2rem;
+  --md-sys-component-chip-container-inset-inline: var(--md-sys-spacing-3);
+  --md-sys-component-chip-icon-size: 1.125rem;
+  --md-sys-component-chip-avatar-size: 1.5rem;
+  --md-sys-component-chip-disabled-opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+/*
+ * The .m3-chip API is additive: it does not restyle arbitrary labels or
+ * change LuCI's existing badge and CBI form semantics.
+ */
+.m3-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-2);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--md-sys-component-chip-container-height);
+  padding-block: 0;
+  padding-inline: var(--md-sys-component-chip-container-inset-inline);
+  border: 1px solid var(--md-sys-component-chip-container-outline);
+  border-radius: var(--md-sys-component-chip-container-shape);
+  color: var(--md-sys-component-chip-label-color);
+  background-color: var(--md-sys-component-chip-container-color);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-chip:is(button, input) {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.m3-chip--assist,
+.m3-chip--suggestion {
+  background-color: var(--md-sys-component-chip-container-color);
+}
+
+.m3-chip--filter {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.m3-chip--input {
+  border-color: transparent;
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.m3-chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-chip__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--md-sys-component-chip-icon-size);
+  height: var(--md-sys-component-chip-icon-size);
+  color: var(--md-sys-component-chip-icon-color);
+}
+
+.m3-chip__icon > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-chip__avatar {
+  flex: 0 0 auto;
+  width: var(--md-sys-component-chip-avatar-size);
+  height: var(--md-sys-component-chip-avatar-size);
+  margin-inline-start: calc(var(--md-sys-spacing-1) * -1);
+  border-radius: var(--md-sys-shape-corner-full);
+  object-fit: cover;
+}
+
+.m3-chip__remove {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: calc(var(--md-sys-spacing-1) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: currentColor;
+  background: transparent;
+  cursor: pointer;
+}
+
+.m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: transparent;
+  color: var(--md-sys-component-chip-selected-label-color);
+  background-color: var(--md-sys-component-chip-selected-container-color);
+}
+
+.m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) .m3-chip__icon {
+  color: var(--md-sys-component-chip-selected-icon-color);
+}
+
+.m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]):hover {
+    border-color: var(--md-sys-color-on-surface);
+  }
+
+  .m3-chip__remove:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]):active {
+  background-color: color-mix(in srgb, currentColor 12%, var(--md-sys-component-chip-container-color));
+}
+
+.m3-chip:focus-visible,
+.m3-chip__remove:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.m3-chip:is(:disabled, [disabled], [aria-disabled="true"]) {
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  opacity: var(--md-sys-component-chip-disabled-opacity);
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .m3-chip:is(button, [role="button"], a),
+  .m3-chip__remove {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-chip,
+  .m3-chip__remove {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-chip {
+    border-color: ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+    border-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .m3-chip:focus-visible,
+  .m3-chip__remove:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+
+/* Material 3 range slider — LuCI's native RangeSlider widget contract. */
+:root {
+  --md-sys-component-slider-track-height: 0.25rem;
+  --md-sys-component-slider-handle-size: 1.25rem;
+  --md-sys-component-slider-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-slider-active-track-color: var(--md-sys-color-primary);
+  --md-sys-component-slider-handle-color: var(--md-sys-color-primary);
+  --md-sys-component-slider-value-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-slider-value-text-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-slider-focus-halo: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+}
+
+/*
+ * LuCI 24.10 and 25.12 render RangeSlider as:
+ * .cbi-range-slider > input[type=range] + output.cbi-range-slider-value
+ * An optional calculated output and unit suffix follow those elements.
+ */
+.cbi-range-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--md-sys-spacing-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.cbi-range-slider > input[type="range"] {
+  --no0bmaterial3-slider-progress: 0%;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--md-sys-size-touch-target);
+  min-height: var(--md-sys-size-touch-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--md-sys-color-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: linear-gradient(
+    to right,
+    var(--md-sys-component-slider-active-track-color) 0,
+    var(--md-sys-component-slider-active-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) 100%
+  );
+}
+
+.cbi-range-slider > input[type="range"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--md-sys-component-slider-handle-size);
+  height: var(--md-sys-component-slider-handle-size);
+  margin-top: calc((var(--md-sys-component-slider-track-height) - var(--md-sys-component-slider-handle-size)) / 2);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-handle-color);
+  box-shadow: var(--md-sys-elevation-level1);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-track {
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-track-color);
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-progress {
+  height: var(--md-sys-component-slider-track-height);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-active-track-color);
+}
+
+.cbi-range-slider > input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--md-sys-component-slider-handle-size);
+  height: var(--md-sys-component-slider-handle-size);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-component-slider-handle-color);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+:root[dir="rtl"] .cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track {
+  background-image: linear-gradient(
+    to left,
+    var(--md-sys-component-slider-active-track-color) 0,
+    var(--md-sys-component-slider-active-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) var(--no0bmaterial3-slider-progress),
+    var(--md-sys-component-slider-track-color) 100%
+  );
+}
+
+.cbi-range-slider > input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 0.375rem var(--md-sys-component-slider-focus-halo),
+    var(--md-sys-elevation-level1);
+}
+
+.cbi-range-slider > input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 0.375rem var(--md-sys-component-slider-focus-halo),
+    var(--md-sys-elevation-level1);
+}
+
+.cbi-range-slider > input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-webkit-slider-runnable-track {
+  background: var(--md-sys-color-surface-container);
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-webkit-slider-thumb {
+  background: var(--md-sys-color-outline);
+  box-shadow: none;
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-moz-range-thumb {
+  background: var(--md-sys-color-outline);
+  box-shadow: none;
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-moz-range-progress {
+  background: var(--md-sys-color-surface-container);
+}
+
+.cbi-range-slider > output.cbi-range-slider-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5em;
+  min-height: 2rem;
+  padding: 0 var(--md-sys-spacing-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-component-slider-value-text-color);
+  background: var(--md-sys-component-slider-value-container-color);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cbi-range-slider > output.cbi-range-slider-calc,
+.cbi-range-slider > .cbi-range-slider-calc-units {
+  grid-row: 2;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+.cbi-range-slider > output.cbi-range-slider-calc {
+  grid-column: 1;
+}
+
+.cbi-range-slider > .cbi-range-slider-calc-units {
+  grid-column: 2;
+}
+
+.cbi-range-slider > br {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cbi-range-slider > input[type="range"]::-webkit-slider-thumb {
+    transition: box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+
+  .cbi-range-slider > input[type="range"]::-moz-range-thumb {
+    transition: box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+}
+
+@media (forced-colors: active) {
+  .cbi-range-slider > input[type="range"]::-webkit-slider-runnable-track {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .cbi-range-slider > input[type="range"]::-moz-range-track {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .cbi-range-slider > input[type="range"]::-moz-range-progress {
+    background: Highlight;
+  }
+
+  .cbi-range-slider > input[type="range"]::-webkit-slider-thumb {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .cbi-range-slider > input[type="range"]::-moz-range-thumb {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .cbi-range-slider > output.cbi-range-slider-value {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}
+
+
+/* Material 3 progress indicators — native LuCI adapter and reusable API. */
+:root {
+  --md-sys-component-progress-linear-track-height: 0.25rem;
+  --md-sys-component-progress-linear-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-progress-linear-indicator-color: var(--md-sys-color-primary);
+  --md-sys-component-progress-linear-label-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-progress-linear-shape: var(--md-sys-shape-corner-full);
+  --md-sys-component-progress-circular-size: 2.5rem;
+  --md-sys-component-progress-circular-stroke-width: 0.1875rem;
+  --md-sys-component-progress-circular-track-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-progress-circular-indicator-color: var(--md-sys-color-primary);
+}
+
+/*
+ * Native LuCI uploads use .cbi-progressbar[title] > div. The title carries
+ * the human-readable percentage and the child width is updated by ui.js.
+ * Keep that contract intact while applying Material 3 geometry and roles.
+ */
+.cbi-progressbar {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-width: 10rem;
+  max-width: 100%;
+  height: var(--md-sys-component-progress-linear-track-height);
+  margin-block: calc(var(--md-sys-spacing-5) + var(--md-sys-spacing-2)) var(--md-sys-spacing-2);
+  border: 0;
+  border-radius: var(--md-sys-component-progress-linear-shape);
+  background-color: var(--md-sys-component-progress-linear-track-color);
+}
+
+/* Keep the native LuCI track pseudo-element free of label text.
+ * The admin stylesheet renders the single capacity label with ::after.
+ */
+
+.cbi-progressbar > div {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--md-sys-component-progress-linear-indicator-color);
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+/* Reusable linear indicator.
+ * Determinate: set aria-valuemin/max/now on the wrapper and inline-size on
+ * the indicator. Indeterminate: use the modifier and omit aria-valuenow.
+ */
+.m3-progress-linear {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--md-sys-component-progress-linear-track-height);
+  overflow: hidden;
+  border-radius: var(--md-sys-component-progress-linear-shape);
+  background-color: var(--md-sys-component-progress-linear-track-color);
+}
+
+.m3-progress-linear__indicator {
+  display: block;
+  width: var(--m3-progress-value, 0%);
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--md-sys-component-progress-linear-indicator-color);
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+  width: 35%;
+  animation: m3-progress-linear-indeterminate 1.8s var(--md-sys-motion-easing-emphasized) infinite;
+  will-change: transform;
+}
+
+@keyframes m3-progress-linear-indeterminate {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+@keyframes m3-progress-linear-indeterminate-rtl {
+  0% { transform: translateX(120%); }
+  100% { transform: translateX(-320%); }
+}
+
+:dir(rtl) .m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+  animation-name: m3-progress-linear-indeterminate-rtl;
+}
+
+/* Circular indeterminate indicator. Use role=progressbar and an accessible label. */
+.m3-progress-circular {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--md-sys-component-progress-circular-size);
+  height: var(--md-sys-component-progress-circular-size);
+  border: var(--md-sys-component-progress-circular-stroke-width) solid var(--md-sys-component-progress-circular-track-color);
+  border-block-start-color: var(--md-sys-component-progress-circular-indicator-color);
+  border-radius: var(--md-sys-shape-corner-full);
+  vertical-align: middle;
+  animation: m3-progress-circular-spin 0.9s linear infinite;
+}
+
+@keyframes m3-progress-circular-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbi-progressbar > div,
+  .m3-progress-linear__indicator {
+    transition: none;
+  }
+
+  .m3-progress-linear--indeterminate > .m3-progress-linear__indicator,
+  .m3-progress-circular {
+    animation: none;
+    will-change: auto;
+  }
+
+  .m3-progress-linear--indeterminate > .m3-progress-linear__indicator {
+    width: 100%;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cbi-progressbar,
+  .m3-progress-linear {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .cbi-progressbar > div,
+  .m3-progress-linear__indicator {
+    background: Highlight;
+  }
+
+  .m3-progress-circular {
+    border-color: CanvasText;
+    border-block-start-color: Highlight;
+  }
+
+  .cbi-progressbar::before {
+    color: CanvasText;
+  }
+}
+
+
+/* Material 3 segmented buttons — accessible, reusable toggle-button group. */
+:root {
+  --md-sys-component-segmented-button-container-color: var(--md-sys-color-surface);
+  --md-sys-component-segmented-button-container-outline: var(--md-sys-color-outline);
+  --md-sys-component-segmented-button-divider-color: var(--md-sys-color-outline);
+  --md-sys-component-segmented-button-label-color: var(--md-sys-color-on-surface);
+  --md-sys-component-segmented-button-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-segmented-button-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-segmented-button-selected-label-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-segmented-button-selected-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-segmented-button-container-height: 2.5rem;
+  --md-sys-component-segmented-button-container-shape: var(--md-sys-shape-corner-medium);
+  --md-sys-component-segmented-button-icon-size: 1.125rem;
+  --md-sys-component-segmented-button-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-component-segmented-button-disabled-opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+/*
+ * Use a labelled role=group wrapper and native buttons with aria-pressed.
+ * The consuming view owns single/multiple selection state; this stylesheet
+ * never intercepts click, keyboard, form or LuCI navigation behavior.
+ */
+.m3-segmented-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--md-sys-component-segmented-button-container-outline);
+  border-radius: var(--md-sys-component-segmented-button-container-shape);
+  background-color: var(--md-sys-component-segmented-button-container-color);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  vertical-align: middle;
+}
+
+.m3-segmented-button::-webkit-scrollbar {
+  display: none;
+}
+
+.m3-segmented-button__item {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-2);
+  min-width: 3rem;
+  min-height: var(--md-sys-component-segmented-button-container-height);
+  margin: 0;
+  padding-block: var(--md-sys-spacing-2);
+  padding-inline: var(--md-sys-component-segmented-button-inset-inline);
+  border: 0;
+  border-radius: 0;
+  color: var(--md-sys-component-segmented-button-label-color);
+  background-color: transparent;
+  box-shadow: none;
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-segmented-button__item + .m3-segmented-button__item {
+  border-inline-start: 1px solid var(--md-sys-component-segmented-button-divider-color);
+}
+
+.m3-segmented-button__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--md-sys-component-segmented-button-icon-size);
+  height: var(--md-sys-component-segmented-button-icon-size);
+  color: var(--md-sys-component-segmented-button-icon-color);
+}
+
+.m3-segmented-button__icon > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-segmented-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-segmented-button__check {
+  display: none;
+  flex: 0 0 auto;
+  width: var(--md-sys-component-segmented-button-icon-size);
+  height: var(--md-sys-component-segmented-button-icon-size);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) {
+  color: var(--md-sys-component-segmented-button-selected-label-color);
+  background-color: var(--md-sys-component-segmented-button-selected-container-color);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) .m3-segmented-button__icon {
+  color: var(--md-sys-component-segmented-button-selected-icon-color);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) .m3-segmented-button__check {
+  display: inline-flex;
+}
+
+@media (hover: hover) {
+  .m3-segmented-button__item:hover:not(:disabled, [aria-disabled="true"]):not([aria-pressed="true"]) {
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+}
+
+.m3-segmented-button__item:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) var(--md-sys-state-pressed-opacity),
+    var(--md-sys-component-segmented-button-container-color)
+  );
+}
+
+.m3-segmented-button__item:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -3px;
+  border-radius: calc(var(--md-sys-component-segmented-button-container-shape) - 2px);
+}
+
+.m3-segmented-button__item:disabled,
+.m3-segmented-button__item[aria-disabled="true"] {
+  color: var(--md-sys-color-on-surface);
+  opacity: var(--md-sys-component-segmented-button-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.m3-segmented-button--vertical {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.m3-segmented-button--vertical > .m3-segmented-button__item {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.m3-segmented-button--vertical > .m3-segmented-button__item + .m3-segmented-button__item {
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--md-sys-component-segmented-button-divider-color);
+}
+
+@media (pointer: coarse) {
+  .m3-segmented-button__item {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-segmented-button__item {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-segmented-button {
+    border-color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-segmented-button__item {
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-segmented-button__item + .m3-segmented-button__item {
+    border-inline-start-color: ButtonText;
+  }
+
+  .m3-segmented-button__item:is([aria-pressed="true"], .is-selected) {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .m3-segmented-button__item:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+
+/* Material 3 floating action buttons — small, regular, large and extended. */
+:root {
+  --md-sys-component-fab-container-color: var(--md-sys-color-primary-container);
+  --md-sys-component-fab-content-color: var(--md-sys-color-on-primary-container);
+  --md-sys-component-fab-small-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-fab-small-content-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-fab-small-size: 2.5rem;
+  --md-sys-component-fab-regular-size: 3.5rem;
+  --md-sys-component-fab-large-size: 6rem;
+  --md-sys-component-fab-extended-height: 3.5rem;
+  --md-sys-component-fab-small-icon-size: 1.5rem;
+  --md-sys-component-fab-icon-size: 1.5rem;
+  --md-sys-component-fab-large-icon-size: 2.25rem;
+  --md-sys-component-fab-extended-inset-inline: var(--md-sys-spacing-6);
+  --md-sys-component-fab-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-fab-small-container-shape: var(--md-sys-shape-corner-medium);
+  --md-sys-component-fab-large-container-shape: var(--md-sys-shape-corner-extra-large);
+  --md-sys-component-fab-extended-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-fab-container-elevation: var(--md-sys-elevation-level3);
+  --md-sys-component-fab-hover-elevation: var(--md-sys-elevation-level4);
+}
+
+/*
+ * FABs are high-emphasis actions, not general-purpose buttons. Keep them
+ * opt-in and position them within the page/view that owns the primary action.
+ * Native button/link semantics and their click/navigation behavior are kept.
+ */
+.m3-fab {
+  --m3-fab-size: var(--md-sys-component-fab-regular-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-container-shape);
+  --m3-fab-container: var(--md-sys-component-fab-container-color);
+  --m3-fab-content: var(--md-sys-component-fab-content-color);
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-3);
+  inline-size: var(--m3-fab-size);
+  block-size: var(--m3-fab-size);
+  min-inline-size: var(--m3-fab-size);
+  min-block-size: var(--m3-fab-size);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--m3-fab-shape);
+  color: var(--m3-fab-content);
+  background: var(--m3-fab-container);
+  background-image: none;
+  box-shadow: var(--md-sys-component-fab-container-elevation);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-fab__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--m3-fab-icon-size);
+  block-size: var(--m3-fab-icon-size);
+  color: currentColor;
+}
+
+.m3-fab__icon > :is(svg, img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.m3-fab__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-fab--small {
+  --m3-fab-size: var(--md-sys-component-fab-small-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-small-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-small-container-shape);
+  --m3-fab-container: var(--md-sys-component-fab-small-container-color);
+  --m3-fab-content: var(--md-sys-component-fab-small-content-color);
+}
+
+.m3-fab--large {
+  --m3-fab-size: var(--md-sys-component-fab-large-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-large-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-large-container-shape);
+}
+
+.m3-fab--extended {
+  --m3-fab-shape: var(--md-sys-component-fab-extended-container-shape);
+
+  inline-size: auto;
+  block-size: var(--md-sys-component-fab-extended-height);
+  min-inline-size: 5rem;
+  min-block-size: var(--md-sys-component-fab-extended-height);
+  padding-inline: var(--md-sys-component-fab-extended-inset-inline);
+  border-radius: var(--m3-fab-shape);
+}
+
+@media (hover: hover) {
+  .m3-fab:hover:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--md-sys-component-fab-hover-elevation);
+  }
+}
+
+.m3-fab:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+  box-shadow: var(--md-sys-component-fab-container-elevation);
+}
+
+.m3-fab:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.m3-fab:disabled,
+.m3-fab[aria-disabled="true"] {
+  color: var(--m3-fab-content);
+  box-shadow: none;
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .m3-fab--small {
+    min-inline-size: var(--md-sys-size-touch-target);
+    min-block-size: var(--md-sys-size-touch-target);
+  }
+
+  .m3-fab--extended {
+    min-block-size: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-fab {
+    transition: none;
+  }
+
+  .m3-fab:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-fab {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+
+  .m3-fab:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .m3-fab:disabled,
+  .m3-fab[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+
+/* Material 3 Snackbar — additive notification surface for application views. */
+:root {
+  --md-sys-component-snackbar-container-color: var(--md-sys-color-inverse-surface);
+  --md-sys-component-snackbar-content-color: var(--md-sys-color-inverse-on-surface);
+  --md-sys-component-snackbar-action-color: var(--md-sys-color-inverse-primary);
+  --md-sys-component-snackbar-container-shape: var(--md-sys-shape-corner-small);
+  --md-sys-component-snackbar-min-height: 3rem;
+  --md-sys-component-snackbar-max-width: 36rem;
+  --md-sys-component-snackbar-elevation: var(--md-sys-elevation-level3);
+  --md-sys-component-snackbar-stack-gap: var(--md-sys-spacing-2);
+}
+
+.m3-snackbar-host {
+  position: fixed;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--md-sys-component-snackbar-stack-gap);
+  inline-size: min(var(--md-sys-component-snackbar-max-width), calc(100vw - 2rem));
+  max-block-size: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 0;
+  pointer-events: none;
+  overscroll-behavior: contain;
+}
+
+.m3-snackbar-host[data-placement^="bottom-"] {
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.m3-snackbar-host[data-placement^="top-"] {
+  inset-block-start: calc(1rem + env(safe-area-inset-top, 0px));
+}
+
+.m3-snackbar-host[data-placement$="-start"] {
+  inset-inline-start: 1rem;
+  align-items: flex-start;
+}
+
+.m3-snackbar-host[data-placement$="-center"] {
+  inset-inline-start: 50%;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.m3-snackbar-host[data-placement$="-end"] {
+  inset-inline-end: 1rem;
+  align-items: flex-end;
+}
+
+.m3-snackbar {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--md-sys-spacing-3);
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--md-sys-component-snackbar-min-height);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-4);
+  border: 1px solid transparent;
+  border-radius: var(--md-sys-component-snackbar-container-shape);
+  color: var(--md-sys-component-snackbar-content-color);
+  background: var(--md-sys-component-snackbar-container-color);
+  box-shadow: var(--md-sys-component-snackbar-elevation);
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+  text-align: start;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-snackbar[data-variant="success"] {
+  --md-sys-component-snackbar-container-color: var(--md-sys-color-success-container);
+  --md-sys-component-snackbar-content-color: var(--md-sys-color-on-success-container);
+  --md-sys-component-snackbar-action-color: var(--md-sys-color-on-success-container);
+}
+
+.m3-snackbar[data-variant="warning"] {
+  --md-sys-component-snackbar-container-color: var(--md-sys-color-warning-container);
+  --md-sys-component-snackbar-content-color: var(--md-sys-color-on-warning-container);
+  --md-sys-component-snackbar-action-color: var(--md-sys-color-on-warning-container);
+}
+
+.m3-snackbar[data-variant="error"] {
+  --md-sys-component-snackbar-container-color: var(--md-sys-color-error-container);
+  --md-sys-component-snackbar-content-color: var(--md-sys-color-on-error-container);
+  --md-sys-component-snackbar-action-color: var(--md-sys-color-on-error-container);
+}
+
+.m3-snackbar__content {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.m3-snackbar__message {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.m3-snackbar__actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--md-sys-spacing-1);
+  margin-inline-start: auto;
+}
+
+.m3-snackbar__action,
+.m3-snackbar__dismiss {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--md-sys-size-touch-target);
+  min-block-size: var(--md-sys-size-touch-target);
+  margin: 0;
+  padding: 0 var(--md-sys-spacing-2);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-component-snackbar-action-color);
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.m3-snackbar__dismiss {
+  inline-size: var(--md-sys-size-touch-target);
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .m3-snackbar__action:hover,
+  .m3-snackbar__dismiss:hover {
+    background: color-mix(in srgb, currentColor var(--md-sys-state-hover-opacity), transparent);
+  }
+}
+
+.m3-snackbar__action:active,
+.m3-snackbar__dismiss:active {
+  background: color-mix(in srgb, currentColor var(--md-sys-state-pressed-opacity), transparent);
+}
+
+.m3-snackbar__action:focus-visible,
+.m3-snackbar__dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.m3-snackbar[data-layout="multi-line"] {
+  align-items: flex-start;
+  padding-block: var(--md-sys-spacing-3);
+}
+
+.m3-snackbar[data-layout="multi-line"] .m3-snackbar__actions {
+  align-self: flex-end;
+}
+
+.m3-snackbar.is-dismissing {
+  opacity: 0;
+  transform: translateY(.5rem);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .m3-snackbar-host {
+    inline-size: calc(100vw - 2rem);
+    max-inline-size: none;
+    max-block-size: calc(100vh - 2rem);
+    inset-inline-start: 1rem;
+    inset-inline-end: 1rem;
+    align-items: stretch;
+    transform: none;
+  }
+
+  .m3-snackbar {
+    inline-size: 100%;
+    gap: var(--md-sys-spacing-2);
+    padding-inline: var(--md-sys-spacing-3);
+  }
+
+  .m3-snackbar__actions {
+    gap: 0;
+  }
+
+  .m3-snackbar[data-layout="multi-line"] {
+    flex-wrap: wrap;
+  }
+
+  .m3-snackbar[data-layout="multi-line"] .m3-snackbar__actions {
+    inline-size: 100%;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-snackbar,
+  .m3-snackbar__action,
+  .m3-snackbar__dismiss {
+    transition: none;
+  }
+
+  .m3-snackbar.is-dismissing {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-snackbar {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .m3-snackbar__action,
+  .m3-snackbar__dismiss {
+    color: LinkText;
+    border: 1px solid ButtonText;
+  }
+
+  .m3-snackbar__action:focus-visible,
+  .m3-snackbar__dismiss:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+
+/* Material 3 Navigation Rail — progressive enhancement of LuCI's single menu tree. */
+:root {
+  --md-sys-component-navigation-rail-width: 5rem;
+  --md-sys-component-navigation-rail-expanded-width: 15rem;
+  --md-sys-component-navigation-rail-item-width: 4rem;
+  --md-sys-component-navigation-rail-item-height: 4.25rem;
+  --md-sys-component-navigation-rail-icon-size: 1.5rem;
+  --md-sys-component-navigation-rail-indicator-width: 3.5rem;
+  --md-sys-component-navigation-rail-indicator-height: 2rem;
+  --md-sys-component-navigation-rail-container-color: var(--md-sys-color-surface-container-low);
+  --md-sys-component-navigation-rail-label-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-navigation-rail-active-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-navigation-rail-indicator-color: var(--md-sys-color-secondary-container);
+}
+
+.navigation-rail-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: var(--md-sys-size-touch-target);
+  block-size: var(--md-sys-size-touch-target);
+  min-inline-size: var(--md-sys-size-touch-target);
+  min-block-size: var(--md-sys-size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navigation-rail-toggle__icon {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: currentColor;
+  -webkit-mask: var(--chevron-down-icon) center / contain no-repeat;
+  mask: var(--chevron-down-icon) center / contain no-repeat;
+  transform: rotate(90deg);
+  transition: transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.navigation-rail--expanded .navigation-rail-toggle__icon {
+  transform: rotate(-90deg);
+}
+
+.navigation-rail-toggle:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .navigation-rail-toggle:hover {
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
+  }
+}
+
+@media (min-width: 769px) {
+  .main-left.navigation-rail {
+    --sidebar-width: var(--md-sys-component-navigation-rail-width);
+    box-sizing: border-box;
+    flex: 0 0 var(--sidebar-width);
+    inline-size: var(--sidebar-width);
+    min-inline-size: var(--sidebar-width);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--md-sys-component-navigation-rail-container-color);
+    transition:
+      inline-size var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+      flex-basis var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded {
+    --sidebar-width: var(--md-sys-component-navigation-rail-expanded-width);
+  }
+
+  .main-left.navigation-rail .sidenav-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--md-sys-spacing-2);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-2);
+  }
+
+  .main-left.navigation-rail .navigation-rail-toggle {
+    order: 0;
+    align-self: flex-end;
+  }
+
+  .main-left.navigation-rail .sidenav-header .brand {
+    order: 1;
+    max-inline-size: 100%;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .sidenav-header .brand {
+    display: none;
+  }
+
+  .main-left.navigation-rail .nav {
+    margin-block-start: var(--md-sys-spacing-2);
+    padding-inline: 0;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--md-sys-spacing-1);
+    box-sizing: border-box;
+    inline-size: var(--md-sys-component-navigation-rail-item-width);
+    min-inline-size: var(--md-sys-component-navigation-rail-item-width);
+    min-block-size: var(--md-sys-component-navigation-rail-item-height);
+    margin: var(--md-sys-spacing-1) auto;
+    padding: var(--md-sys-spacing-2) var(--md-sys-spacing-1);
+    border-radius: var(--md-sys-shape-corner-large);
+    color: var(--md-sys-component-navigation-rail-label-color);
+    background: transparent;
+    font-size: var(--md-sys-typescale-label-small-font-size);
+    font-weight: var(--md-sys-typescale-label-small-font-weight);
+    line-height: var(--md-sys-typescale-label-small-line-height);
+    letter-spacing: var(--md-sys-typescale-label-small-letter-spacing);
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child .menu-icon {
+    position: relative;
+    inset: auto;
+    display: block;
+    flex: 0 0 auto;
+    inline-size: var(--md-sys-component-navigation-rail-icon-size);
+    block-size: var(--md-sys-component-navigation-rail-icon-size);
+    margin: 0;
+    color: currentColor;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child .nav-label {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active {
+    color: var(--md-sys-component-navigation-rail-active-color);
+    background: transparent;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active::before {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: var(--md-sys-spacing-2);
+    inset-inline-start: 50%;
+    inline-size: var(--md-sys-component-navigation-rail-indicator-width);
+    block-size: var(--md-sys-component-navigation-rail-indicator-height);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-component-navigation-rail-indicator-color);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active .menu-icon {
+    z-index: 1;
+    color: var(--md-sys-component-navigation-rail-active-color);
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active .nav-label {
+    color: var(--md-sys-component-navigation-rail-active-color);
+  }
+
+  .main-left.navigation-rail .nav > li > button.menu::after {
+    display: none;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav .slide-menu {
+    display: none !important;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child {
+    flex-direction: row;
+    justify-content: flex-start;
+    inline-size: calc(100% - 1rem);
+    min-inline-size: 0;
+    min-block-size: var(--md-sys-layout-navigation-item-height);
+    margin-inline: var(--md-sys-spacing-2);
+    padding-inline: var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-component-navigation-item-container-shape);
+    font-size: var(--md-sys-typescale-body-medium-font-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    text-align: start;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child .menu-icon {
+    position: absolute;
+    inset-inline-start: .8rem;
+    inset-block-start: 50%;
+    inline-size: var(--md-sys-layout-navigation-item-icon-size);
+    block-size: var(--md-sys-layout-navigation-item-icon-size);
+    margin-block-start: calc(var(--md-sys-layout-navigation-item-icon-size) / -2);
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child .nav-label {
+    padding-inline-start: 2rem;
+    text-align: start;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > button.menu::after {
+    display: block;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav .slide-menu {
+    display: none;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav .slide-menu.active {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-rail-toggle {
+    display: none;
+  }
+
+  .main-left.navigation-rail {
+    --sidebar-width: 15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-left.navigation-rail,
+  .navigation-rail-toggle__icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .navigation-rail-toggle {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav > li > :is(a, button):first-child.active::before {
+    border: 1px solid Highlight;
+    background: Highlight;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active {
+    color: HighlightText;
+  }
+}
