@@ -7011,6 +7011,210 @@ pre.command-output {
     animation: none !important;
   }
 }
+body[data-page^="admin-modem-3ginfo-lite"] .table,
+body[data-page^="admin-modem-3ginfo-lite"] table.table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tr,
+body[data-page^="admin-modem-3ginfo-lite"] table.table > tr,
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr {
+  min-width: 0;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tr > .td,
+body[data-page^="admin-modem-3ginfo-lite"] table.table > tr > td,
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr > .td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table .td.left {
+  min-width: 0;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table .ifacebadge,
+body[data-page^="admin-modem-3ginfo-lite"] .table .ifacebox-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar::after {
+  max-width: 100%;
+  white-space: nowrap;
+}
+body[data-page^="admin-modem-3ginfo-lite"] #modc {
+  max-width: 100%;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-modal {
+  width: 600px;
+  max-width: 600px;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-3ginfo-lite"] .table > .tr > .td,
+  body[data-page^="admin-modem-3ginfo-lite"] table.table > tr > td,
+  body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr > .td {
+    padding-inline: 0.625rem;
+  }
+  body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar {
+    min-width: 0;
+  }
+  body[data-page^="admin-modem-3ginfo-lite"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
+body[data-page^="admin-modem-modemdata"] {
+  --connection-connected-bg: var(--md-sys-color-success-container);
+  --connection-disconnected-bg: var(--md-sys-color-surface-container-high);
+  --connection-text: var(--md-sys-color-on-surface);
+  --signal-excellent-bg: var(--md-sys-color-success-container);
+  --signal-good-bg: var(--md-sys-color-warning-container);
+  --signal-fair-bg: var(--md-sys-color-warning-container);
+  --signal-poor-bg: var(--md-sys-color-error-container);
+  --signal-nodata-bg: var(--md-sys-color-surface-container-high);
+  --signal-text-light: var(--md-sys-color-on-surface);
+  --signal-text-dark: var(--md-sys-color-on-surface);
+  --modemdata-card-bg: var(--md-sys-color-surface-container);
+  --modemdata-card-border: var(--md-sys-color-outline-variant);
+  --modemdata-text-primary: var(--md-sys-color-on-surface);
+  --modemdata-text-secondary: var(--md-sys-color-on-surface-variant);
+}
+body[data-page^="admin-modem-modemdata"] .connection-status,
+body[data-page^="admin-modem-modemdata"] .signal-badge {
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: none;
+  text-shadow: none;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--excellent {
+  color: var(--md-sys-color-on-success-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--good,
+body[data-page^="admin-modem-modemdata"] .signal-badge--fair {
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--poor {
+  color: var(--md-sys-color-on-error-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--nodata {
+  color: var(--md-sys-color-on-surface) !important;
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox {
+  min-width: min(100%, 14rem);
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox-body {
+  min-width: 0;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox-body .ifacebadge {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .table,
+body[data-page^="admin-modem-modemdata"] table.table {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-modem-modemdata"] .table th,
+body[data-page^="admin-modem-modemdata"] .table td,
+body[data-page^="admin-modem-modemdata"] .table .th,
+body[data-page^="admin-modem-modemdata"] .table .td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .table .td.left p code {
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  background: var(--md-sys-color-surface-container-high) !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-modemdata"] .cbi-modal {
+  width: 600px;
+  max-width: 600px !important;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-modemdata"] #mselect {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--md-sys-shape-corner-small);
+  border-color: var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-modemdata"] #cmd_modal_output {
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  background: var(--md-sys-color-surface-container-low) !important;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  overflow: auto;
+}
+html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] .connection-status,
+html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] .signal-badge {
+  border-color: var(--md-sys-color-outline-variant);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) body[data-page^="admin-modem-modemdata"] .connection-status,
+  html:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) body[data-page^="admin-modem-modemdata"] .signal-badge {
+    border-color: var(--md-sys-color-outline-variant);
+  }
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-modemdata"] .ifacebox {
+    min-width: min(100%, 14rem);
+    flex: 1 1 100%;
+    margin: 0.5rem 0;
+  }
+  body[data-page^="admin-modem-modemdata"] .table .td.left p code {
+    white-space: pre-wrap !important;
+  }
+  body[data-page^="admin-modem-modemdata"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem) !important;
+    margin-inline: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-modemdata"] .signal-badge,
+  body[data-page^="admin-modem-modemdata"] .connection-status,
+  body[data-page^="admin-modem-modemdata"] .table .td.left:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 .node-services-vssr .block,
 .node-services-vssr .cbi-section-table-row {
   color: var(--text-strong);
