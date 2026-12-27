@@ -31,7 +31,7 @@ This document separates checks that can be completed before packaging from check
 | Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
 | Safe-area responsive regression | `tests/safe-area-layout.test.js`; CSS compile and both OpenWrt source targets in run #188 (`52145809158`) | Passed |
 | Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
-| Package-build gate | Run #188: `package-build` job | Skipped as intended |
+| Package-build gate | Run #197 (`52148021255`): `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -144,10 +144,10 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Bundled fonts, icons, images and third-party asset provenance are recorded in `docs/ASSET-PROVENANCE.md`; the unverified inherited login photo was removed and replaced with a project-created SVG fallback. The remaining upstream-matched icons/images are traced to the Argon Apache-2.0 repository; no font binaries are bundled.
 - [x] Theme typography uses local system fallbacks; Google Sans and TypoGraphica WOFF2 files and their font-face declarations were removed; a regression test prevents their return.
 - [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in CI run #170.
-- [x] Node syntax/tests, shell checks and Ucode compilation/runtime checks passed for OpenWrt 24.10.8 and 25.12.7 in the latest successful source runs.
+- [x] Latest PR-head source CI run #197 (`52148021255`, commit `62d0689a05e6dad6d477531360d030d3054d57f5`) passed both OpenWrt 24.10.8 and 25.12.7 source/runtime jobs; package-build was skipped by design.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
-- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful source workflow.
+- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful PR-head source workflow (#197).
 
 ### Gate G — Live-browser pre-build visual QA
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
