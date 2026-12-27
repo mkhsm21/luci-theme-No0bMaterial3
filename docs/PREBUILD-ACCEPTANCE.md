@@ -105,6 +105,8 @@ All items below must be reviewed before allowing IPK/APK compilation.
 ### Gate D — Components, native LuCI and third-party compatibility
 - [x] Add source-level route-scoped adapters for the recorded `luci-app-3ginfo-lite` and `luci-app-modemdata` pages; regression coverage is in `tests/modem-adapters.test.js`.
 - [x] Add source-level route-scoped adapters for `luci-app-adguardhome` and `luci-app-nikki`; regression coverage is in `tests/third-party-adapters.test.js`.
+- [x] Add a route-scoped Internet Detector overview status adapter and regression coverage in `tests/third-party-adapters.test.js`.
+- [ ] Live-test the Overview status indicator while Internet Detector reports connected, disconnected and indeterminate states; do not alter probe cadence or hosts.
 - [ ] Live-test AdGuard Home service-status refresh and configuration tabs; live-test Nikki app/profile/mixin/proxy/editor/log pages and verify long logs remain operable without disrupting its native polling or save/restart actions.
 - [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
 - [ ] Verify modemdata's optional external Leaflet/BTS map fails safely or explains the missing external dependency when the router is offline.
