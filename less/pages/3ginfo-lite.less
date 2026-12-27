@@ -1,0 +1,81 @@
+// out: false
+// Scoped compatibility for luci-app-3ginfo-lite.
+// Preserve native CBI tables, details views and signal progress updates.
+body[data-page^="admin-modem-3ginfo-lite"] {
+  .table,
+  table.table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table > .tr,
+  table.table > tr,
+  .table > .tbody > .tr {
+    min-width: 0;
+  }
+
+  .table > .tr > .td,
+  table.table > tr > td,
+  .table > .tbody > .tr > .td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+  }
+
+  .table .td.left {
+    min-width: 0;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .table .ifacebadge,
+  .table .ifacebox-body {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .cbi-progressbar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cbi-progressbar::after {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  #modc {
+    max-width: 100%;
+  }
+
+  .cbi-modal {
+    width: min(600px, calc(100vw - 2rem));
+    max-width: min(600px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-3ginfo-lite"] {
+    .table > .tr > .td,
+    table.table > tr > td,
+    .table > .tbody > .tr > .td {
+      padding-inline: .625rem;
+    }
+
+    .cbi-progressbar {
+      min-width: 0;
+    }
+
+    .cbi-modal {
+      width: calc(100vw - 1rem);
+      max-width: calc(100vw - 1rem);
+      margin-inline: .5rem;
+    }
+  }
+}
