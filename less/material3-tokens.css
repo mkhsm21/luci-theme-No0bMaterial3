@@ -617,3 +617,96 @@ input.cbi-input-number,
   font-variant-numeric: tabular-nums;
 }
 
+/* -------------------------------------------------------------------------
+ * Semantic bridge — retain legacy LuCI variable contracts while sourcing
+ * their values from the active Material 3 color scheme.
+ * ---------------------------------------------------------------------- */
+:root {
+  --background-color: var(--md-sys-color-background);
+  --main-bg: var(--md-sys-color-background);
+  --surface-color: var(--md-sys-color-surface);
+  --surface-raised: var(--md-sys-color-surface-container-low);
+  --surface-panel: var(--md-sys-color-surface-container);
+  --surface-muted: var(--md-sys-color-surface-container-low);
+  --surface-inset: var(--md-sys-color-surface-container-high);
+  --surface-active: var(--md-sys-color-surface-container-highest);
+  --surface-contrast: var(--md-sys-color-surface-container-high);
+  --row-color: var(--md-sys-color-surface);
+  --row-alt: var(--md-sys-color-surface-container-low);
+
+  --text-strong: var(--md-sys-color-on-surface);
+  --text-color: var(--md-sys-color-on-surface-variant);
+  --muted-text: var(--md-sys-color-on-surface-variant);
+  --control-text: var(--md-sys-color-on-surface);
+  --text-on-accent: var(--md-sys-color-on-primary);
+  --text-inverse: var(--md-sys-color-inverse-on-surface);
+  --overlay-text: var(--md-sys-color-on-surface);
+  --code-text: var(--md-sys-color-on-surface);
+  --log-text: var(--md-sys-color-on-surface);
+  --placeholder-color: var(--md-sys-color-on-surface-variant);
+
+  --primary: var(--md-sys-color-primary);
+  --accent-fill: var(--md-sys-color-primary);
+  --primary-button-bg: var(--md-sys-color-primary);
+  --primary-button-text: var(--md-sys-color-on-primary);
+  --link-color: var(--md-sys-color-primary);
+  --help-text: var(--md-sys-color-primary);
+  --control-focus: var(--md-sys-color-primary);
+  --focus-ring: var(--md-sys-color-primary);
+  --accent-border: var(--md-sys-color-outline);
+  --accent-shadow-color: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+
+  --success: var(--md-sys-color-success);
+  --info: var(--md-sys-color-info);
+  --warning: var(--md-sys-color-warning);
+  --danger: var(--md-sys-color-error);
+  --error-text: var(--md-sys-color-error);
+  --success-bg: var(--md-sys-color-success);
+  --warning-bg: var(--md-sys-color-warning);
+  --danger-bg: var(--md-sys-color-error);
+
+  --border-color: var(--md-sys-color-outline-variant);
+  --border-subtle: var(--md-sys-color-outline-variant);
+  --border-muted: var(--md-sys-color-outline-variant);
+  --border-strong: var(--md-sys-color-outline);
+  --border-emphasis: var(--md-sys-color-outline);
+  --control-border: var(--md-sys-color-outline-variant);
+  --control-subtle-border: var(--md-sys-color-outline-variant);
+  --separator-color: var(--md-sys-color-outline-variant);
+  --table-border: thin solid var(--md-sys-color-outline-variant);
+
+  --input-bg: var(--md-sys-color-surface-container-lowest);
+  --select-bg: var(--md-sys-color-surface-container-lowest);
+  --dropdown-control-bg: var(--md-sys-color-surface-container-lowest);
+  --control-disabled-bg: var(--md-sys-color-surface-container-high);
+  --badge-bg: var(--md-sys-color-surface-container-high);
+  --tab-item-bg: var(--md-sys-color-surface-container-high);
+  --tab-inactive-color: var(--md-sys-color-on-surface-variant);
+  --progress-bg: var(--md-sys-color-surface-container-high);
+  --progress-fill: var(--md-sys-color-primary);
+}
+
+/* Material 3 shape roles preserve the user's existing global radius scale. */
+:root {
+  --radius-small: var(--md-sys-shape-corner-extra-small);
+  --radius-control: var(--md-sys-shape-corner-small);
+  --radius-menu: var(--md-sys-shape-corner-medium);
+  --radius-panel: var(--md-sys-shape-corner-medium);
+  --radius-card: var(--md-sys-shape-corner-large);
+  --radius-dialog: var(--md-sys-shape-corner-extra-large);
+
+  /* Tonal elevation replaces theme-wide legacy shadow values. */
+  --section-shadow: var(--md-sys-elevation-level1);
+  --sidebar-shadow: var(--md-sys-elevation-level2);
+  --dropdown-shadow: var(--md-sys-elevation-level3);
+  --button-hover-shadow: var(--md-sys-elevation-level1);
+
+  /* Legacy spacing properties now resolve through the shared 4px scale. */
+  --page-gutter: var(--md-sys-layout-page-inset);
+  --section-inset: var(--md-sys-layout-page-inset);
+  --section-gap: var(--md-sys-layout-section-gap);
+  --field-gap: var(--md-sys-spacing-4);
+  --control-gap: var(--md-sys-layout-control-gap);
+  --action-gap: var(--md-sys-spacing-3);
+}
+
