@@ -23,7 +23,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 |---|---|---|
 | Native LuCI theme | OpenWrt package Makefile, Ucode theme templates, UCI defaults, menu and RPC registration | Source implementation present |
 | Preserve LuCI behavior | Native LuCI pages and widgets are styled/adapted; no replacement LuCI backend | Source intent present; live functional QA pending |
-| Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles and design-token tests | Source implementation present; full contrast/visual acceptance pending |
+| Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles, 35-seed light/dark contrast regression | Source and automated contrast tests pass; visual/browser acceptance pending |
 | Typography and font redistribution | System stack uses Roboto/Noto Sans/platform sans-serif fallbacks; no WOFF2 fonts are bundled | Source decision implemented and regression test added; browser typography QA pending |
 | Light, Dark and System modes | Shared theme tokens and appearance RPC/UI | Source implementation and automated tests present |
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
@@ -50,11 +50,11 @@ The router's active theme at the 2026-12-24 audit snapshot was a separate theme.
 
 ## 4. Source CI evidence
 
-GitHub Actions run `52127197986` verified the latest routine source-check commit:
+GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the latest source-check batches:
 
-- OpenWrt 24.10.8 Ucode/runtime regression: success.
-- OpenWrt 25.12.7 Ucode/runtime regression: success.
-- Package-build job: skipped by the explicit gate.
+- Run #106 added Material 3 semantic contrast checks across 35 palette seeds; both OpenWrt source/runtime jobs passed.
+- Run #114 validated the font cleanup, regenerated LESS output and refreshed cache fingerprints; both OpenWrt source/runtime jobs passed.
+- Package-build jobs were skipped by the explicit gate in both runs.
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
 
