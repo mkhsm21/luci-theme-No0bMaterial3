@@ -241,3 +241,12 @@ test('data surfaces bind cards, tables and tooltips to Material 3 semantic roles
   ])
     assert.ok(source.includes(selector), selector);
 });
+
+
+test('validation errors retain dedicated Material 3 error-container surfaces', () => {
+  assert.ok(source.includes('.cbi-section:not(.cbi-section-error)'));
+  assert.ok(source.includes('.cbi-section-error'));
+  assert.ok(source.includes('background-color: var(--md-sys-color-error-container)'));
+  assert.ok(source.includes('border-color: var(--md-sys-color-error) !important'));
+  assert.ok(source.includes('[aria-invalid="true"]'));
+});
