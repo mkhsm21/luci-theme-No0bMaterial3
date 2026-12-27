@@ -59,10 +59,19 @@ exit 0
         calls = self.run_registration("/luci-static/no0bmaterial3")
         self.assertEqual(calls, ["-q get luci.themes.No0bMaterial3"])
 
-    def test_uses_openwrt_default_postinst_instead_of_a_custom_hook(self):
+    def test_runtime_postinst_registers_theme_immediately_but_skips_root_staging(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("define Package/luci-theme-no0bmaterial3/postinst", makefile)
+        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', makefile)
+        self.assertIn("/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile)
+        self.assertIn("rm -f /tmp/luci-indexcache.*", makefile)
+        self.assertIn("/etc/init.d/rpcd reload", makefile)
         self.assertIn("include $(TOPDIR)/feeds/luci/luci.mk", makefile)
         self.assertFalse((ROOT / "ipkg/postinst").exists())
+
+    def test_registration_defaults_remain_available_for_first_boot_images(self):
+        self.assertTrue(DEFAULTS.is_file())
+        self.assertTrue(os.access(DEFAULTS, os.X_OK))
 
     def test_package_and_registration_files_are_installed_executable(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
