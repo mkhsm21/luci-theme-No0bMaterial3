@@ -4,6 +4,17 @@
 **Repository candidate:** `phase-2.4-prebuild-acceptance-audit`.  
 **Purpose:** map installed LuCI applications to repository page adapters without claiming compatibility from CSS existence alone.
 
+## Router theme/package baseline
+
+A separate read-only check dated 2026-12-27 records:
+- Active `luci.main.mediaurlbase`: `/luci-static/no0bmaterial3`.
+- Installed `luci-theme-no0bmaterial3`: `0.1.1-r11`.
+- `luci-theme-argon` and `luci-app-argon-config` are also installed; this is coexistence evidence, not a runtime dependency of No0bMaterial3.
+- UCI has registered theme options `NoobGlass` and `Argon`, but the active theme path in the same snapshot is No0bMaterial3.
+- No `luci-mod-dashboard` entry was found in the captured installed-package list.
+
+The application-version table below comes from the earlier 2026-12-24 package inventory; do not conflate its package versions with a live current-state check.
+
 ## Status definitions
 
 - **Dedicated adapter present:** a matching page-specific LESS adapter exists in the repository. This is source-level evidence only; it does not prove the live page has passed visual or functional QA.
