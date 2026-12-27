@@ -30,9 +30,10 @@ This document separates checks that can be completed before packaging from check
 | SMS global style isolation | Non-SMS native table and checkbox overrides cover the unscoped rules injected by `readsms.js`; tested in run #170 | Passed |
 | Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
 | Safe-area responsive regression | `tests/safe-area-layout.test.js`; CSS compile and both OpenWrt source targets in run #188 (`52145809158`) | Passed |
+| Immediate theme registration | Custom package postinst runs the shared idempotent registration script only for runtime installs/upgrades; root/image staging skips it and keeps the first-boot `uci-defaults` fallback. Runtime/staging shell test passed in run #208 (`52150001401`) | Passed |
 | Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
 | Login background fallback | `background-default.svg` is project-created; `bg1.webp` removed; login local/online fallback and Bing tests passed in CI run #200 | Passed |
-| Package-build gate | Run #200 (`52148303276`): `package-build` job | Skipped as intended |
+| Package-build gate | Run #208 (`52150001401`): `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -145,7 +146,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Bundled fonts, icons, images and third-party asset provenance are recorded in `docs/ASSET-PROVENANCE.md`; the unverified inherited login photo was removed and replaced with a project-created SVG fallback. The remaining upstream-matched icons/images are traced to the Argon Apache-2.0 repository; no font binaries are bundled.
 - [x] Theme typography uses local system fallbacks; Google Sans and TypoGraphica WOFF2 files and their font-face declarations were removed; a regression test prevents their return.
 - [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in CI run #170.
-- [x] Latest PR-head source CI run #197 (`52148021255`, commit `62d0689a05e6dad6d477531360d030d3054d57f5`) passed both OpenWrt 24.10.8 and 25.12.7 source/runtime jobs; package-build was skipped by design.
+- [x] Latest source run #208 (`52150001401`, commit `c217498721116cb028fdcc3407b0b45297a8b7a3`) passed both OpenWrt 24.10.8 and 25.12.7 source/runtime jobs, including runtime postinst/staging tests; package-build was skipped by design.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
 - [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper, responsive breakpoint, login fallback and registration postinst regressions passed in the latest successful source workflow (#200); package build remained skipped.
