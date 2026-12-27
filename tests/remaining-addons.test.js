@@ -19,7 +19,7 @@ test('SMS Tool JS adapter is route-scoped and does not change modem command beha
   assert.match(sms, /--md-sys-color-surface-container/);
   assert.match(sms, /--md-sys-typescale-technical-font-family/);
   assert.doesNotMatch(sms, /fs\\.exec|rpc\\.declare|uci\\.set|poll\\.add|poll\\.remove/);
-  assert.match(sms, /body:not\\(\\[data-page\\^="admin-modem-luci-app-sms-tool-js"\\]\\) table:not\\(#smsTable\\) th/);
+  assert.ok(sms.includes('body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) th'));
   assert.match(sms, /table:not\\(#smsTable\\) td input\\[type="checkbox"\\]/);
 });
 
