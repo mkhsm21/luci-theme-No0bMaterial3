@@ -1735,3 +1735,19 @@ table,
   color: var(--md-sys-color-error) !important;
 }
 
+/* Loading indicators — retain LuCI's animation mechanics, use tonal roles. */
+:root {
+  --spinner-accent: var(--md-sys-color-primary);
+  --spinner-track: var(--md-sys-color-surface-container-high);
+}
+.spinning::before,
+.cbi-loading::before,
+.loading::before {
+  border-color: var(--spinner-track);
+  border-block-start-color: var(--spinner-accent);
+}
+.cbi-progressbar {
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+

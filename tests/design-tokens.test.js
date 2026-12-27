@@ -307,3 +307,12 @@ test('realtime charts and OpenClash plugin status colors follow Material 3 seman
   assert.ok(source.includes('color: var(--md-sys-color-success) !important'));
   assert.ok(source.includes('color: var(--md-sys-color-error) !important'));
 });
+
+
+test('loading indicators use the current Material 3 primary and tonal track roles', () => {
+  assert.ok(source.includes('--spinner-accent: var(--md-sys-color-primary)'));
+  assert.ok(source.includes('--spinner-track: var(--md-sys-color-surface-container-high)'));
+  assert.ok(source.includes('.spinning::before'));
+  assert.ok(source.includes('.cbi-progressbar'));
+  assert.ok(source.includes('font-variant-numeric: tabular-nums'));
+});
