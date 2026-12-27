@@ -100,6 +100,8 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Diagnostics must never activate the primary Save & Apply action or any destructive/network-affecting operation.
 
 ### Gate F — Source integrity, tests and documentation
+- [ ] Every bundled font, icon, image and other third-party asset has a recorded upstream source and redistribution license; no unverified font binary may be included.
+- [ ] The system font fallback policy is tested and no undocumented external font/CDN request is required.
 - [ ] Confirm generated CSS and resource fingerprints are reproducible from source.
 - [ ] Confirm all JS, shell and Ucode entry points pass syntax/module resolution checks.
 - [ ] Confirm translations have no invalid, fuzzy or missing required messages and retain placeholders/markup.
