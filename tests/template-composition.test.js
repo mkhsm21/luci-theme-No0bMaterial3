@@ -14,7 +14,7 @@ test('No0bMaterial3 browser and PWA icons use project-owned assets', () => {
 	const manifest = JSON.parse(fs.readFileSync(path.join(root, 'icon/manifest.json'), 'utf8'));
 	assert.equal(manifest.name, 'No0bMaterial3');
 	assert.equal(manifest.short_name, 'No0bMaterial3');
-	assert.equal(manifest.theme_color, '#40574B');
+	assert.equal(manifest.theme_color, '#6750A4');
 	assert.equal(manifest.icons[0].src, 'android-icon-192x192.png');
 	for (const file of [
 		'favicon.ico', 'icon/favicon-16x16.png', 'icon/favicon-32x32.png',

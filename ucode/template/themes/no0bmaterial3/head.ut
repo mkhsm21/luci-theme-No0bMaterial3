@@ -20,7 +20,7 @@
 {%
 	import { access, lsdir, lstat, readfile, stat } from 'fs';
 	import { cursor } from 'uci';
-	import { dark_palette, appearance_modes } from 'luci.no0bmaterial3-palette';
+	import { dark_palette, appearance_modes, material3_scheme } from 'luci.no0bmaterial3-palette';
 
 	let cfg = cursor();
 	http.prepare_content('text/html; charset=UTF-8');
@@ -34,10 +34,12 @@
 		return type(value) == 'string' && match(value, /^(0|[1-9][0-9]*)(\.[0-9]+)?$/) && +value <= maximum ? value : fallback;
 	}
 
-	const default_primary = '#40574B';
+	const default_primary = '#6750A4';
+	const celadon_primary = '#40574B';
 	let mode = 'normal';
 	let radius_scale = '1';
 	let primary = default_primary;
+	let color_palette = 'material';
 	let dark_primary = '#A1A58A';
 	let blur_radius = '10';
 	let blur_radius_dark = '10';
@@ -48,7 +50,19 @@
 	if (has_argon_config) {
 		for (let key in ['dark_primary_mode', 'dark_primary', 'dark_glass_mode', 'blur', 'blur_dark', 'transparency', 'transparency_dark'])
 			dark_settings[key] = cfg.get_first('no0bmaterial3', 'global', key);
-		primary = validColor(cfg.get_first('no0bmaterial3', 'global', 'primary'), primary);
+		const configured_primary = cfg.get_first('no0bmaterial3', 'global', 'primary');
+		primary = validColor(configured_primary, primary);
+		const configured_palette = cfg.get_first('no0bmaterial3', 'global', 'palette');
+		if (index(['material', 'antique-celadon', 'custom'], configured_palette) >= 0)
+			color_palette = configured_palette;
+		else if (configured_primary == null)
+			color_palette = 'material';
+		else
+			color_palette = lc(primary) == lc(celadon_primary) ? 'antique-celadon' : 'custom';
+		if (color_palette == 'material')
+			primary = default_primary;
+		else if (color_palette == 'antique-celadon')
+			primary = celadon_primary;
 		dark_primary = validColor(cfg.get_first('no0bmaterial3', 'global', 'dark_primary'), dark_primary);
 		blur_radius = validNumber(cfg.get_first('no0bmaterial3', 'global', 'blur'), blur_radius, 100);
 		blur_radius_dark = validNumber(cfg.get_first('no0bmaterial3', 'global', 'blur_dark'), blur_radius_dark, 100);
@@ -64,6 +78,8 @@
 	const dark_modes = appearance_modes(dark_settings);
 	const palette = dark_palette(dark_modes.color == 'custom' ? dark_primary : primary, dark_modes.color == 'custom');
 	dark_primary = palette.primary;
+	const material3_light = material3_scheme(primary, false);
+	const material3_dark = material3_scheme(dark_primary, true);
 	if (dark_modes.glass == 'inherit') {
 		blur_radius_dark = blur_radius;
 		blur_opacity_dark = blur_opacity;
@@ -72,7 +88,7 @@
 
 -%}
 <!DOCTYPE html>
-<html lang="{{ dispatcher.lang }}" data-argon-mode="{{ mode }}">
+<html lang="{{ dispatcher.lang }}" data-argon-mode="{{ mode }}" data-color-palette="{{ color_palette }}">
 
 <head>
 	{% if (!is_login): %}
@@ -120,6 +136,9 @@
 			--dark-selected-hover-bg: {{ palette.hover }};
 			--dark-accent-ring: {{ palette.ring }};
 			--dark-accent-shadow: {{ palette.shadow }};
+			{% for (let role, color in material3_light): %}
+			--md-sys-color-{{ role }}: {{ color }};
+			{% endfor %}
 			--blur-radius-light:{{ blur_radius }}px;
 			--blur-opacity-light:{{ blur_opacity }};
 			--blur-radius-dark:{{ blur_radius_dark }}px;
@@ -128,11 +147,17 @@
 			--no0bmaterial3-wordmark-secondary: var(--dark-primary);
 		}
 		:root[data-argon-mode="dark"] {
+			{% for (let role, color in material3_dark): %}
+			--md-sys-color-{{ role }}: {{ color }};
+			{% endfor %}
 			--no0bmaterial3-wordmark-primary: var(--dark-primary);
 			--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
 		}
 		@media (prefers-color-scheme: dark) {
 			:root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
+				{% for (let role, color in material3_dark): %}
+				--md-sys-color-{{ role }}: {{ color }};
+				{% endfor %}
 				--no0bmaterial3-wordmark-primary: var(--dark-primary);
 				--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
 			}

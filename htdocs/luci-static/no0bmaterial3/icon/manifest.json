@@ -4,7 +4,7 @@
   "description": "No0bMaterial3 OpenWrt LuCI theme",
   "display": "standalone",
   "background_color": "#263E34",
-  "theme_color": "#40574B",
+  "theme_color": "#6750A4",
   "icons": [
     {
       "src": "android-icon-192x192.png",

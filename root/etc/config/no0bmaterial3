@@ -1,7 +1,8 @@
 config global
 	option login_style 'classic'
 	option radius_scale '1'
-	option primary '#40574B'
+	option palette 'material'
+	option primary '#6750A4'
 	option dark_primary '#A1A58A'
 	option dark_primary_mode 'auto'
 	option dark_glass_mode 'inherit'

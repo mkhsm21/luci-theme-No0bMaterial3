@@ -219,9 +219,28 @@ return view.extend({
 			document.documentElement.style.setProperty('--radius-scale', value);
 		};
 
-		o = s.option(ColorValue, 'primary', _('Primary color'), _('A HEX color (default: #40574B).'));
-		o.default = '#40574B';
+		o = s.option(form.ListValue, 'palette', _('Color palette'),
+			_('Select a built-in palette or define a custom primary color.'));
+		o.value('material', _('Material 3 Default'));
+		o.value('antique-celadon', _('Antique Celadon'));
+		o.value('custom', _('Custom color'));
+		o.default = 'material';
 		o.rmempty = false;
+		o.cfgvalue = function(section_id) {
+			var palette = uci.get('no0bmaterial3', section_id, 'palette');
+			if (['material', 'antique-celadon', 'custom'].includes(palette))
+				return palette;
+			// Preserve existing installations created before palette presets existed.
+			var primary = expandHex(uci.get('no0bmaterial3', section_id, 'primary'));
+			return primary ? (primary === '#40574b' ? 'antique-celadon' : 'custom') : 'material';
+		};
+
+		o = s.option(ColorValue, 'primary', _('Primary color'),
+			_('A HEX color used as the custom primary color.'));
+		o.default = '#6750A4';
+		o.rmempty = false;
+		o.depends('palette', 'custom');
+		o.retain = true;
 
 		o = s.option(form.ListValue, 'transparency', _('Login panel opacity'),
 			_('0 transparent - 1 opaque (suggest: transparent: 0 or translucent preset: 0.5).'));

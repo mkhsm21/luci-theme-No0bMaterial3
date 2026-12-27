@@ -118,6 +118,147 @@ export function dark_palette(color, custom) {
 	};
 };
 
+
+// Rotate and attenuate an Oklab seed to build related secondary and tertiary
+// tonal families without adding browser-side or external runtime dependencies.
+function rotate_seed(seed, cosine, sine, chroma_scale) {
+	let a = seed[1], b = seed[2];
+	return [seed[0],
+		(a * cosine - b * sine) * chroma_scale,
+		(a * sine + b * cosine) * chroma_scale];
+}
+
+function tonal_color(seed, lightness, chroma_scale) {
+	return tone([seed[0], seed[1] * chroma_scale, seed[2] * chroma_scale], lightness, 1);
+}
+
+// Produce Material 3 semantic roles from a palette seed. The tonal coordinates
+// are mapped through Oklab and gamut-mapped to sRGB for deterministic output.
+export function material3_scheme(color, dark) {
+	color = normalize_hex(color) ?? '#6750a4';
+
+	let primary_seed = oklab(color);
+	let secondary_seed = rotate_seed(primary_seed, 0.9396926208, -0.3420201433, 0.42);
+	let tertiary_seed = rotate_seed(primary_seed, 0.5, 0.8660254038, 0.62);
+	let neutral_seed = rotate_seed(primary_seed, 1, 0, 0.10);
+	let neutral_variant_seed = rotate_seed(primary_seed, 1, 0, 0.18);
+	let error_seed = oklab('#b3261e');
+	let success_seed = oklab('#176b45');
+	let warning_seed = oklab('#785900');
+	let info_seed = oklab('#315d75');
+	let scheme = {};
+
+	if (dark) {
+		scheme.primary = tonal_color(primary_seed, 0.82, 1);
+		scheme['on-primary'] = tonal_color(neutral_seed, 0.20, 1);
+		scheme['primary-container'] = tonal_color(primary_seed, 0.32, 0.72);
+		scheme['on-primary-container'] = tonal_color(primary_seed, 0.92, 0.62);
+
+		scheme.secondary = tonal_color(secondary_seed, 0.82, 1);
+		scheme['on-secondary'] = tonal_color(neutral_seed, 0.20, 1);
+		scheme['secondary-container'] = tonal_color(secondary_seed, 0.32, 0.78);
+		scheme['on-secondary-container'] = tonal_color(secondary_seed, 0.92, 0.72);
+
+		scheme.tertiary = tonal_color(tertiary_seed, 0.82, 1);
+		scheme['on-tertiary'] = tonal_color(neutral_seed, 0.20, 1);
+		scheme['tertiary-container'] = tonal_color(tertiary_seed, 0.32, 0.78);
+		scheme['on-tertiary-container'] = tonal_color(tertiary_seed, 0.92, 0.72);
+
+		scheme.error = tonal_color(error_seed, 0.82, 0.82);
+		scheme['on-error'] = tonal_color(error_seed, 0.20, 0.45);
+		scheme['error-container'] = tonal_color(error_seed, 0.32, 0.80);
+		scheme['on-error-container'] = tonal_color(error_seed, 0.92, 0.70);
+
+		scheme.background = tonal_color(neutral_seed, 0.10, 1);
+		scheme['on-background'] = tonal_color(neutral_seed, 0.92, 1);
+		scheme.surface = tonal_color(neutral_seed, 0.10, 1);
+		scheme['on-surface'] = tonal_color(neutral_seed, 0.92, 1);
+		scheme['surface-variant'] = tonal_color(neutral_variant_seed, 0.32, 1);
+		scheme['on-surface-variant'] = tonal_color(neutral_variant_seed, 0.82, 1);
+		scheme.outline = tonal_color(neutral_variant_seed, 0.62, 1);
+		scheme['outline-variant'] = tonal_color(neutral_variant_seed, 0.32, 1);
+
+		scheme.shadow = '#000000';
+		scheme.scrim = '#000000';
+		scheme['inverse-surface'] = tonal_color(neutral_seed, 0.92, 1);
+		scheme['inverse-on-surface'] = tonal_color(neutral_seed, 0.20, 1);
+		scheme['inverse-primary'] = tonal_color(primary_seed, 0.44, 0.82);
+
+		scheme['surface-dim'] = tonal_color(neutral_seed, 0.06, 1);
+		scheme['surface-bright'] = tonal_color(neutral_seed, 0.24, 1);
+		scheme['surface-container-lowest'] = tonal_color(neutral_seed, 0.04, 1);
+		scheme['surface-container-low'] = tonal_color(neutral_seed, 0.10, 1);
+		scheme['surface-container'] = tonal_color(neutral_seed, 0.13, 1);
+		scheme['surface-container-high'] = tonal_color(neutral_seed, 0.18, 1);
+		scheme['surface-container-highest'] = tonal_color(neutral_seed, 0.23, 1);
+		scheme['surface-tint'] = scheme.primary;
+	}
+	else {
+		scheme.primary = tonal_color(primary_seed, 0.44, 1);
+		scheme['on-primary'] = tonal_color(neutral_seed, 0.99, 1);
+		scheme['primary-container'] = tonal_color(primary_seed, 0.92, 0.56);
+		scheme['on-primary-container'] = tonal_color(primary_seed, 0.18, 0.82);
+
+		scheme.secondary = tonal_color(secondary_seed, 0.44, 1);
+		scheme['on-secondary'] = tonal_color(neutral_seed, 0.99, 1);
+		scheme['secondary-container'] = tonal_color(secondary_seed, 0.92, 0.50);
+		scheme['on-secondary-container'] = tonal_color(secondary_seed, 0.18, 0.72);
+
+		scheme.tertiary = tonal_color(tertiary_seed, 0.44, 1);
+		scheme['on-tertiary'] = tonal_color(neutral_seed, 0.99, 1);
+		scheme['tertiary-container'] = tonal_color(tertiary_seed, 0.92, 0.56);
+		scheme['on-tertiary-container'] = tonal_color(tertiary_seed, 0.18, 0.72);
+
+		scheme.error = tonal_color(error_seed, 0.44, 0.82);
+		scheme['on-error'] = tonal_color(error_seed, 0.99, 0.45);
+		scheme['error-container'] = tonal_color(error_seed, 0.92, 0.58);
+		scheme['on-error-container'] = tonal_color(error_seed, 0.18, 0.72);
+
+		scheme.background = tonal_color(neutral_seed, 0.985, 1);
+		scheme['on-background'] = tonal_color(neutral_seed, 0.18, 1);
+		scheme.surface = tonal_color(neutral_seed, 0.985, 1);
+		scheme['on-surface'] = tonal_color(neutral_seed, 0.18, 1);
+		scheme['surface-variant'] = tonal_color(neutral_variant_seed, 0.90, 1);
+		scheme['on-surface-variant'] = tonal_color(neutral_variant_seed, 0.32, 1);
+		scheme.outline = tonal_color(neutral_variant_seed, 0.55, 1);
+		scheme['outline-variant'] = tonal_color(neutral_variant_seed, 0.80, 1);
+
+		scheme.shadow = '#000000';
+		scheme.scrim = '#000000';
+		scheme['inverse-surface'] = tonal_color(neutral_seed, 0.20, 1);
+		scheme['inverse-on-surface'] = tonal_color(neutral_seed, 0.95, 1);
+		scheme['inverse-primary'] = tonal_color(primary_seed, 0.82, 0.72);
+
+		scheme['surface-dim'] = tonal_color(neutral_seed, 0.87, 1);
+		scheme['surface-bright'] = tonal_color(neutral_seed, 0.995, 1);
+		scheme['surface-container-lowest'] = tonal_color(neutral_seed, 1, 1);
+		scheme['surface-container-low'] = tonal_color(neutral_seed, 0.97, 1);
+		scheme['surface-container'] = tonal_color(neutral_seed, 0.94, 1);
+		scheme['surface-container-high'] = tonal_color(neutral_seed, 0.91, 1);
+		scheme['surface-container-highest'] = tonal_color(neutral_seed, 0.88, 1);
+		scheme['surface-tint'] = scheme.primary;
+	}
+
+	// Operational status colors remain independent of the selected brand palette.
+	let status_seeds = {
+		success: success_seed,
+		warning: warning_seed,
+		info: info_seed
+	};
+	for (let name, seed in status_seeds) {
+		let base_tone = dark ? 0.82 : 0.44;
+		let on_tone = dark ? 0.20 : 0.99;
+		let container_tone = dark ? 0.32 : 0.92;
+		let on_container_tone = dark ? 0.92 : 0.18;
+		scheme[name] = tonal_color(seed, base_tone, 0.88);
+		scheme['on-' + name] = tonal_color(seed, on_tone, 0.45);
+		scheme[name + '-container'] = tonal_color(seed, container_tone, 0.70);
+		scheme['on-' + name + '-container'] = tonal_color(seed, on_container_tone, 0.68);
+	}
+
+	return scheme;
+};
+
 function valid_number(value, fallback, maximum) {
 	return type(value) == 'string' && match(value, /^(0|[1-9][0-9]*)(\.[0-9]+)?$/) && +value <= maximum ? value : fallback;
 }

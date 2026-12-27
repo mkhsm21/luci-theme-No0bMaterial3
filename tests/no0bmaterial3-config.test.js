@@ -340,3 +340,31 @@ test('header mode changes synchronize the form without replacing other unsaved s
  state.window.dispatchEvent(new CustomEvent('no0bmaterial3-appearance-saved', { detail: { mode: 'dark' } }));
  assert.equal(widget.value, 'normal');
 });
+
+
+test('palette selector offers Material 3, Antique Celadon and custom colors while preserving legacy configs', async () => {
+	const state = fixture({ settings: { primary: '#40574B' } });
+	await state.render();
+	const palette = state.button('palette');
+	const primary = state.button('primary');
+	assert.deepEqual(palette.keylist, ['material', 'antique-celadon', 'custom']);
+	assert.equal(palette.default, 'material');
+	assert.equal(palette.rmempty, false);
+	assert.equal(palette.cfgvalue('global'), 'antique-celadon');
+	assert.deepEqual(primary.dependency, ['palette', 'custom']);
+	assert.equal(primary.default, '#6750A4');
+	assert.equal(primary.retain, true);
+
+	state.settings.primary = '#123456';
+	assert.equal(palette.cfgvalue('global'), 'custom');
+	state.settings.palette = 'material';
+	assert.equal(palette.cfgvalue('global'), 'material');
+	state.settings.palette = 'antique-celadon';
+	assert.equal(palette.cfgvalue('global'), 'antique-celadon');
+	state.settings.palette = 'custom';
+	assert.equal(palette.cfgvalue('global'), 'custom');
+
+	const fresh = fixture({ settings: {} });
+	await fresh.render();
+	assert.equal(fresh.button('palette').cfgvalue('global'), 'material');
+});

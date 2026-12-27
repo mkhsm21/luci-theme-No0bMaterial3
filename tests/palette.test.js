@@ -9,7 +9,7 @@ const ucode = process.env.UCODE_BIN || 'ucode';
 const args = ['-L', path.join(path.dirname(ucode), '*.so'), '-L', path.resolve(__dirname, '../root/usr/share/ucode/*.uc')];
 function evaluate(expression, values) {
 	return JSON.parse(execFileSync(ucode, [...args, '-Dvalues=' + JSON.stringify(values), '-e',
-		'import { dark_palette, normalize_hex, appearance_modes } from "luci.no0bmaterial3-palette"; print(sprintf("%J", ' + expression + '));'], { encoding: 'utf8' }));
+		'import { dark_palette, normalize_hex, appearance_modes, material3_scheme } from "luci.no0bmaterial3-palette"; print(sprintf("%J", ' + expression + '));'], { encoding: 'utf8' }));
 }
 
 // Independently measure the final, quantized sRGB values emitted to the page.
@@ -72,4 +72,45 @@ test('appearance mode inference preserves legacy overrides and honors explicit a
 		{ color: 'auto', glass: 'inherit' }, { color: 'auto', glass: 'inherit' },
 		{ color: 'custom', glass: 'custom' }, { color: 'auto', glass: 'inherit' }
 	]);
+});
+
+
+test('Material 3 color schemes expose complete, deterministic light and dark semantic roles', () => {
+	const seeds = ['#6750A4', '#40574B', '#123456', '#FFFFFF', '#000000', '#FF0000'];
+	const schemes = evaluate('map(values, color => [material3_scheme(color, false), material3_scheme(color, true)])', seeds);
+	const required = [
+		'primary', 'on-primary', 'primary-container', 'on-primary-container',
+		'secondary', 'on-secondary', 'secondary-container', 'on-secondary-container',
+		'tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container',
+		'error', 'on-error', 'error-container', 'on-error-container',
+		'background', 'on-background', 'surface', 'on-surface',
+		'surface-variant', 'on-surface-variant', 'outline', 'outline-variant',
+		'shadow', 'scrim', 'inverse-surface', 'inverse-on-surface', 'inverse-primary',
+		'surface-dim', 'surface-bright', 'surface-container-lowest',
+		'surface-container-low', 'surface-container', 'surface-container-high',
+		'surface-container-highest', 'surface-tint',
+		'success', 'on-success', 'success-container', 'on-success-container',
+		'warning', 'on-warning', 'warning-container', 'on-warning-container',
+		'info', 'on-info', 'info-container', 'on-info-container'
+	];
+	for (const [light, dark] of schemes) {
+		assert.deepEqual(Object.keys(light).sort(), required.slice().sort());
+		assert.deepEqual(Object.keys(dark).sort(), required.slice().sort());
+		for (const value of [...Object.values(light), ...Object.values(dark)])
+			assert.match(value, /^#[0-9a-f]{6}$/);
+		assert.notEqual(light.primary, dark.primary);
+		assert.notEqual(light.background, dark.background);
+		assert.equal(light.success, schemes[0][0].success);
+		assert.equal(dark.error, schemes[0][1].error);
+	}
+});
+
+test('palette generation normalizes invalid seeds and preserves distinct preset hue families', () => {
+	const results = evaluate('[material3_scheme(values[0], false), material3_scheme(values[1], false)]',
+		['not-a-color', '#6750A4']);
+	assert.deepEqual(results[0], results[1]);
+	const celadon = evaluate('material3_scheme(values[0], false)', ['#40574B']);
+	const material = evaluate('material3_scheme(values[0], false)', ['#6750A4']);
+	assert.notEqual(celadon.primary, material.primary);
+	assert.notEqual(celadon.secondary, celadon.tertiary);
 });
