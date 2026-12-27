@@ -141,12 +141,12 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Diagnostics helper only reads DOM geometry, attributes and computed tokens; regression checks prohibit network, storage, RPC, UCI or destructive action APIs.
 
 ### Gate F — Source integrity, tests and documentation
-- [ ] Every bundled font, icon, image and other third-party asset has a recorded upstream source and redistribution license; no unverified font binary may be included.
+- [x] Bundled fonts, icons, images and third-party asset provenance are recorded in `docs/ASSET-PROVENANCE.md`; the unverified inherited login photo was removed and replaced with a project-created SVG fallback. The remaining upstream-matched icons/images are traced to the Argon Apache-2.0 repository; no font binaries are bundled.
 - [x] Theme typography uses local system fallbacks; Google Sans and TypoGraphica WOFF2 files and their font-face declarations were removed; a regression test prevents their return.
 - [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in CI run #170.
 - [x] Node syntax/tests, shell checks and Ucode compilation/runtime checks passed for OpenWrt 24.10.8 and 25.12.7 in the latest successful source runs.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
-- [ ] Confirm README, development guide, release notes, screenshots policy and package map describe current behavior and identities.
+- [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
 - [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful source workflow.
 
 ### Gate G — Live-browser pre-build visual QA
