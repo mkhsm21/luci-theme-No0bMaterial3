@@ -72,18 +72,17 @@ exit 0
 
     def test_postinst_runs_registration_immediately_only_outside_root_staging(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        newline = chr(10)
         start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
-        end = makefile.index("\\nendef", start)
-        macro = makefile[start:].split("\\n", 1)[1]
-        macro = macro[:macro.index("\\nendef")]
-        script = macro.replace("$", "$")
+        macro = makefile[start:].split(newline, 1)[1].split(newline + "endef", 1)[0]
+        script = macro.replace("$$", "$")
 
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             log = directory / "postinst.log"
             register = directory / "register-theme"
             register.write_text(
-                '#!/bin/sh\\nprintf "theme-registered\\\\n" >> "$POSTINST_LOG"\\n',
+                "#!/bin/sh" + newline + 'echo theme-registered >> "$POSTINST_LOG"' + newline,
                 encoding="utf-8",
             )
             register.chmod(0o755)
@@ -91,16 +90,13 @@ exit 0
                 "/etc/uci-defaults/luci-theme-no0bmaterial3", str(register)
             )
             script = script.replace(
-                "rm -f /tmp/luci-indexcache.*",
-                'printf "index-cache-cleared\\\\n" >> "$POSTINST_LOG"',
+                "rm -f /tmp/luci-indexcache.*", 'echo index-cache-cleared >> "$POSTINST_LOG"'
             )
             script = script.replace(
-                "rm -rf /tmp/luci-modulecache/",
-                'printf "module-cache-cleared\\\\n" >> "$POSTINST_LOG"',
+                "rm -rf /tmp/luci-modulecache/", 'echo module-cache-cleared >> "$POSTINST_LOG"'
             )
             script = script.replace(
-                "/etc/init.d/rpcd reload 2>/dev/null",
-                'printf "rpcd-reloaded\\\\n" >> "$POSTINST_LOG"',
+                "/etc/init.d/rpcd reload 2>/dev/null", 'echo rpcd-reloaded >> "$POSTINST_LOG"'
             )
 
             staging_env = os.environ.copy()
@@ -109,11 +105,8 @@ exit 0
                 "POSTINST_LOG": str(log),
             })
             staged = subprocess.run(
-                ["sh", "-c", script],
-                env=staging_env,
-                capture_output=True,
-                text=True,
-                check=False,
+                ["sh", "-c", script], env=staging_env,
+                capture_output=True, text=True, check=False
             )
             self.assertEqual(staged.returncode, 0, staged.stderr)
             self.assertFalse(log.exists(), "image staging must not change the build host")
@@ -121,18 +114,14 @@ exit 0
             runtime_env = os.environ.copy()
             runtime_env.update({"IPKG_INSTROOT": "", "POSTINST_LOG": str(log)})
             runtime = subprocess.run(
-                ["sh", "-c", script],
-                env=runtime_env,
-                capture_output=True,
-                text=True,
-                check=False,
+                ["sh", "-c", script], env=runtime_env,
+                capture_output=True, text=True, check=False
             )
             self.assertEqual(runtime.returncode, 0, runtime.stderr)
             self.assertEqual(
                 log.read_text(encoding="utf-8").splitlines(),
                 ["theme-registered", "index-cache-cleared", "module-cache-cleared", "rpcd-reloaded"],
             )
-
     def test_registration_defaults_remain_available_for_first_boot_images(self):
         self.assertTrue(DEFAULTS.is_file())
         self.assertTrue(os.access(DEFAULTS, os.X_OK))
