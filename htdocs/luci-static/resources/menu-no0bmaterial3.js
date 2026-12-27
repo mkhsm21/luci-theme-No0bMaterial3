@@ -202,9 +202,50 @@ return baseclass.extend({
 	 */
 	__init__: function () {
 		this.bindSidebarToggle();
+		this.bindNavigationRail();
 		this.fitSidebarHostname();
 		this.patchDynamicListFocus();
 		ui.menu.load().then(L.bind(this.render, this));
+	},
+
+
+	bindNavigationRail: function () {
+		const sidebar = document.querySelector('#mainmenu');
+		const toggle = document.querySelector('.navigation-rail-toggle');
+		if (!sidebar || !toggle || this.navigationRailBound)
+			return;
+
+		this.navigationRailBound = true;
+		var expanded = false;
+		try {
+			expanded = window.localStorage.getItem('no0bmaterial3-navigation-rail') === 'expanded';
+		} catch (e) {
+			// Private browsing or storage restrictions keep the default compact rail.
+		}
+		this.setNavigationRailExpanded(expanded, false);
+		toggle.addEventListener('click', () => {
+			this.setNavigationRailExpanded(!this.navigationRailExpanded);
+		});
+	},
+
+	setNavigationRailExpanded: function (expanded, persist) {
+		const sidebar = document.querySelector('#mainmenu');
+		const toggle = document.querySelector('.navigation-rail-toggle');
+		this.navigationRailExpanded = expanded === true;
+		if (sidebar)
+			sidebar.classList.toggle('navigation-rail--expanded', this.navigationRailExpanded);
+		if (toggle) {
+			toggle.setAttribute('aria-expanded', String(this.navigationRailExpanded));
+			toggle.setAttribute('aria-label', this.navigationRailExpanded ? _('Collapse navigation') : _('Expand navigation'));
+			toggle.setAttribute('title', this.navigationRailExpanded ? _('Collapse navigation') : _('Expand navigation'));
+		}
+		if (persist !== false) {
+			try {
+				window.localStorage.setItem('no0bmaterial3-navigation-rail', this.navigationRailExpanded ? 'expanded' : 'collapsed');
+			} catch (e) {
+				// The current page remains usable even when preferences cannot be saved.
+			}
+		}
 	},
 
 	fitSidebarHostname: function () {
@@ -354,6 +395,10 @@ return baseclass.extend({
 		const button = ev.currentTarget;
 		const submenu = button.nextElementSibling;
 		const expand = button.getAttribute('aria-expanded') !== 'true';
+		// A rail destination with children must reveal the full sidebar before
+		// opening its nested list. The mobile drawer remains unchanged.
+		if (expand && window.matchMedia('(min-width: 769px)').matches)
+			this.setNavigationRailExpanded(true);
 		document.querySelectorAll('#mainmenu .slide-menu.active').forEach(ul => {
 			ul.previousElementSibling.setAttribute('aria-expanded', 'false');
 			ul.previousElementSibling.classList.remove('active');
@@ -426,6 +471,7 @@ return baseclass.extend({
 				submenu.inert = !isActive;
 			}
 
+			var translatedTitle = _(child.title);
 			var menuItem = E('li', { 'class': slideClass || null }, [
 				E(hasChildren ? 'button' : 'a', {
 					'type': hasChildren ? 'button' : null,
@@ -435,8 +481,11 @@ return baseclass.extend({
 					'aria-expanded': hasChildren ? String(isActive) : null,
 					'aria-current': !hasChildren && isActive ? 'page' : null,
 					'class': menuClass,
-					'data-title': child.title.replace(/ /g, "_")
-				}, currentLevel === 1 ? [this.renderMenuIcon(child.name), _(child.title)] : [_(child.title)]),
+					'data-title': child.title.replace(/ /g, "_"),
+					'title': translatedTitle
+				}, currentLevel === 1
+					? [this.renderMenuIcon(child.name), E('span', { 'class': 'nav-label' }, [translatedTitle])]
+					: [E('span', { 'class': 'nav-label' }, [translatedTitle])]),
 				submenu
 			]);
 

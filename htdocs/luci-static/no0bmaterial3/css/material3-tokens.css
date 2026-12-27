@@ -2974,3 +2974,265 @@ table,
     outline-color: Highlight;
   }
 }
+
+
+/* Material 3 Navigation Rail — progressive enhancement of LuCI's single menu tree. */
+:root {
+  --md-sys-component-navigation-rail-width: 5rem;
+  --md-sys-component-navigation-rail-expanded-width: 15rem;
+  --md-sys-component-navigation-rail-item-width: 4rem;
+  --md-sys-component-navigation-rail-item-height: 4.25rem;
+  --md-sys-component-navigation-rail-icon-size: 1.5rem;
+  --md-sys-component-navigation-rail-indicator-width: 3.5rem;
+  --md-sys-component-navigation-rail-indicator-height: 2rem;
+  --md-sys-component-navigation-rail-container-color: var(--md-sys-color-surface-container-low);
+  --md-sys-component-navigation-rail-label-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-navigation-rail-active-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-navigation-rail-indicator-color: var(--md-sys-color-secondary-container);
+}
+
+.navigation-rail-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: var(--md-sys-size-touch-target);
+  block-size: var(--md-sys-size-touch-target);
+  min-inline-size: var(--md-sys-size-touch-target);
+  min-block-size: var(--md-sys-size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navigation-rail-toggle__icon {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: currentColor;
+  -webkit-mask: var(--chevron-down-icon) center / contain no-repeat;
+  mask: var(--chevron-down-icon) center / contain no-repeat;
+  transform: rotate(90deg);
+  transition: transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.navigation-rail--expanded .navigation-rail-toggle__icon {
+  transform: rotate(-90deg);
+}
+
+.navigation-rail-toggle:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .navigation-rail-toggle:hover {
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
+  }
+}
+
+@media (min-width: 769px) {
+  .main-left.navigation-rail {
+    --sidebar-width: var(--md-sys-component-navigation-rail-width);
+    box-sizing: border-box;
+    flex: 0 0 var(--sidebar-width);
+    inline-size: var(--sidebar-width);
+    min-inline-size: var(--sidebar-width);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--md-sys-component-navigation-rail-container-color);
+    transition:
+      inline-size var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard),
+      flex-basis var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded {
+    --sidebar-width: var(--md-sys-component-navigation-rail-expanded-width);
+  }
+
+  .main-left.navigation-rail .sidenav-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--md-sys-spacing-2);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-2);
+  }
+
+  .main-left.navigation-rail .navigation-rail-toggle {
+    order: 0;
+    align-self: flex-end;
+  }
+
+  .main-left.navigation-rail .sidenav-header .brand {
+    order: 1;
+    max-inline-size: 100%;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .sidenav-header .brand {
+    display: none;
+  }
+
+  .main-left.navigation-rail .nav {
+    margin-block-start: var(--md-sys-spacing-2);
+    padding-inline: 0;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--md-sys-spacing-1);
+    box-sizing: border-box;
+    inline-size: var(--md-sys-component-navigation-rail-item-width);
+    min-inline-size: var(--md-sys-component-navigation-rail-item-width);
+    min-block-size: var(--md-sys-component-navigation-rail-item-height);
+    margin: var(--md-sys-spacing-1) auto;
+    padding: var(--md-sys-spacing-2) var(--md-sys-spacing-1);
+    border-radius: var(--md-sys-shape-corner-large);
+    color: var(--md-sys-component-navigation-rail-label-color);
+    background: transparent;
+    font-size: var(--md-sys-typescale-label-small-font-size);
+    font-weight: var(--md-sys-typescale-label-small-font-weight);
+    line-height: var(--md-sys-typescale-label-small-line-height);
+    letter-spacing: var(--md-sys-typescale-label-small-letter-spacing);
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child .menu-icon {
+    position: relative;
+    inset: auto;
+    display: block;
+    flex: 0 0 auto;
+    inline-size: var(--md-sys-component-navigation-rail-icon-size);
+    block-size: var(--md-sys-component-navigation-rail-icon-size);
+    margin: 0;
+    color: currentColor;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child .nav-label {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active {
+    color: var(--md-sys-component-navigation-rail-active-color);
+    background: transparent;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active::before {
+    position: absolute;
+    z-index: 0;
+    inset-block-start: var(--md-sys-spacing-2);
+    inset-inline-start: 50%;
+    inline-size: var(--md-sys-component-navigation-rail-indicator-width);
+    block-size: var(--md-sys-component-navigation-rail-indicator-height);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-component-navigation-rail-indicator-color);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active .menu-icon {
+    z-index: 1;
+    color: var(--md-sys-component-navigation-rail-active-color);
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active .nav-label {
+    color: var(--md-sys-component-navigation-rail-active-color);
+  }
+
+  .main-left.navigation-rail .nav > li > button.menu::after {
+    display: none;
+  }
+
+  .main-left.navigation-rail:not(.navigation-rail--expanded) .nav .slide-menu {
+    display: none !important;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child {
+    flex-direction: row;
+    justify-content: flex-start;
+    inline-size: calc(100% - 1rem);
+    min-inline-size: 0;
+    min-block-size: var(--md-sys-layout-navigation-item-height);
+    margin-inline: var(--md-sys-spacing-2);
+    padding-inline: var(--md-sys-spacing-3);
+    border-radius: var(--md-sys-component-navigation-item-container-shape);
+    font-size: var(--md-sys-typescale-body-medium-font-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    text-align: start;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child .menu-icon {
+    position: absolute;
+    inset-inline-start: .8rem;
+    inset-block-start: 50%;
+    inline-size: var(--md-sys-layout-navigation-item-icon-size);
+    block-size: var(--md-sys-layout-navigation-item-icon-size);
+    margin-block-start: calc(var(--md-sys-layout-navigation-item-icon-size) / -2);
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > :is(a, button):first-child .nav-label {
+    padding-inline-start: 2rem;
+    text-align: start;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav > li > button.menu::after {
+    display: block;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav .slide-menu {
+    display: none;
+  }
+
+  .main-left.navigation-rail.navigation-rail--expanded .nav .slide-menu.active {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-rail-toggle {
+    display: none;
+  }
+
+  .main-left.navigation-rail {
+    --sidebar-width: 15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-left.navigation-rail,
+  .navigation-rail-toggle__icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .navigation-rail-toggle {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active::before {
+    border: 1px solid Highlight;
+    background: Highlight;
+  }
+
+  .main-left.navigation-rail .nav > li > :is(a, button):first-child.active {
+    color: HighlightText;
+  }
+}
