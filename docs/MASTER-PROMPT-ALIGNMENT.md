@@ -30,8 +30,8 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer behavior and navigation tests | Source implementation and automated tests present |
 | Component library | Shared controls, forms, tables, overlays, chips, progress indicators, segmented buttons, FAB and Snackbar styles | Broad source coverage; page-by-page live QA pending |
 | Dashboard / System Overview | `less/pages/dashboard.less`, `less/pages/overview.less`, and the native overview enhancement `no0bmaterial3-overview.js` are present | Source styling/enhancement exists; the Master Prompt requires browser testing of Dashboard and System Overview, so live desktop/mobile acceptance remains pending. The captured package list did not show an optional `luci-mod-dashboard` add-on. |
-| Third-party integration | 59 page-specific LESS adapters plus shared LuCI compatibility styles | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 10 of 16 packages from the recorded device snapshot have no clearly matching dedicated adapter |
-| Modem pages | No clearly matching adapters for recorded `luci-app-3ginfo-lite` or `luci-app-modemdata` in current `less/pages/` inventory | Gap: inspect actual routes/DOM before adding scoped adapters |
+| Third-party integration | 61 page-specific LESS adapters plus shared LuCI compatibility styles; scoped adapters now cover 3ginfo-lite and modemdata | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 7 of 16 recorded installed apps still have no dedicated adapter and 2 have only a probable mapping; all live page QA remains pending |
+| Modem pages | `less/pages/3ginfo-lite.less` and `less/pages/modemdata.less`; adapters are scoped to their menu route families and use semantic tokens | Source adapters and regression tests added; live-browser acceptance and modemdata offline BTS-map behavior remain pending |
 | Accessibility | Automated tests cover parts of keyboard/focus/ARIA behavior; CSS includes reduced-motion and forced-colors rules | Source coverage present; real-browser accessibility acceptance pending |
 | Performance | Vanilla LuCI modules and scoped DOM enhancement; build/check scripts perform syntax and behavior checks | Partial: no current live router CPU/RAM/polling profile is recorded |
 | Offline operation | Local wallpaper option and local assets exist; online wallpaper RPC is optional and configured off by default in shipped UCI defaults | Source design supports offline core use; complete network-disabled runtime test pending |
@@ -93,8 +93,8 @@ its exact upstream version, license text and provenance before packaging.
 ## 7. Known work remaining before package build
 
 1. Complete browser QA of Dashboard and System Overview, as explicitly required by the Master Prompt. Confirm native overview data and layout render correctly; do not invent static values or replace native LuCI behavior.
-2. Inspect missing third-party pages from the device inventory, prioritizing 3ginfo-lite and modemdata.
-3. Confirm every major adapter preserves native page behavior and remains within scoped selectors.
+2. Inspect the remaining third-party pages without dedicated adapters, prioritizing AdGuard Home, Nikki and Internet Detector; confirm the probable Bandix/Crontab route mappings.
+3. Live-check the new 3ginfo-lite and modemdata adapters plus every other major adapter; confirm native page behavior, polling and RPC remain intact.
 4. Complete browser visual QA across the viewport, appearance and density matrix.
 5. Perform browser accessibility checks with keyboard, reduced motion and forced colors.
 6. Capture actual router resource usage and polling behavior under representative dashboard and add-on pages.
