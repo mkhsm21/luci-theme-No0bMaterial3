@@ -103,6 +103,10 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Confirm density modes remain usable at each viewport class.
 
 ### Gate D — Components, native LuCI and third-party compatibility
+- [x] Add source-level route-scoped adapters for the recorded `luci-app-3ginfo-lite` and `luci-app-modemdata` pages; regression coverage is in `tests/modem-adapters.test.js`.
+- [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
+- [ ] Verify modemdata's optional external Leaflet/BTS map fails safely or explains the missing external dependency when the router is offline.
+- [ ] Continue the installed add-on inventory: 7 of 16 apps currently have no dedicated adapter; 2 have probable but unconfirmed mappings.
 - [ ] Inventory shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets.
 - [ ] Confirm native LuCI DOM, event ownership, validation, UCI form behavior and Save & Apply actions are preserved.
 - [ ] Audit every registered `less/pages/*.less` adapter against its intended page/package; verify import order and selector scope.
