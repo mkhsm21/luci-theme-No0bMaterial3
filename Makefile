@@ -54,6 +54,19 @@ define Package/luci-theme-no0bmaterial3/conffiles
 /etc/config/no0bmaterial3
 endef
 
+# Register the theme immediately for runtime opkg/apk installs and upgrades.
+# Image/root staging skips postinst; the uci-defaults script registers it at first boot.
+define Package/luci-theme-no0bmaterial3/postinst
+#!/bin/sh
+[ -n "${IPKG_INSTROOT}" ] || {
+	/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1
+	rm -f /tmp/luci-indexcache.*
+	rm -rf /tmp/luci-modulecache/
+	/etc/init.d/rpcd reload 2>/dev/null
+	exit 0
+}
+endef
+
 include $(TOPDIR)/feeds/luci/luci.mk
 
 # call BuildPackage - OpenWrt buildroot signature
