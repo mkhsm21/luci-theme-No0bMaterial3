@@ -1,0 +1,35 @@
+// out: false
+// Scoped Material 3 mapping for the Internet Detector overview status include.
+// Keep ping checks, host selection and the add-on's 55-second check cadence intact.
+body[data-page^="admin-status-overview"] {
+  --app-id-font-color: var(--md-sys-color-on-surface);
+  --app-id-font-shadow: transparent;
+  --app-id-connected-color: var(--md-sys-color-success-container);
+  --app-id-disconnected-color: var(--md-sys-color-error-container);
+  --app-id-undefined-color: var(--md-sys-color-surface-container-high);
+
+  .id-label-status {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-full);
+    font-weight: 600;
+    line-height: 1.25;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+  }
+
+  .id-connected {
+    border-color: var(--md-sys-color-success) !important;
+    background: var(--md-sys-color-success-container) !important;
+    color: var(--md-sys-color-on-success-container) !important;
+  }
+
+  .id-disconnected {
+    border-color: var(--md-sys-color-error) !important;
+    background: var(--md-sys-color-error-container) !important;
+    color: var(--md-sys-color-on-error-container) !important;
+  }
+}
