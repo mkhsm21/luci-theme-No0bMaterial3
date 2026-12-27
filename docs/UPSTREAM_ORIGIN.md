@@ -27,10 +27,19 @@ copyright and license notices when modifying or distributing the source.
 ## Font asset policy
 
 The theme uses a local system font stack (`Roboto`, `Noto Sans`, and platform
-sans-serif fallbacks) and does not bundle webfont binaries. This avoids an
-unverified redistribution grant for the former TypoGraphica asset and avoids
-relying on a Google Sans binary whose exact upstream build could not be
-established from the repository provenance. No CDN or remote font request is
-required. If a bundled font is proposed in future, include its exact upstream
-version, license text, copyright notice, and redistribution verification
-before adding the binary.
+sans-serif fallbacks) and does not bundle webfont binaries. The former
+TypoGraphica asset was removed because the font foundry states that commercial
+use requires a separate license; the former Google Sans binary was also
+removed because its exact upstream build and matching license notice could not
+be established from repository provenance. The upstream Google Sans project
+publishes its source under the SIL Open Font License, but a project-level
+license statement alone does not identify the provenance of an arbitrary
+binary already in this repository. No CDN or remote font request is required.
+If a bundled font is proposed in future, include its exact upstream version,
+license text, copyright notice, and redistribution verification before adding
+the binary.
+
+License references reviewed on 2026-12-27:
+- TypoGraphica: https://www.sharkshock.net/license.html
+- Google Sans source project: https://github.com/googlefonts/googlesans
+- Google Fonts Google Sans OFL text: https://github.com/google/fonts/tree/main/ofl/googlesans
