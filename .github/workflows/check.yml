@@ -55,5 +55,15 @@ jobs:
       - name: Check templates, scripts, styles, and behavior
         env:
           OPENWRT_RELEASE: ${{ matrix.openwrt_release }}
+          NO0BMATERIAL3_ASSET_OUTPUT: ${{ runner.temp }}/no0bmaterial3-generated-assets
         run: |
           UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE/build/ucode" sh .github/scripts/check_theme.sh
+
+      - name: Upload generated stylesheets for source audit
+        if: always() && matrix.openwrt_release == '24.10.8'
+        uses: actions/upload-artifact@v7
+        with:
+          name: no0bmaterial3-generated-source-assets
+          path: ${{ runner.temp }}/no0bmaterial3-generated-assets/*
+          if-no-files-found: ignore
+          retention-days: 3
