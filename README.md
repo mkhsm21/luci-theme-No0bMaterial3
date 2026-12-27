@@ -19,6 +19,7 @@ Release information: see the [No0bMaterial3 GitHub Releases](https://github.com/
 - Light, dark and system-following appearance.
 - Material 3 Default and Antique Celadon color presets, plus a custom primary color.
 - Seed-derived Material 3 semantic colors for light and dark appearances.
+- Adaptive, Comfortable and Compact interface density settings.
 - Classic and centered login layouts.
 - Adjustable corner radius and glass effects.
 - Local image/video backgrounds and supported online wallpaper sources.

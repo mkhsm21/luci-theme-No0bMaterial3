@@ -72,6 +72,12 @@ Static resources use `/www/luci-static/no0bmaterial3/`.
 
 Ucode modules use the `luci.no0bmaterial3-*` namespace.
 
+The appearance settings include Material 3 Default and Antique Celadon palette
+presets, custom primary colors, and Adaptive/Comfortable/Compact interface density.
+The selected density is exposed on the document root as `data-density`. Adaptive
+density responds to viewport width; coarse-pointer controls retain a comfortable
+touch target.
+
 Keep new runtime interfaces consistent with these identities. Do not
 reintroduce old Argon package, UCI, RPC or static-resource identifiers.
 
