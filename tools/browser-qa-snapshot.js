@@ -75,7 +75,6 @@
         labels.some(label => label.textContent.trim()) ||
         (element.getAttribute('title') || '').trim() ||
         (element.getAttribute('alt') || '').trim() ||
-        (element.value || '').trim() ||
         text.trim()
       );
     })
