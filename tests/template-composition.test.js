@@ -292,7 +292,7 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(image, /aria-label="No0bWRT"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
-		assert.match(image, /img\/background-default.webp/);
+		assert.match(image, /img\/background-default.svg/);
 		assert.doesNotMatch(image, /<video/);
 		assert.match(image, /--dark-primary: #[0-9a-f]{6}/i);
 		assert.match(renderer.render('sysauth', { fuser: 'root' }).html, /Invalid username and\/or password/);
