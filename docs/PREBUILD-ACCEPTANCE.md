@@ -92,7 +92,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 
 ### Gate A — Requirements and architecture traceability
 - [x] Reconcile the current Master Prompt and current project decisions against source; canonical No0bMaterial3 identity and the native LuCI scope are recorded in `docs/MASTER-PROMPT-ALIGNMENT.md`.
-- [x] Source audit confirmed the package ID, theme/static namespace, UCI configuration, RPC/ACL and menu registrations use the No0bMaterial3 identity; older Argon compatibility markers are documented as provenance, not package dependencies.
+- [x] Source audit confirmed the package ID, theme/static namespace, UCI configuration, RPC/ACL and menu registrations use the No0bMaterial3 identity; a custom package postinst immediately runs the idempotent theme registration on runtime installs/upgrades, while the same executable `uci-defaults` script is retained for first-boot image installs. Neither path changes `luci.main.mediaurlbase`.
 - [x] Changes in this audit branch are scoped to theme LESS/CSS, tests, CI and documentation; no router, modem, firewall, network or firmware configuration was modified.
 - [x] New third-party adapters are route-scoped, documented and independently removable; add-on JavaScript/RPC/service behavior is not replaced.
 
@@ -148,7 +148,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Latest PR-head source CI run #197 (`52148021255`, commit `62d0689a05e6dad6d477531360d030d3054d57f5`) passed both OpenWrt 24.10.8 and 25.12.7 source/runtime jobs; package-build was skipped by design.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
-- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful PR-head source workflow (#197).
+- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper, responsive breakpoint, login fallback and registration postinst regressions passed in the latest successful source workflow (#200); package build remained skipped.
 
 ### Gate G — Live-browser visual QA (requires a staged candidate; not yet executable on the r11 router)
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
