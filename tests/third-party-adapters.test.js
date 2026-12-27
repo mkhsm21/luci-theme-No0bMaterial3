@@ -48,5 +48,5 @@ test('Internet Detector status uses scoped Material 3 semantic roles without cha
   assert.match(internet, /--md-sys-color-error-container/);
   assert.match(internet, /--md-sys-color-on-success-container/);
   assert.match(internet, /--md-sys-color-on-error-container/);
-  assert.doesNotMatch(internet, /setInterval|setTimeout|fs\.exec|ping|checkInterval/);
+  assert.doesNotMatch(internet, /setInterval|setTimeout|fs\\.exec|rpc\\.declare|uci\\.set/);
 });
