@@ -7,7 +7,7 @@ on:
   workflow_call:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   package-build:
@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
@@ -62,59 +63,6 @@ jobs:
           NO0BMATERIAL3_ASSET_OUTPUT: ${{ runner.temp }}/no0bmaterial3-generated-assets
         run: |
           UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE/build/ucode" sh .github/scripts/check_theme.sh
-
-      - name: Sync generated stylesheets when source output drifts
-        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && matrix.openwrt_release == '24.10.8' && steps.source_check.outcome == 'failure'
-        shell: bash
-        run: |
-          set -euo pipefail
-          branch="$GITHUB_HEAD_REF"
-          destination="htdocs/luci-static/no0bmaterial3"
-          assets=(
-            "$destination/css/base.css"
-            "$destination/css/admin.css"
-            "$destination/css/cascade.css"
-            "$destination/css/material3-tokens.css"
-            "$destination/js-version"
-          )
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Another matrix run or a human commit can advance the PR branch while
-          # this job is checking it. Fetch the newest source and regenerate on
-          # top of that exact head before attempting to push.
-          for attempt in 1 2 3; do
-            git fetch origin "$branch"
-            git reset --hard FETCH_HEAD
-
-            generated="$RUNNER_TEMP/no0bmaterial3-generated-assets-sync-$attempt"
-            rm -rf "$generated"
-            sh tools/build-theme-assets.sh "$generated"
-
-            for asset in css/base.css css/admin.css css/cascade.css css/material3-tokens.css js-version; do
-              install -D -m 0644 "$generated/$asset" "$destination/$asset"
-            done
-
-            if git diff --quiet -- "${assets[@]}"; then
-              echo "Generated assets already match the latest PR source."
-              exit 0
-            fi
-
-            git add "${assets[@]}"
-            git commit -m "build: synchronize generated theme assets"
-
-            if git push origin "HEAD:refs/heads/$branch"; then
-              echo "Generated assets synchronized successfully."
-              exit 0
-            fi
-
-            echo "PR branch advanced during sync attempt $attempt; retrying from latest head."
-            sleep 2
-          done
-
-          echo "Unable to synchronize generated assets after three attempts." >&2
-          exit 1
 
       - name: Upload generated stylesheets for source audit
         if: always() && matrix.openwrt_release == '24.10.8'
