@@ -39,8 +39,8 @@ test('No0bWRT wordmark uses live palette tokens on the application sidebar and d
 			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--dark-link-color\);/);
 		}
 		const application = renderer.render('application', {}).html;
-		assert.match(application, /class="no0bmaterial3-sidebar-brand"/);
-		assert.match(application, /class="no0bmaterial3-header-brand"/);
+		assert.match(application, /class="brand no0bmaterial3-sidebar-brand"/);
+		assert.match(application, /class="brand no0bmaterial3-header-brand"/);
 		const custom = renderer.render('sysauth', { branding: { logo: 'custom.png' } }).html;
 		assert.match(custom, /branding\/custom\.png/);
 		assert.doesNotMatch(custom, /class="no0bmaterial3-login-brand"/);
