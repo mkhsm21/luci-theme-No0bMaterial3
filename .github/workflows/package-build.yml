@@ -264,7 +264,7 @@ jobs:
           text = path.read_text(encoding="utf-8")
           if "uci set luci.themes.No0bMaterial3='/luci-static/no0bmaterial3'" not in text:
               raise SystemExit("::error::APK UCI defaults does not register No0bMaterial3.")
-          if re.search(r"(?m)^\\s*uci\\s+(?:set|delete|add|batch)\\b.*luci\\.main\\.mediaurlbase", text):
+          if re.search(r"(?m)^\s*uci\s+(?:set|delete|add|batch)\b.*luci\.main\.mediaurlbase", text):
               raise SystemExit("::error::APK UCI defaults changes the active LuCI theme.")
           print("Verified APK UCI defaults path, executable mode and active-theme preservation.")
           PY
@@ -296,7 +296,7 @@ jobs:
 
           if "uci set luci.themes.No0bMaterial3='/luci-static/no0bmaterial3'" not in registration:
               raise SystemExit("::error::IPK UCI defaults does not register No0bMaterial3.")
-          if re.search(r"(?m)^\\s*uci\\s+(?:set|delete|add|batch)\\b.*luci\\.main\\.mediaurlbase", registration):
+          if re.search(r"(?m)^\s*uci\s+(?:set|delete|add|batch)\b.*luci\.main\.mediaurlbase", registration):
               raise SystemExit("::error::IPK UCI defaults changes the active LuCI theme.")
 
           with tarfile.open(fileobj=io.BytesIO(control_bytes), mode="r:*") as control:
