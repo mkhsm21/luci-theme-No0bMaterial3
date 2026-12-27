@@ -72,3 +72,22 @@ test('token stylesheet is included in build, checks and the shared LuCI head', (
   assert.match(check, /css\/material3-tokens\.css/);
   assert.match(head, /css\/material3-tokens\.css/);
 });
+
+
+test('Material 3 typography utilities are applied to LuCI headings, forms, tables and technical data', () => {
+  for (const role of [
+    'display-large', 'display-medium', 'display-small',
+    'headline-large', 'headline-medium', 'headline-small',
+    'title-large', 'title-medium', 'title-small',
+    'body-large', 'body-medium', 'body-small',
+    'label-large', 'label-medium', 'label-small'
+  ])
+    assert.match(source, new RegExp('\\.m3-type-' + role + '\\s*\\{'));
+  for (const selector of [
+    'h1, .h1', 'h2, .h2', 'h3, .h3', 'h4, .h4', 'h5, .h5', 'h6, .h6',
+    'button', 'input:not', 'table', 'pre', '.cbi-value-description'
+  ])
+    assert.ok(source.includes(selector), selector);
+  assert.match(source, /font-variant-numeric:\s*tabular-nums/);
+  assert.match(packaged, /Material 3 typography application/);
+});
