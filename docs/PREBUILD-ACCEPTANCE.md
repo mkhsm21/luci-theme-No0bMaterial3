@@ -100,6 +100,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Check that component styles do not bypass semantic tokens with arbitrary hard-coded palette values without a documented exception.
 
 ### Gate C — Shell and responsive behavior
+- [x] CSS/JavaScript navigation breakpoint parity is pinned at mobile `max-width: 768px` and desktop `min-width: 769px`; regression coverage is in `tests/responsive-breakpoints.test.js`.
 - [ ] Audit desktop sidebar/topbar, tablet navigation rail and mobile drawer/bottom navigation as one navigation contract.
 - [ ] Check breakpoint agreement between CSS and JavaScript and ensure there is no uncovered fractional-width gap.
 - [ ] Check safe-area insets, sticky regions, content min-width, long labels, scrolling and accidental document-level horizontal overflow.
