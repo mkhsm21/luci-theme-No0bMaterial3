@@ -31,7 +31,7 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 | `luci-app-3ginfo-lite` | `1.0.78` | `less/pages/3ginfo-lite.less`; scoped to `admin/modem/3ginfo-lite/*`, covers native two-column status tables, signal badges and `.cbi-progressbar` widgets | Dedicated source adapter present; live browser QA pending |
 | `luci-app-adguardhome` | `2.0.0.3-r1` | `less/pages/adguardhome.less`; scoped to `admin/services/adguardhome`, maps Running/Not running status output to semantic success/error containers | Dedicated source adapter present; live browser QA pending |
 | `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix-plus.less`; scoped to `admin/network/bandix_plus`, bridges the add-on's `theme-light`/`theme-dark` variables to active Material 3 tokens | Dedicated source adapter present; live browser QA pending |
-| `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab.less` and `crontabhelper.less` exist | Possible mapping; confirm exact page coverage |
+| `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab-wizard.less`; scoped to `admin/system/crontab/wizard`, styles native five-field cron builder, multiselects, preview, command and actions | Dedicated source adapter present; live browser QA pending |
 | `luci-app-diskman` | `0.2.13-r4` | `less/pages/diskman.less` | Dedicated adapter present; live QA pending |
 | `luci-app-internet-detector` | `1.7.0-r1` | `less/pages/internet-detector.less`; scoped to the Overview status include `.id-connected`/`.id-disconnected`, maps status colors to semantic success/error roles | Dedicated source adapter present; live browser QA pending |
 | `luci-app-modemdata` | `1.0.32` | `less/pages/modemdata.less`; scoped to `admin/modem/modemdata/*`, maps connection/signal states, interface cards, diagnostics output and modal surfaces to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
@@ -63,7 +63,7 @@ Their presence is not evidence that those packages are installed on this router 
 
 1. **3ginfo-lite, modemdata, AdGuard Home, Nikki and Internet Detector:** live-check each adapter separately. These pages use different DOM and styling contracts; do not assume one adapter covers another.
 2. **AdGuard Home and Nikki:** live-check the new route-scoped status/editor adapters, especially service-state refresh, tab behavior and log/editor usability.
-3. **Remote Pro:** capture exact installed route and rendered DOM because its public repository exposes no view/CSS source. **Crontab Wizard:** confirm whether existing Crontab adapters match the installed page route/DOM. RAMFree has no UI to theme.
+3. **Remote Pro:** capture exact installed route and rendered DOM because its public repository exposes no view/CSS source. RAMFree has no rendered UI to theme.
 4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
 
 ## Modem add-on source audit
@@ -101,6 +101,15 @@ Automated coverage is included in `tests/third-party-adapters.test.js`.
 - **Bandix Plus:** upstream menu routes to `admin/network/bandix_plus/index` and `settings`. Its view injects layout CSS, loads an external status stylesheet and derives a `theme-light`/`theme-dark` class from a theme detector that does not recognize the No0bMaterial3 root mode attribute. The new `less/pages/bandix-plus.less` overrides the add-on's `--bplus-*` semantic variables for both classes using live Material 3 tokens, with route-scoped layouts for its existing cards, panels, tables and modal components. Polling, charts, data APIs and preference storage remain add-on-owned.
 
 Automated assertions for these adapters are in `tests/remaining-addons.test.js`.
+
+
+## Crontab Wizard source audit
+
+The upstream package menu registers `admin/system/crontab/wizard` with view `system/crontab_wizard`. The upstream README explicitly states that its layout is intended for `luci-theme-bootstrap`. The source builds five multi-select fields (minute/hour/day/month/weekday), a cron preview, command field, human-readable description, generated expression and Add/Reset actions. It injects its own CSS using `:root[data-darkmode="true"]`, including hard-coded light/dark multiselect and badge colors.
+
+The new `less/pages/crontab-wizard.less` is scoped to the wizard route, bridges the add-on's custom variables to active Material 3 tokens, styles each cron-field header with semantic container roles, and keeps multiselects, preview and action buttons responsive. It does not alter the add-on's cron generation, preview state, file read/write or Add action.
+
+Automated coverage is in `tests/crontab-wizard.test.js`. The router snapshot's installed package version is older than the current upstream source; live validation must confirm the exact route and DOM on the installed build.
 
 ## Evidence limitations
 
