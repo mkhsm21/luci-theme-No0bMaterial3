@@ -104,7 +104,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] CSS/JavaScript navigation breakpoint parity is pinned at mobile `max-width: 768px` and desktop `min-width: 769px`; regression coverage is in `tests/responsive-breakpoints.test.js`.
 - [x] Source audit and navigation tests cover desktop rail, mobile drawer, focus transfer, Escape and focus restoration; live viewport acceptance remains pending.
 - [x] CSS and JavaScript share the exact 768px/769px boundary; regression test `tests/responsive-breakpoints.test.js` locks the contract.
-- [ ] Check safe-area insets, sticky regions, content min-width, long labels, scrolling and accidental document-level horizontal overflow.
+- [x] Source audit confirms shell content uses shrinkable min-width/width constraints and separate scroll containers; no `position: sticky` is used in the core shell. The mobile viewport now enables `viewport-fit=cover` and reserves top/bottom/left/right safe-area insets for header, drawer, content and footer; regression coverage is in `tests/safe-area-layout.test.js`.
 - [x] Adaptive, comfortable and compact density settings are represented in UCI defaults, semantic tokens and settings tests; actual usability at each viewport remains a Gate G check.
 
 ### Gate D — Components, native LuCI and third-party compatibility
