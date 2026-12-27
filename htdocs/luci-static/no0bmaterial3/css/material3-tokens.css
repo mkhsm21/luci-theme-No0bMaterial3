@@ -235,7 +235,7 @@
   --md-sys-state-disabled-content-opacity: 0.38;
   --md-sys-state-disabled-container-opacity: 0.12;
 
-  /* Density options are contracts for the later Adaptive Density integration. */
+  /* Density scales are consumed by layout and control component dimensions. */
   --md-sys-density-compact-scale: 0.875;
   --md-sys-density-comfortable-scale: 1;
   --md-sys-density-spacious-scale: 1.125;
@@ -830,6 +830,99 @@ input:where([type="button"], [type="submit"], [type="reset"]) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Material 3 component shape, density and layout contracts
+ * ---------------------------------------------------------------------- */
+:root {
+  /* Component roles resolve through the existing radius_scale preference. */
+  --radius-pill: calc(999px * var(--radius-scale, 1));
+  --md-sys-component-button-container-shape: var(--radius-pill);
+  --md-sys-component-input-container-shape: var(--radius-small);
+  --md-sys-component-menu-container-shape: var(--radius-menu);
+  --md-sys-component-card-container-shape: var(--radius-card);
+  --md-sys-component-dialog-container-shape: var(--radius-dialog);
+  --md-sys-component-chip-container-shape: var(--radius-small);
+
+  --md-sys-component-card-container-elevation: var(--md-sys-elevation-level1);
+  --md-sys-component-menu-container-elevation: var(--md-sys-elevation-level2);
+  --md-sys-component-dialog-container-elevation: var(--md-sys-elevation-level3);
+
+  --md-sys-layout-table-cell-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-layout-table-cell-inset-block: var(--md-sys-spacing-3);
+  --md-sys-layout-list-item-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-layout-list-item-inset-block: var(--md-sys-spacing-3);
+}
+
+/* Buttons use the Material 3 full shape while respecting radius_scale. */
+.btn:not(.cbi-dropdown),
+.cbi-button:not(.cbi-dropdown),
+button:not(.cbi-dropdown),
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  min-height: var(--md-sys-size-control-height);
+  height: auto;
+  padding-block: calc(0.5rem * var(--md-sys-density-scale));
+  border-radius: var(--md-sys-component-button-container-shape);
+  transition:
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+/* Text fields and single-select controls use the compact extra-small shape. */
+input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+select:not([multiple]),
+textarea,
+.cbi-dropdown:not([multiple]) {
+  min-height: var(--md-sys-size-control-height);
+  height: auto;
+  padding-block: calc(0.5rem * var(--md-sys-density-scale));
+  border-radius: var(--md-sys-component-input-container-shape);
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* Menus, dialog surfaces and compact chips each use a semantic shape role. */
+.cbi-dropdown[open] > ul.dropdown,
+.dropdown-menu,
+.dropdown-menu > li,
+.cbi-dropdown > ul.dropdown {
+  border-radius: var(--md-sys-component-menu-container-shape);
+}
+.modal {
+  border-radius: var(--md-sys-component-dialog-container-shape);
+  box-shadow: var(--md-sys-component-dialog-container-elevation);
+}
+.label,
+.badge,
+.cbi-badge {
+  border-radius: var(--md-sys-component-chip-container-shape);
+}
+
+/* Table density is consistent across native tables and legacy CBI tables. */
+table :where(th, td),
+.table :where(.th, .td),
+.cbi-section-table-cell {
+  padding-block: var(--md-sys-layout-table-cell-inset-block);
+  padding-inline: var(--md-sys-layout-table-cell-inset-inline);
+}
+
+/* Coarse pointers keep comfortable hit targets regardless of content density. */
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  button,
+  input:where([type="button"], [type="submit"], [type="reset"]),
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+  select,
+  .cbi-dropdown {
+    min-height: var(--md-sys-size-touch-target);
   }
 }
 

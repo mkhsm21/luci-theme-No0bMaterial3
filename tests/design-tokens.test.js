@@ -111,3 +111,24 @@ test('Material 3 motion and state-layer utilities honor reduced motion and acces
   assert.match(source, /forced-colors:\s*active/);
   assert.match(source, /outline:\s*2px solid Highlight/);
 });
+
+
+test('Material 3 component roles apply shape and density to controls, menus, dialogs and tables', () => {
+  for (const token of [
+    '--md-sys-component-button-container-shape',
+    '--md-sys-component-input-container-shape',
+    '--md-sys-component-menu-container-shape',
+    '--md-sys-component-card-container-shape',
+    '--md-sys-component-dialog-container-shape',
+    '--md-sys-component-chip-container-shape',
+    '--md-sys-layout-table-cell-inset-inline',
+    '--md-sys-layout-table-cell-inset-block'
+  ])
+    assert.match(source, new RegExp(token + '\\s*:'));
+  assert.match(source, /\\.btn:not\\(\\.cbi-dropdown\\)/);
+  assert.match(source, /select:not\\(\\[multiple\\]\\)/);
+  assert.match(source, /\\.cbi-dropdown\\[open\\] > ul\\.dropdown/);
+  assert.match(source, /\\.modal\\s*\\{/);
+  assert.match(source, /table :where\\(th, td\\)/);
+  assert.match(source, /@media \\(pointer: coarse\\)/);
+});
