@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="No0bMaterial3 abstract celadon background">
+  <defs>
+    <linearGradient id="base" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#142d2b"/>
+      <stop offset=".48" stop-color="#29443e"/>
+      <stop offset="1" stop-color="#718b7c"/>
+    </linearGradient>
+    <radialGradient id="glow-a" cx=".77" cy=".18" r=".68">
+      <stop offset="0" stop-color="#b9d1bd" stop-opacity=".68"/>
+      <stop offset=".48" stop-color="#92b29e" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#92b29e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-b" cx=".14" cy=".86" r=".7">
+      <stop offset="0" stop-color="#6c9b8b" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#6c9b8b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0ece0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#d0e1d3" stop-opacity=".015"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <rect width="1920" height="1080" fill="url(#glow-a)"/>
+  <rect width="1920" height="1080" fill="url(#glow-b)"/>
+  <g filter="url(#blur)" opacity=".72">
+    <circle cx="1480" cy="250" r="320" fill="#9fc3a9"/>
+    <circle cx="280" cy="950" r="340" fill="#477a70"/>
+    <circle cx="1110" cy="910" r="260" fill="#315d55"/>
+  </g>
+  <path d="M-120 760 C280 510 520 550 850 720 S1450 1040 2040 620 L2040 1180 L-120 1180 Z" fill="url(#ribbon)"/>
+  <path d="M-80 900 C300 680 650 700 980 850 S1580 1090 1990 820" fill="none" stroke="#d9e9dc" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M-60 960 C320 740 690 770 1030 910 S1600 1140 2020 900" fill="none" stroke="#d9e9dc" stroke-opacity=".08" stroke-width="2"/>
+</svg>
