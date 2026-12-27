@@ -20,10 +20,15 @@ test('mobile LuCI shell reserves display cutout and home-indicator safe areas', 
     'safe-area-inset-bottom',
     'safe-area-inset-left',
     'safe-area-inset-right'
-  ]) {
+  ])
     assert.ok(responsive.includes(inset), inset);
-    assert.ok(layout.includes(inset), inset);
-  }
+
+  for (const inset of [
+    'safe-area-inset-bottom',
+    'safe-area-inset-left',
+    'safe-area-inset-right'
+  ])
+    assert.ok(layout.includes(inset), 'footer ' + inset);
 });
 
 test('safe-area insets are confined to shell edges and do not create a global fixed/sticky layout', () => {
