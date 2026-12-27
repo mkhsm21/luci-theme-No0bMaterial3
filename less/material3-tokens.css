@@ -1067,3 +1067,111 @@ input[type="checkbox"] {
   background-color: var(--md-sys-color-primary);
 }
 
+/* Selection controls — native semantics, M3 roles and predictable hit areas. */
+:root {
+  --md-sys-component-checkbox-size: 1.125rem;
+  --md-sys-component-radio-size: 1.125rem;
+  --md-sys-component-switch-track-width: 3.25rem;
+  --md-sys-component-switch-track-height: 2rem;
+  --md-sys-component-switch-thumb-size: 1rem;
+  --md-sys-component-switch-thumb-selected-size: 1.5rem;
+  --md-sys-component-switch-shape: var(--md-sys-shape-corner-full);
+}
+
+input:is([type="checkbox"], [type="radio"]):not([role="switch"]) {
+  accent-color: var(--md-sys-color-primary);
+  width: var(--md-sys-component-checkbox-size);
+  height: var(--md-sys-component-checkbox-size);
+  min-width: var(--md-sys-component-checkbox-size);
+  min-height: var(--md-sys-component-checkbox-size);
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type="radio"]:not([role="switch"]) {
+  width: var(--md-sys-component-radio-size);
+  height: var(--md-sys-component-radio-size);
+  min-width: var(--md-sys-component-radio-size);
+  min-height: var(--md-sys-component-radio-size);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+input:is([type="checkbox"], [type="radio"]):not([role="switch"]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+input:is([type="checkbox"], [type="radio"]):disabled {
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+/* Explicit ARIA switch controls receive the M3 track/thumb geometry.
+ * Other checkboxes retain the native checkbox affordance and semantics. */
+input[type="checkbox"][role="switch"] {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--md-sys-component-switch-track-width);
+  min-width: var(--md-sys-component-switch-track-width);
+  height: var(--md-sys-component-switch-track-height);
+  min-height: var(--md-sys-component-switch-track-height);
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-component-switch-shape);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+input[type="checkbox"][role="switch"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .375rem;
+  width: var(--md-sys-component-switch-thumb-size);
+  height: var(--md-sys-component-switch-thumb-size);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-on-surface-variant);
+  transform: translateY(-50%);
+  transition:
+    inset-inline-start var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+    width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+input[type="checkbox"][role="switch"]:checked {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
+}
+input[type="checkbox"][role="switch"]:checked::after {
+  inset-inline-start: calc(100% - .375rem - var(--md-sys-component-switch-thumb-selected-size));
+  width: var(--md-sys-component-switch-thumb-selected-size);
+  height: var(--md-sys-component-switch-thumb-selected-size);
+  background: var(--md-sys-color-on-primary);
+}
+input[type="checkbox"][role="switch"]:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+input[type="checkbox"][role="switch"]:disabled {
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"][role="switch"] {
+    border-color: ButtonText;
+  }
+  input[type="checkbox"][role="switch"]:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  input[type="checkbox"][role="switch"]::after {
+    background: ButtonText;
+  }
+  input[type="checkbox"][role="switch"]:checked::after {
+    background: HighlightText;
+  }
+}
+

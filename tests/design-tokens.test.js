@@ -164,3 +164,21 @@ test('native selection controls and feedback components use semantic status role
   assert.ok(source.includes('.label:is(.danger, .error, .negative)'));
   assert.ok(source.includes('.label:is(.notice, .info)'));
 });
+
+
+test('selection controls expose native checkbox/radio tokens and an accessible ARIA switch contract', () => {
+  for (const declaration of [
+    '--md-sys-component-checkbox-size: 1.125rem',
+    '--md-sys-component-radio-size: 1.125rem',
+    '--md-sys-component-switch-track-width: 3.25rem',
+    '--md-sys-component-switch-track-height: 2rem',
+    '--md-sys-component-switch-shape: var(--md-sys-shape-corner-full)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  assert.ok(source.includes('input[type="checkbox"][role="switch"]'));
+  assert.ok(source.includes('input[type="checkbox"][role="switch"]:checked'));
+  assert.ok(source.includes('input[type="checkbox"][role="switch"]:focus-visible'));
+  assert.ok(source.includes('input[type="checkbox"][role="switch"]:disabled'));
+  assert.ok(source.includes('appearance: none'));
+  assert.ok(source.includes('@media (forced-colors: active)'));
+});
