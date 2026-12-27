@@ -235,6 +235,18 @@ return view.extend({
 			return primary ? (primary === '#40574b' ? 'antique-celadon' : 'custom') : 'material';
 		};
 
+		o = s.option(form.ListValue, 'density', _('Interface density'),
+			_('Adjust spacing for information density and available viewport space.'));
+		o.value('adaptive', _('Adaptive'));
+		o.value('comfortable', _('Comfortable'));
+		o.value('compact', _('Compact'));
+		o.default = 'adaptive';
+		o.rmempty = false;
+		o.cfgvalue = function(section_id) {
+			var density = uci.get('no0bmaterial3', section_id, 'density');
+			return ['adaptive', 'comfortable', 'compact'].includes(density) ? density : 'adaptive';
+		};
+
 		o = s.option(ColorValue, 'primary', _('Primary color'),
 			_('A HEX color used as the custom primary color.'));
 		o.default = '#6750A4';

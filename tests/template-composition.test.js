@@ -366,3 +366,20 @@ test('automatic palette and shared glass are emitted on application and anonymou
 		}
 	} finally { renderer.close(); }
 });
+
+
+test('density preference is serialized onto the shared HTML root for login and admin pages', () => {
+	const renderer = createRenderer(templates);
+	try {
+		for (const entry of ['application', 'sysauth']) {
+			for (const [setting, expected] of [
+				['adaptive', 'adaptive'], ['comfortable', 'comfortable'], ['compact', 'compact'],
+				['invalid', 'adaptive'], [undefined, 'adaptive']
+			]) {
+				const settings = setting === undefined ? {} : { density: setting };
+				const { html } = renderer.render(entry, { settings });
+				assert.match(html, new RegExp('data-density="' + expected + '"'));
+			}
+		}
+	} finally { renderer.close(); }
+});

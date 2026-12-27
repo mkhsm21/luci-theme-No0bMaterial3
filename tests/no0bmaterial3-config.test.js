@@ -368,3 +368,20 @@ test('palette selector offers Material 3, Antique Celadon and custom colors whil
 	await fresh.render();
 	assert.equal(fresh.button('palette').cfgvalue('global'), 'material');
 });
+
+
+test('interface density exposes adaptive, comfortable and compact modes with an adaptive fallback', async () => {
+	const state = fixture({ settings: {} });
+	await state.render();
+	const option = state.button('density');
+	assert.deepEqual(option.keylist, ['adaptive', 'comfortable', 'compact']);
+	assert.equal(option.default, 'adaptive');
+	assert.equal(option.rmempty, false);
+	assert.equal(option.cfgvalue('global'), 'adaptive');
+	state.settings.density = 'compact';
+	assert.equal(option.cfgvalue('global'), 'compact');
+	state.settings.density = 'comfortable';
+	assert.equal(option.cfgvalue('global'), 'comfortable');
+	state.settings.density = 'invalid';
+	assert.equal(option.cfgvalue('global'), 'adaptive');
+});

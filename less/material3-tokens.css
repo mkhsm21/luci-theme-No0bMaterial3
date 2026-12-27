@@ -179,10 +179,15 @@
   --md-sys-spacing-12: 3rem;
   --md-sys-spacing-16: 4rem;
 
-  --md-sys-layout-page-inset: var(--md-sys-spacing-5);
-  --md-sys-layout-section-gap: var(--md-sys-spacing-4);
-  --md-sys-layout-card-inset: var(--md-sys-spacing-4);
-  --md-sys-layout-control-gap: var(--md-sys-spacing-2);
+  --md-sys-density-scale: 1;
+  --md-sys-layout-page-inset: calc(var(--md-sys-spacing-5) * var(--md-sys-density-scale));
+  --md-sys-layout-section-gap: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-card-inset: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-control-gap: calc(var(--md-sys-spacing-2) * var(--md-sys-density-scale));
+  --md-sys-layout-field-gap: calc(var(--md-sys-spacing-4) * var(--md-sys-density-scale));
+  --md-sys-layout-action-gap: calc(var(--md-sys-spacing-3) * var(--md-sys-density-scale));
+  --md-sys-size-control-height: calc(2.5rem * var(--md-sys-density-scale));
+  --md-sys-size-touch-target: 2.75rem;
 
   /* Material 3 shape scale. Existing radius settings remain the compatibility API. */
   --md-sys-shape-corner-none: 0;
@@ -703,10 +708,49 @@ input.cbi-input-number,
 
   /* Legacy spacing properties now resolve through the shared 4px scale. */
   --page-gutter: var(--md-sys-layout-page-inset);
-  --section-inset: var(--md-sys-layout-page-inset);
+  --section-inset: var(--md-sys-layout-card-inset);
   --section-gap: var(--md-sys-layout-section-gap);
-  --field-gap: var(--md-sys-spacing-4);
+  --field-gap: var(--md-sys-layout-field-gap);
   --control-gap: var(--md-sys-layout-control-gap);
-  --action-gap: var(--md-sys-spacing-3);
+  --action-gap: var(--md-sys-layout-action-gap);
+}
+
+/* Adaptive density — the user preference remains separate from breakpoints. */
+:root[data-density="compact"] {
+  --md-sys-density-scale: var(--md-sys-density-compact-scale);
+}
+:root[data-density="comfortable"] {
+  --md-sys-density-scale: var(--md-sys-density-comfortable-scale);
+}
+:root[data-density="adaptive"] {
+  --md-sys-density-scale: var(--md-sys-density-comfortable-scale);
+}
+@media (max-width: 60rem) {
+  :root[data-density="adaptive"] {
+    --md-sys-density-scale: 0.9375;
+  }
+}
+@media (min-width: 100rem) {
+  :root[data-density="adaptive"] {
+    --md-sys-density-scale: var(--md-sys-density-spacious-scale);
+  }
+}
+/* Keep touch controls comfortable even when content spacing becomes compact. */
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  input:where([type="button"], [type="submit"], [type="reset"]),
+  select,
+  .cbi-dropdown {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+/* Only native LuCI action controls are density-scaled; toolbar icon buttons
+ * and custom application controls retain their own carefully-sized geometry. */
+.btn,
+.cbi-button,
+input:where([type="button"], [type="submit"], [type="reset"]) {
+  height: var(--md-sys-size-control-height);
+  min-height: var(--md-sys-size-control-height);
 }
 

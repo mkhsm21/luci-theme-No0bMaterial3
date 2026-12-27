@@ -40,6 +40,7 @@
 	let radius_scale = '1';
 	let primary = default_primary;
 	let color_palette = 'material';
+	let density = 'adaptive';
 	let dark_primary = '#A1A58A';
 	let blur_radius = '10';
 	let blur_radius_dark = '10';
@@ -74,6 +75,9 @@
 		const scale = cfg.get_first('no0bmaterial3', 'global', 'radius_scale');
 		if (index(['0', '0.5', '1', '1.5', '2'], scale) >= 0)
 			radius_scale = scale;
+		const configured_density = cfg.get_first('no0bmaterial3', 'global', 'density');
+		if (index(['adaptive', 'comfortable', 'compact'], configured_density) >= 0)
+			density = configured_density;
 	}
 	const dark_modes = appearance_modes(dark_settings);
 	const palette = dark_palette(dark_modes.color == 'custom' ? dark_primary : primary, dark_modes.color == 'custom');
@@ -88,7 +92,7 @@
 
 -%}
 <!DOCTYPE html>
-<html lang="{{ dispatcher.lang }}" data-argon-mode="{{ mode }}" data-color-palette="{{ color_palette }}">
+<html lang="{{ dispatcher.lang }}" data-argon-mode="{{ mode }}" data-color-palette="{{ color_palette }}" data-density="{{ density }}">
 
 <head>
 	{% if (!is_login): %}

@@ -95,4 +95,9 @@ test('Material 3 typography utilities are applied to LuCI headings, forms, table
   assert.match(source, /--text-on-accent:\s*var\(--md-sys-color-on-primary\)/);
   assert.match(source, /--section-shadow:\s*var\(--md-sys-elevation-level1\)/);
   assert.match(source, /--page-gutter:\s*var\(--md-sys-layout-page-inset\)/);
+  assert.match(source, /:root\[data-density="compact"\]/);
+  assert.match(source, /:root\[data-density="comfortable"\]/);
+  assert.match(source, /:root\[data-density="adaptive"\]/);
+  assert.match(source, /--md-sys-density-scale:\s*0.9375/);
+  assert.match(source, /--md-sys-size-touch-target:\s*2\.75rem/);
 });

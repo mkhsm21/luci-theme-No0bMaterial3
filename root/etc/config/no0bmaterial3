@@ -2,6 +2,7 @@ config global
 	option login_style 'classic'
 	option radius_scale '1'
 	option palette 'material'
+	option density 'adaptive'
 	option primary '#6750A4'
 	option dark_primary '#A1A58A'
 	option dark_primary_mode 'auto'
