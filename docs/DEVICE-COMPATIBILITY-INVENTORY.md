@@ -1,0 +1,60 @@
+# No0bMaterial3 — Router Add-on Compatibility Inventory
+
+**Evidence source:** read-only device audit captured on 2026-12-24, OpenWrt 24.10.8 x86/64.  
+**Repository candidate:** `phase-2.4-prebuild-acceptance-audit`.  
+**Purpose:** map installed LuCI applications to repository page adapters without claiming compatibility from CSS existence alone.
+
+## Status definitions
+
+- **Dedicated adapter present:** a matching page-specific LESS adapter exists in the repository. This is source-level evidence only; it does not prove the live page has passed visual or functional QA.
+- **Possible mapping:** a similarly named adapter exists, but the exact application route/DOM has not been confirmed.
+- **No dedicated adapter found:** the current source tree has no clearly matching page-specific adapter. Generic LuCI styling may still apply, but that is not an application-specific compatibility claim.
+- **Live QA pending:** the page has not been confirmed against the live application version and browser DOM.
+
+## Installed application inventory
+
+The versions below are those captured in the read-only audit snapshot, not a claim about current versions after that date.
+
+| Installed package | Recorded version | Source adapter evidence | Audit status |
+|---|---|---|---|
+| `luci-app-3ginfo-lite` | `1.0.78` | No clearly matching `3ginfo-lite` adapter in `less/pages/` | No dedicated adapter found; live QA pending |
+| `luci-app-adguardhome` | `2.0.0.3-r1` | No `adguardhome.less` adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix.less` exists | Possible mapping; confirm route and DOM before claiming coverage |
+| `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab.less` and `crontabhelper.less` exist | Possible mapping; confirm exact page coverage |
+| `luci-app-diskman` | `0.2.13-r4` | `less/pages/diskman.less` | Dedicated adapter present; live QA pending |
+| `luci-app-internet-detector` | `1.7.0-r1` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-modemdata` | `1.0.32` | No clearly matching `modemdata` adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-nikki` | `1.26.2-r1` | No clearly matching `nikki` adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
+| `luci-app-ramfree` | `1.0-r3` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-remote-pro` | `2.0.0` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-sms-tool-js` | `2.0.41` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-tailscale` | `1.2.6-r1` | `less/pages/tailscale.less` | Dedicated adapter present; live QA pending |
+| `luci-app-tomato-tunnel` | `1.8.2-r1` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-ttyd` | `26.209.74111~9268532` | `less/pages/ttyd.less` | Dedicated adapter present; live QA pending |
+| `luci-app-package-manager` | `26.209.74111~9268532` | `less/pages/package-manager.less` and `package-manager-legacy.less` | Dedicated adapter present; live QA pending |
+
+## Existing adapter coverage outside the installed-app snapshot
+
+The source tree also contains adapters for other LuCI or third-party pages, including firewall, interfaces, wireless, DHCP/DNS, DDNS, Docker, EasyTier, file management, MWAN3, nftables, nlbwmon, OpenVPN, Passwall, SmartDNS, Samba, SSH keys, VLAN, WoL and related pages.
+
+Their presence is not evidence that those packages are installed on this router or that each page has passed runtime QA.
+
+## Required compatibility work
+
+1. Capture the exact LuCI route and DOM structure for each installed application whose page is not yet mapped.
+2. Test the generic CBI/theme layer first. Add a scoped adapter only when an actual visual or interaction defect is demonstrated.
+3. Preserve each application's native form handling, RPC calls, polling, navigation and JavaScript behavior.
+4. Add regression coverage for each new adapter, including desktop/mobile layout and long/dynamic content.
+5. Record source-level adapter presence separately from live-browser acceptance.
+
+## Priority queue
+
+1. **3ginfo-lite and modemdata:** modem/status data is important in the recorded device inventory; inspect both pages separately and do not assume they share markup.
+2. **AdGuard Home and Nikki:** inspect their route/layout and any embedded dashboard or tab behavior.
+3. **Internet Detector, Bandix Plus, RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel:** inspect the exact installed page markup before writing adapters.
+4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
+
+## Evidence limitations
+
+This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
