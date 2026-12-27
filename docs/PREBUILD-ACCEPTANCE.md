@@ -1,8 +1,8 @@
 # No0bMaterial3 — Pre-build Acceptance Matrix
 
-**Candidate:** `0.1.1-r14`  
+**Candidate:** `0.1.1-r15`  
 **Working branch:** `phase-2.4-prebuild-acceptance-audit`  
-**Parent candidate:** `phase-2.3.13-r14-progressbar-responsive`  
+**Parent candidate:** `phase-2.3.13-r14-progressbar-responsive` (baseline)  
 **Purpose:** complete source, design, compatibility, accessibility, documentation and pre-install QA before intentionally building release IPK/APK packages.
 
 This document separates checks that can be completed before packaging from checks that, by definition, require a built package or a live OpenWrt installation. A successful source test is not evidence of visual correctness on every LuCI page or third-party application.
@@ -19,7 +19,7 @@ This document separates checks that can be completed before packaging from check
 
 | Area | Evidence | State |
 |---|---|---|
-| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r14`, architecture metadata remains package-managed | Verified in source |
+| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r15`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
 | Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte; base/admin/cascade CSS regenerated and compared by the source check | Verified in run #114 |
 | OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52143017605` (#170), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
