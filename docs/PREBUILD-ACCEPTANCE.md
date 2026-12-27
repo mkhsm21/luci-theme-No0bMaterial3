@@ -94,10 +94,11 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] New third-party adapters are route-scoped, documented and independently removable; add-on JavaScript/RPC/service behavior is not replaced.
 
 ### Gate B — Design-system completeness
+- [x] Core shared-component borders, scrims, diagnostic output surfaces and feedback elevation now use semantic Material 3 outline/scrim/inverse-surface/elevation roles; regression coverage is in `tests/semantic-color-usage.test.js`.
 - [x] Source audit covers semantic Light/Dark/System schemes and status roles; the 35-seed Light/Dark foreground-contrast regression passed in CI run #106. Visual acceptance remains in Gate G.
 - [x] Source audit confirmed seed-driven custom-primary palette generation, Antique Celadon default tokens, dynamic wordmark semantic-token inheritance and manual branding override paths; automated palette/branding tests pass.
 - [x] Shared token roles and component contracts for typography, spacing, shape, elevation, density and motion have source-level test coverage; visual consistency across all pages remains pending.
-- [ ] Check that component styles do not bypass semantic tokens with arbitrary hard-coded palette values without a documented exception.
+- [x] Audited the shared core component files; functional borders/status/output surfaces use semantic roles. Intentional decorative effects and data/series colors are documented exceptions.
 
 ### Gate C — Shell and responsive behavior
 - [x] CSS/JavaScript navigation breakpoint parity is pinned at mobile `max-width: 768px` and desktop `min-width: 769px`; regression coverage is in `tests/responsive-breakpoints.test.js`.
