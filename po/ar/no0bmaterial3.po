@@ -23,10 +23,6 @@ msgstr "0 شفاف - 1 معتم (المقترح: شفاف: 0 أو شبه شفا�
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "لون بصيغة HEX (الافتراضي: #A1A58A)."
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "لون بصيغة HEX (الافتراضي: #40574B)."
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "الإجراء"
