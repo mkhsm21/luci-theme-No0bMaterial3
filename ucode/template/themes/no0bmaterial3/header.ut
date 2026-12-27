@@ -47,7 +47,7 @@
 					{% include('themes/' + theme + '/brand_wordmark') %}
 					<span class="no0bmaterial3-brand-hostname">{{ hostname }}</span>
 				</a>
-				<button type="button" class="navigation-rail-toggle" aria-label="{{ entityencode(_('Expand navigation'), true) }}" aria-expanded="false" title="{{ entityencode(_('Expand navigation'), true) }}">
+				<button type="button" class="navigation-rail-toggle" aria-label="{{ entityencode(_('Toggle navigation'), true) }}" aria-expanded="false" title="{{ entityencode(_('Toggle navigation'), true) }}">
 					<span class="navigation-rail-toggle__icon" aria-hidden="true"></span>
 				</button>
 				<button type="button" class="sidebar-close" aria-label="{{ entityencode(_('Close'), true) }}"></button>

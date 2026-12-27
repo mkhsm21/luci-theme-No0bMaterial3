@@ -251,8 +251,8 @@ return baseclass.extend({
 		}
 		if (toggle) {
 			toggle.setAttribute('aria-expanded', String(this.navigationRailExpanded));
-			toggle.setAttribute('aria-label', this.navigationRailExpanded ? _('Collapse navigation') : _('Expand navigation'));
-			toggle.setAttribute('title', this.navigationRailExpanded ? _('Collapse navigation') : _('Expand navigation'));
+			toggle.setAttribute('aria-label', _('Toggle navigation'));
+			toggle.setAttribute('title', _('Toggle navigation'));
 		}
 		if (persist !== false) {
 			try {

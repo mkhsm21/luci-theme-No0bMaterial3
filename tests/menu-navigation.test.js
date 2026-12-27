@@ -187,12 +187,12 @@ test('desktop navigation rail toggles between compact and expanded states and sa
 	f.menu.__init__();
 	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), false);
 	assert.equal(f.railToggle.attributes['aria-expanded'], 'false');
-	assert.equal(f.railToggle.attributes['aria-label'], 'Expand navigation');
+	assert.equal(f.railToggle.attributes['aria-label'], 'Toggle navigation');
 
 	f.railToggle.click();
 	assert.equal(f.sidebar.classList.contains('navigation-rail--expanded'), true);
 	assert.equal(f.railToggle.attributes['aria-expanded'], 'true');
-	assert.equal(f.railToggle.attributes['aria-label'], 'Collapse navigation');
+	assert.equal(f.railToggle.attributes['aria-label'], 'Toggle navigation');
 	assert.equal(f.storage.value, 'expanded');
 
 	f.railToggle.click();
