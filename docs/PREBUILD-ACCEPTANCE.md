@@ -106,6 +106,10 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Add source-level route-scoped adapters for the recorded `luci-app-3ginfo-lite` and `luci-app-modemdata` pages; regression coverage is in `tests/modem-adapters.test.js`.
 - [x] Add source-level route-scoped adapters for `luci-app-adguardhome` and `luci-app-nikki`; regression coverage is in `tests/third-party-adapters.test.js`.
 - [x] Add a route-scoped Internet Detector overview status adapter and regression coverage in `tests/third-party-adapters.test.js`.
+- [x] Add route-scoped SMS Tool JS, Tomato Tunnel and Bandix Plus adapters; regression coverage is in `tests/remaining-addons.test.js`.
+- [ ] Live-test six SMS Tool JS routes including route changes after its own global style injection; verify modem command/forms retain native behavior.
+- [ ] Live-test Tomato Tunnel status, cards, charts, logs and service actions in Light/Dark/System without changing its dynamic app loader.
+- [ ] Live-test Bandix Plus dashboard, traffic charts, device tables and modals while switching Light/Dark/System; verify its traffic polling remains unchanged.
 - [x] Source inventory now contains 64 page-specific LESS adapters; installed-app mapping and unverified routes are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 - [x] Generated source CSS artifact from workflow #145 was compared against the candidate branch: `admin.css` SHA-256 `5c120d3da91ffceb2af2a38c34e8cc1989e375de24dad2a40b3eaec81c0581c7`, `base.css` `b018efeb9e63248fe8aceef966e8bb64d4351388aad92829a83238d1fe94b0ce`, `cascade.css` `35ad119b985e297e43c1e5ad3715215dfa6d84ac43ada8e3f976bdb1782fb45b`, token CSS `6ce8dbf2ae5751bc7bae9a96d3edab2f59503f4e3149ba4d392c26871c0a17ed`, and `js-version` `3559d96741bc40e1529bb25aecfb0dba2e52b143d22c6f350d95aa027389f1ce`.
 - [ ] Live-test the Overview status indicator while Internet Detector reports connected, disconnected and indeterminate states; do not alter probe cadence or hosts.
