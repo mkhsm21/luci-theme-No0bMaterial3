@@ -32,11 +32,14 @@ test('No0bWRT wordmark uses live palette tokens on the application sidebar and d
 		for (const entry of ['application', 'sysauth']) {
 			const { html } = renderer.render(entry, { settings: { primary: '#6750A4', mode: 'normal' } });
 			assert.match(html, /class="no0bmaterial3-wordmark"/);
-			assert.match(html, /class="no0bmaterial3-wordmark-primary" aria-hidden="true">No0b/);
-			assert.match(html, /class="no0bmaterial3-wordmark-secondary" aria-hidden="true">WRT/);
-			assert.match(html, /--no0bmaterial3-wordmark-primary: var\(--md-sys-color-primary\);/);
-			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--md-sys-color-secondary\);/);
-			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--md-sys-color-tertiary\);/);
+			assert.match(html, /<svg[^>]*class="no0bmaterial3-wordmark-svg"/);
+			assert.match(html, /<text class="no0bmaterial3-wordmark-primary" x="0"[^>]*>No0b<\/text>/);
+			assert.match(html, /<text class="no0bmaterial3-wordmark-secondary" x="64"[^>]*>WRT<\/text>/);
+			assert.match(html, /\.no0bmaterial3-wordmark-primary\s*\{\s*fill:\s*var\(--md-sys-color-primary\);\s*\}/);
+			assert.match(html, /\.no0bmaterial3-wordmark-secondary\s*\{\s*fill:\s*var\(--md-sys-color-secondary\);\s*\}/);
+			assert.match(html, /--md-sys-color-primary:\s*#[0-9a-f]{6}/i);
+			assert.match(html, /--md-sys-color-secondary:\s*#[0-9a-f]{6}/i);
+			assert.match(html, /:root\[data-argon-mode="dark"\]/);
 		}
 		const application = renderer.render('application', {}).html;
 		assert.match(application, /class="brand no0bmaterial3-sidebar-brand"/);
@@ -283,7 +286,9 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.doesNotMatch(application, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		const image = renderer.render('sysauth', { configExists: false, backgrounds: [] }).html;
 		assert.match(image, /class="no0bmaterial3-wordmark"/);
-		assert.match(image, />No0b<\/span><span class="no0bmaterial3-wordmark-secondary"/);
+		assert.match(image, /<svg[^>]*class="no0bmaterial3-wordmark-svg"/);
+		assert.match(image, /<text class="no0bmaterial3-wordmark-primary" x="0"[^>]*>No0b<\/text>/);
+		assert.match(image, /<text class="no0bmaterial3-wordmark-secondary" x="64"[^>]*>WRT<\/text>/);
 		assert.match(image, /aria-label="No0bWRT"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
