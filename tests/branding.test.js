@@ -48,7 +48,7 @@ test('branding can be set independently, shared, and restored without reloading 
 	assert.equal(state.buttons[1].disabled, true);
 	await state.click(0);
 	assert.ok(state.images[0].src.endsWith(image));
-	assert.ok(state.images[1].src.endsWith('argon.svg'));
+	assert.ok(state.images[1].src.endsWith('no0bmaterial3.svg'));
 	assert.equal(state.buttons[1].disabled, false);
 	await state.click(2);
 	await state.click(1);

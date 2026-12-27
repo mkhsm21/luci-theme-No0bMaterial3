@@ -19,7 +19,7 @@ return baseclass.extend({
 		var previews = {};
 		var defaults = {
 			favicon: L.resource('../no0bmaterial3/icon/favicon-32x32.png'),
-			logo: L.resource('../no0bmaterial3/img/argon.svg')
+			logo: L.resource('../no0bmaterial3/img/no0bmaterial3.svg')
 		};
 		var labels = { favicon: _('Browser icon'), logo: _('Login logo') };
 		var available = state && state.result === 0;
