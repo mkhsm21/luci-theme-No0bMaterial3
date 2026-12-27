@@ -71,7 +71,8 @@ This is a dated snapshot, not a live query. It does not authorise router-side ch
 GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the latest source-check batches:
 
 - Run #106 added Material 3 semantic contrast checks across 35 palette seeds; both OpenWrt source/runtime jobs passed.
-- Run #114 validated the font cleanup, regenerated LESS output and refreshed cache fingerprints; both OpenWrt source/runtime jobs passed.
+- Run #114 validated the font cleanup and refreshed cache fingerprints; both OpenWrt source/runtime jobs passed.
+- Run #170 validated the 68-adapter source set, SMS global-style isolation and generated stylesheet parity; both OpenWrt source/runtime jobs passed. The package-build job was skipped by design.
 - Package-build jobs were skipped by the explicit gate in both runs.
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
