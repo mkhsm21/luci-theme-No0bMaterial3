@@ -4578,6 +4578,130 @@ pre.command-output {
   unicode-bidi: isolate;
   text-align: start;
 }
+body[data-page^="admin-network-bandix_plus"] .bplus-page,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-light,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-dark {
+  --bplus-bg: var(--md-sys-color-surface);
+  --bplus-card: var(--md-sys-color-surface-container);
+  --bplus-text: var(--md-sys-color-on-surface);
+  --bplus-sub: var(--md-sys-color-on-surface-variant);
+  --bplus-border: var(--md-sys-color-outline-variant);
+  --bplus-accent: var(--md-sys-color-primary);
+  --bplus-up: var(--md-sys-color-tertiary);
+  --bplus-down: var(--md-sys-color-primary);
+  --bplus-up-v4: var(--md-sys-color-tertiary);
+  --bplus-up-v6: var(--md-sys-color-tertiary);
+  --bplus-down-v4: var(--md-sys-color-primary);
+  --bplus-down-v6: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-card,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-panel,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-section {
+  min-width: 0;
+  max-width: 100%;
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--md-sys-shape-corner-medium);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table td,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table td,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-status-down-notice {
+  border-color: var(--md-sys-color-error);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-badge,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-header-badge {
+  border-radius: var(--md-sys-shape-corner-full);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-overview-head-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-text,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-select,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-textarea,
+body[data-page^="admin-network-bandix_plus"] .bplus-page input,
+body[data-page^="admin-network-bandix_plus"] .bplus-page select,
+body[data-page^="admin-network-bandix_plus"] .bplus-page textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-overlay,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-panel {
+  max-width: 72rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .table-wrapper {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table {
+    min-width: 36rem;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-overview-head-tools {
+    flex-wrap: wrap;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar .cbi-input-text,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar .cbi-input-select,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar .cbi-input-text,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar .cbi-input-select {
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-overlay,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-panel {
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *::before,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 [data-page="admin-network-dns"] input[type="text"],
 [data-page="admin-network-dns"] .cbi-section-descr code,
 [data-page="admin-network-dns"] .cbi-value-description code {
@@ -5909,6 +6033,207 @@ body[data-page^="admin-status-overview"] .id-disconnected {
 }
 #cbi-smartdns .cbi-section-node {
   padding: 16px;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner:not(.plain) {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner .tt-name {
+  color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner .tt-sub {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner a,
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner a:hover {
+  color: var(--md-sys-color-primary) !important;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-box,
+body[data-page^="admin-services-tomato-tunnel"] .tt-stat,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chart,
+body[data-page^="admin-services-tomato-tunnel"] .tt-ubox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-plist,
+body[data-page^="admin-services-tomato-tunnel"] .tt-found {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  opacity: 1;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile:hover:not(.dis):not(.cur) {
+  border-color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile.cur {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile.sw {
+  border-color: var(--md-sys-color-secondary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-ok,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.ok,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.good {
+  color: var(--md-sys-color-success);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-busy,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.warn,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.mid,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.warn {
+  color: var(--md-sys-color-warning);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bad,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.err,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.bad,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.bad {
+  color: var(--md-sys-color-error);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.msg,
+body[data-page^="admin-services-tomato-tunnel"] .tt-dl {
+  color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-ul {
+  color: var(--md-sys-color-tertiary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-okc {
+  color: var(--md-sys-color-success);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-mono,
+body[data-page^="admin-services-tomato-tunnel"] .tt-baxis,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat {
+  font-family: var(--md-sys-typescale-technical-font-family) !important;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox {
+  border-radius: var(--md-sys-shape-corner-medium) !important;
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cd,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cd,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cda {
+  stroke: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cu,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cu,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cua {
+  stroke: var(--md-sys-color-tertiary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cda {
+  fill: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cua {
+  fill: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cg line {
+  stroke: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bars {
+  border-color: var(--md-sys-color-outline);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar:hover i,
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar.sel i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.warn,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.bad {
+  border-color: currentColor;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-qbar {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-qbar i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-state,
+body[data-page^="admin-services-tomato-tunnel"] .tt-stat .tt-sv {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-table,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap table {
+  max-width: 100%;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-value-field input,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-value-field select,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap textarea.cbi-input-textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-button {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-grid,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-stats,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-ugrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-banner {
+    max-width: 100%;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-log,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-logbox {
+    max-height: 55vh;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-actions {
+    flex-wrap: wrap;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-actions .cbi-button {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *::before,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 body[data-page^="admin-services-adguardhome"] .cbi-value-field output {
   display: inline-flex;
@@ -7322,6 +7647,133 @@ html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] .signal-ba
   body[data-page^="admin-modem-modemdata"] .table .td.left:hover {
     transition: none !important;
     transform: none !important;
+  }
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: auto;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable td {
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  text-align: start !important;
+  vertical-align: middle !important;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-bottom: 0 !important;
+  background: var(--md-sys-color-surface-container) !important;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable tr:nth-child(odd) td {
+  background: var(--md-sys-color-surface-container-low) !important;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .checker {
+  width: 2.75rem !important;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .sms-row-icon {
+  opacity: 1;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .sms-row-icon img {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .smscommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .atcommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .ussdcommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] pre#ans,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #forward-status {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smstext,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #cmdvalue,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #phonenumber,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #tk {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .pager {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .modem-display-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+  width: 44rem;
+  max-width: 44rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable td {
+    min-width: 5rem;
+    padding: 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .message {
+    min-width: 12rem;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .pager {
+    gap: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .sms-row-icon,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+    transition: none !important;
+    animation: none !important;
   }
 }
 .node-services-vssr .block,
