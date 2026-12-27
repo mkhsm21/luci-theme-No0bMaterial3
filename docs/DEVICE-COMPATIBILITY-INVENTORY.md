@@ -28,13 +28,13 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 
 | Installed package | Recorded version | Source adapter evidence | Audit status |
 |---|---|---|---|
-| `luci-app-3ginfo-lite` | `1.0.78` | No clearly matching `3ginfo-lite` adapter in `less/pages/` | No dedicated adapter found; live QA pending |
+| `luci-app-3ginfo-lite` | `1.0.78` | `less/pages/3ginfo-lite.less`; scoped to `admin/modem/3ginfo-lite/*`, covers native two-column status tables, signal badges and `.cbi-progressbar` widgets | Dedicated source adapter present; live browser QA pending |
 | `luci-app-adguardhome` | `2.0.0.3-r1` | No `adguardhome.less` adapter found | No dedicated adapter found; live QA pending |
 | `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix.less` exists | Possible mapping; confirm route and DOM before claiming coverage |
 | `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab.less` and `crontabhelper.less` exist | Possible mapping; confirm exact page coverage |
 | `luci-app-diskman` | `0.2.13-r4` | `less/pages/diskman.less` | Dedicated adapter present; live QA pending |
 | `luci-app-internet-detector` | `1.7.0-r1` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
-| `luci-app-modemdata` | `1.0.32` | No clearly matching `modemdata` adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-modemdata` | `1.0.32` | `less/pages/modemdata.less`; scoped to `admin/modem/modemdata/*`, maps connection/signal states, interface cards, diagnostics output and modal surfaces to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
 | `luci-app-nikki` | `1.26.2-r1` | No clearly matching `nikki` adapter found | No dedicated adapter found; live QA pending |
 | `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
 | `luci-app-ramfree` | `1.0-r3` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
@@ -61,10 +61,20 @@ Their presence is not evidence that those packages are installed on this router 
 
 ## Priority queue
 
-1. **3ginfo-lite and modemdata:** modem/status data is important in the recorded device inventory; inspect both pages separately and do not assume they share markup.
-2. **AdGuard Home and Nikki:** inspect their route/layout and any embedded dashboard or tab behavior.
+1. **3ginfo-lite and modemdata:** live-check each adapter separately. The pages have different DOM and styling contracts; do not assume one adapter covers the other.
+2. **AdGuard Home and Nikki:** inspect their route/layout and any embedded dashboard or tab behavior; no dedicated adapters are currently present.
 3. **Internet Detector, Bandix Plus, RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel:** inspect the exact installed page markup before writing adapters.
 4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
+
+## Modem add-on source audit
+
+The upstream source audit confirmed the following page contracts:
+
+- 3ginfo-lite uses native LuCI `form.JSONMap`, `.table`/`.tr`/`.td.left`, `ifacebadge`, and native `.cbi-progressbar` elements for signal metrics. Its new adapter is limited to the matching menu route family and does not replace the native view or progress update code.
+- Modemdata injects its own status and diagnostics CSS, assumes a `data-darkmode` root marker, renders connection/signal badges and interface cards, and applies a grid layout to diagnostics tables with inline `!important` declarations. Its new adapter overrides only the matching modemdata route, maps colors to No0bMaterial3 semantic roles, and leaves the add-on's polling, RPC, configuration and diagnostic commands untouched.
+- Modemdata's optional BTS map dynamically loads Leaflet from an external CDN and map tiles from external providers. This is add-on functionality, not a No0bMaterial3 dependency. Its offline behavior still requires live testing.
+
+The automated test `tests/modem-adapters.test.js` checks route scoping, semantic token use, shrinkable progress bars and that the adapters do not take ownership of polling/RPC behavior.
 
 ## Evidence limitations
 
