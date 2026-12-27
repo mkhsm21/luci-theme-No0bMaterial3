@@ -8,7 +8,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULTS = ROOT / "root/etc/uci-defaults/luci-theme-no0bmaterial3"
-POSTINST = ROOT / "ipkg/postinst"
 
 
 class ThemeRegistrationTests(unittest.TestCase):
@@ -60,20 +59,16 @@ exit 0
         calls = self.run_registration("/luci-static/no0bmaterial3")
         self.assertEqual(calls, ["-q get luci.themes.No0bMaterial3"])
 
-    def test_postinst_runs_uci_defaults_only_on_the_router(self):
-        text = POSTINST.read_text(encoding="utf-8")
-        self.assertIn("IPKG_INSTROOT", text)
-        self.assertIn("/etc/uci-defaults/luci-theme-no0bmaterial3", text)
-        self.assertIn("&&", text)
-        self.assertIn("rm -f", text)
+    def test_uses_openwrt_default_postinst_instead_of_a_custom_hook(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("include $(TOPDIR)/feeds/luci/luci.mk", makefile)
+        self.assertFalse((ROOT / "ipkg/postinst").exists())
 
     def test_package_and_registration_files_are_installed_executable(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-        self.assertIn("PKG_RELEASE:=10", makefile)
+        self.assertIn("PKG_RELEASE:=11", makefile)
         self.assertTrue(DEFAULTS.is_file())
-        self.assertTrue(POSTINST.is_file())
         self.assertTrue(os.access(DEFAULTS, os.X_OK))
-        self.assertTrue(os.access(POSTINST, os.X_OK))
 
 
 if __name__ == "__main__":
