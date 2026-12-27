@@ -45,8 +45,8 @@ except (ValueError,KeyError,IndexError,TypeError):
 uci() {
   case "$*" in
     *online_wallpaper) printf '%s\\n' "$WALLPAPER_SOURCE" ;;
-    *unsplash_api_key) printf '%s\\n' unsplash-fixture ;;
-    *wallhaven_api_key) printf '%s\\n' wallhaven-fixture ;;
+    *unsplash_api_key) printf '%s\\n' "${UNSPLASH_KEY:-unsplash-fixture}" ;;
+    *wallhaven_api_key) printf '%s\\n' "${WALLHAVEN_KEY:-wallhaven-fixture}" ;;
     *use_exact_resolution) printf '1\\n' ;;
   esac
 }
@@ -59,18 +59,19 @@ json_cleanup() { :; }
 	const source = fs.readFileSync(path.join(__dirname, '../root/usr/libexec/rpcd/luci.no0bmaterial3_wallpaper'), 'utf8')
 		.replace('. /lib/functions.sh\n. /usr/share/libubox/jshn.sh', stub)
 		.replace('CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"', `CACHE="${cache}"`)
-		.replace('WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"', `WRLOCK="${dir}/lock"`)
+		.replace('WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"', `WRLOCK="${dir}/lock"`)
 		.replace('WGET=/usr/libexec/wget-ssl', `WGET="${ssl}"`)
 		.replace('timeout -k 1 "${2:-6}"', `timeout -k 1 ${budget}`);
 	fs.writeFileSync(script, source);
 	return {
 		cache, ssl, release: () => fs.writeFileSync(requests + '.release', ''),
 		requests: () => fs.existsSync(requests) ? fs.readFileSync(requests, 'utf8').trim().split('\n') : [],
-		call(source = 'bing', body = { images: [{ url: '/th?id=Fixture_1920x1080.jpg' }] }, mode = '', method = 'get_url') {
+		call(source = 'bing', body = { images: [{ url: '/th?id=Fixture_1920x1080.jpg' }] }, mode = '', method = 'get_url', extraEnv = {}) {
 			return JSON.parse(execFileSync('sh', ['-c', 'ulimit -n 64; exec sh "$@"', 'sh', script, 'call', method], {
 				input: '{}\n', encoding: 'utf8', timeout: 3000,
 				env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH,
-					REQUESTS: requests, WALLPAPER_SOURCE: source, FETCH_PAYLOAD: JSON.stringify(body), FETCH_MODE: mode }
+					REQUESTS: requests, WALLPAPER_SOURCE: source, FETCH_PAYLOAD: JSON.stringify(body), FETCH_MODE: mode,
+					...extraEnv }
 			}));
 		}
 	};
@@ -185,3 +186,54 @@ test('each keyed wallpaper source uses only its own credential', t => {
 		assert.equal(api.searchParams.get('apikey'), source === 'wallhaven_123' ? 'wallhaven-fixture' : null);
 	}
 });
+
+test('untrusted provider identifiers cannot influence cache or lock paths', t => {
+	for (const source of [
+		'../../etc/passwd',
+		'unsplash_../../etc/shadow',
+		'wallhaven_https://evil.example',
+		'bing/../../tmp/marker'
+	]) {
+		const f = fixture(t);
+		assert.deepEqual(f.call(source), { url: '' }, source);
+		assert.equal(fs.readFileSync(f.cache, 'utf8'), '');
+		assert.equal(f.requests().length, 0, source);
+	}
+});
+
+test('API image URLs are restricted to the expected HTTPS image hosts', t => {
+	const cases = [
+		['unsplash', { urls: { regular: 'https://evil.example/payload.jpg' } }],
+		['unsplash', { urls: { regular: 'https://images.unsplash.com.evil.example/payload.jpg' } }],
+		['wallhaven', { data: [{ path: 'http://127.0.0.1/latest' }] }],
+		['wallhaven', { data: [{ path: 'https://wallhaven.cc.evil.example/payload.jpg' }] }]
+	];
+
+	for (const [source, body] of cases) {
+		const f = fixture(t);
+		assert.deepEqual(f.call(source, body), { url: '' }, source);
+		assert.equal(fs.readFileSync(f.cache, 'utf8'), '');
+		assert.equal(f.requests().length, 1, 'only the fixed provider API endpoint may be requested');
+	}
+});
+
+test('malformed API keys are rejected before making provider requests', t => {
+	const f = fixture(t);
+	assert.deepEqual(
+		f.call('unsplash', { urls: { regular: 'https://images.unsplash.com/fixture.jpg' } }, '', 'get_url',
+			{ UNSPLASH_KEY: 'bad&url=https://evil.example' }),
+		{ url: '' }
+	);
+	assert.equal(f.requests().length, 0);
+});
+
+test('provider allowlist is applied before cache and lock paths are constructed', () => {
+	const source = fs.readFileSync(
+		path.join(__dirname, '../root/usr/libexec/rpcd/luci.no0bmaterial3_wallpaper'), 'utf8'
+	);
+	assert.ok(source.indexOf('case "$WEB_PIC_SRC" in') < source.indexOf('CACHE='));
+	assert.ok(source.includes('https://images.unsplash.com/*'));
+	assert.ok(source.includes('https://w.wallhaven.cc/full/*'));
+	assert.ok(source.includes('WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"'));
+});
+
