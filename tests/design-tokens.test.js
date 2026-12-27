@@ -411,3 +411,32 @@ test('Material 3 progress indicators adapt native LuCI uploads and expose linear
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-progress-linear/);
   assert.match(source, /:dir\(rtl\) \.m3-progress-linear--indeterminate/);
 });
+
+
+test('Material 3 segmented buttons expose selected toggle states and accessible horizontal/vertical groups', () => {
+  for (const declaration of [
+    '--md-sys-component-segmented-button-container-color: var(--md-sys-color-surface)',
+    '--md-sys-component-segmented-button-container-outline: var(--md-sys-color-outline)',
+    '--md-sys-component-segmented-button-selected-container-color: var(--md-sys-color-secondary-container)',
+    '--md-sys-component-segmented-button-selected-label-color: var(--md-sys-color-on-secondary-container)',
+    '--md-sys-component-segmented-button-container-height: 2.5rem'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+
+  for (const selector of [
+    '.m3-segmented-button {',
+    '.m3-segmented-button__item',
+    '.m3-segmented-button__item + .m3-segmented-button__item',
+    '.m3-segmented-button__icon',
+    '.m3-segmented-button__check',
+    '[aria-pressed="true"]',
+    '.m3-segmented-button--vertical',
+    ':focus-visible',
+    ':disabled'
+  ])
+    assert.ok(source.includes(selector), selector);
+
+  assert.match(source, /@media \(pointer: coarse\)[\s\S]*?\.m3-segmented-button__item/);
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-segmented-button__item/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-segmented-button/);
+});

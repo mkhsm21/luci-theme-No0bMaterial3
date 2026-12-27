@@ -2332,3 +2332,209 @@ table,
     color: CanvasText;
   }
 }
+
+
+/* Material 3 segmented buttons — accessible, reusable toggle-button group. */
+:root {
+  --md-sys-component-segmented-button-container-color: var(--md-sys-color-surface);
+  --md-sys-component-segmented-button-container-outline: var(--md-sys-color-outline);
+  --md-sys-component-segmented-button-divider-color: var(--md-sys-color-outline);
+  --md-sys-component-segmented-button-label-color: var(--md-sys-color-on-surface);
+  --md-sys-component-segmented-button-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-segmented-button-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-segmented-button-selected-label-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-segmented-button-selected-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-segmented-button-container-height: 2.5rem;
+  --md-sys-component-segmented-button-container-shape: var(--md-sys-shape-corner-medium);
+  --md-sys-component-segmented-button-icon-size: 1.125rem;
+  --md-sys-component-segmented-button-inset-inline: var(--md-sys-spacing-4);
+  --md-sys-component-segmented-button-disabled-opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+/*
+ * Use a labelled role=group wrapper and native buttons with aria-pressed.
+ * The consuming view owns single/multiple selection state; this stylesheet
+ * never intercepts click, keyboard, form or LuCI navigation behavior.
+ */
+.m3-segmented-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--md-sys-component-segmented-button-container-outline);
+  border-radius: var(--md-sys-component-segmented-button-container-shape);
+  background-color: var(--md-sys-component-segmented-button-container-color);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  vertical-align: middle;
+}
+
+.m3-segmented-button::-webkit-scrollbar {
+  display: none;
+}
+
+.m3-segmented-button__item {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-2);
+  min-width: 3rem;
+  min-height: var(--md-sys-component-segmented-button-container-height);
+  margin: 0;
+  padding-block: var(--md-sys-spacing-2);
+  padding-inline: var(--md-sys-component-segmented-button-inset-inline);
+  border: 0;
+  border-radius: 0;
+  color: var(--md-sys-component-segmented-button-label-color);
+  background-color: transparent;
+  box-shadow: none;
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-segmented-button__item + .m3-segmented-button__item {
+  border-inline-start: 1px solid var(--md-sys-component-segmented-button-divider-color);
+}
+
+.m3-segmented-button__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--md-sys-component-segmented-button-icon-size);
+  height: var(--md-sys-component-segmented-button-icon-size);
+  color: var(--md-sys-component-segmented-button-icon-color);
+}
+
+.m3-segmented-button__icon > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-segmented-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-segmented-button__check {
+  display: none;
+  flex: 0 0 auto;
+  width: var(--md-sys-component-segmented-button-icon-size);
+  height: var(--md-sys-component-segmented-button-icon-size);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) {
+  color: var(--md-sys-component-segmented-button-selected-label-color);
+  background-color: var(--md-sys-component-segmented-button-selected-container-color);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) .m3-segmented-button__icon {
+  color: var(--md-sys-component-segmented-button-selected-icon-color);
+}
+
+.m3-segmented-button__item:is([aria-pressed="true"], .is-selected) .m3-segmented-button__check {
+  display: inline-flex;
+}
+
+@media (hover: hover) {
+  .m3-segmented-button__item:hover:not(:disabled, [aria-disabled="true"]):not([aria-pressed="true"]) {
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+}
+
+.m3-segmented-button__item:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-on-surface) var(--md-sys-state-pressed-opacity),
+    var(--md-sys-component-segmented-button-container-color)
+  );
+}
+
+.m3-segmented-button__item:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -3px;
+  border-radius: calc(var(--md-sys-component-segmented-button-container-shape) - 2px);
+}
+
+.m3-segmented-button__item:disabled,
+.m3-segmented-button__item[aria-disabled="true"] {
+  color: var(--md-sys-color-on-surface);
+  opacity: var(--md-sys-component-segmented-button-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.m3-segmented-button--vertical {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.m3-segmented-button--vertical > .m3-segmented-button__item {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.m3-segmented-button--vertical > .m3-segmented-button__item + .m3-segmented-button__item {
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--md-sys-component-segmented-button-divider-color);
+}
+
+@media (pointer: coarse) {
+  .m3-segmented-button__item {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-segmented-button__item {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-segmented-button {
+    border-color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-segmented-button__item {
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-segmented-button__item + .m3-segmented-button__item {
+    border-inline-start-color: ButtonText;
+  }
+
+  .m3-segmented-button__item:is([aria-pressed="true"], .is-selected) {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .m3-segmented-button__item:focus-visible {
+    outline-color: Highlight;
+  }
+}

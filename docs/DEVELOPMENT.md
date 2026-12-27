@@ -125,6 +125,23 @@ forced-color states. A small progressive-enhancement script updates only the
 visual rail progress for dynamically inserted sliders; it does not own or
 rewrite the slider value.
 
+### Material 3 segmented buttons
+
+Use a labelled `role="group"` wrapper with `.m3-segmented-button` and
+native `button type="button"` children using `.m3-segmented-button__item`.
+Expose each toggle state with `aria-pressed="true|false"`; the consuming
+view owns the selection logic and updates this state. This supports both
+single-choice and multi-choice groups without replacing native keyboard or
+button behavior.
+
+Optional children use `.m3-segmented-button__icon`,
+`.m3-segmented-button__label`, and `.m3-segmented-button__check`.
+Use `.m3-segmented-button--vertical` for a vertical group. Keep accessible
+names on icon-only buttons and do not use this component as a replacement
+for page navigation tabs. The component follows active semantic colors,
+keyboard focus, disabled state, coarse-pointer touch targets, reduced-motion
+preferences and forced-color mode.
+
 ### Material 3 progress indicators
 
 Native LuCI upload progress remains compatible with `.cbi-progressbar`: the
