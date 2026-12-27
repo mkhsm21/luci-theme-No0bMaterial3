@@ -23,7 +23,7 @@ In browser DevTools Console, run the contents of `tools/browser-qa-snapshot.js`.
 - Key Material 3 semantic color tokens.
 - Failed image count and visible elements extending beyond the viewport.
 
-The helper does not change the DOM, read input values, issue network requests, call RPC, write UCI or persist data. Copy the returned JSON into the QA record after removing any route or element details that could disclose private configuration.
+The helper does not change the DOM, read input values, issue network requests, call RPC, write UCI or persist data. Copy the returned JSON into the QA record after removing any route or element details that could disclose private configuration. The default login fallback is now the project-created `img/background-default.svg`; verify uploaded local images/videos and online provider fallback still take precedence as configured.
 
 ## 2. Viewport matrix
 
