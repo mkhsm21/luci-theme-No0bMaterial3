@@ -245,7 +245,7 @@ function randomIndex() { return 0; }
 	assert.equal(select({ url: 'https://example.com/image.jpg' }).url, 'https://example.com/image.jpg');
 	for (const url of ['http://example.com/image.jpg', 'https://example.com/a b.jpg', 'javascript:alert(1)', 'https://example.com/"bad'])
 		assert.equal(select({ url }).url, '/luci-static/no0bmaterial3/background/local.jpg');
-	assert.equal(select({ url: '', empty: true }).url, '/luci-static/no0bmaterial3/img/bg1.webp');
+	assert.equal(select({ url: '', empty: true }).url, '/luci-static/no0bmaterial3/img/background-default.svg');
 	assert.deepEqual(select({ url: '', video: true }), {
 		url: '/luci-static/no0bmaterial3/background/local.mp4', mime: 'video/mp4'
 	});
