@@ -581,3 +581,18 @@ msgstr "カスタムカラー"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "カスタムのプライマリカラーとして使用する HEX 値です。"
+
+msgid "Interface density"
+msgstr "インターフェースの密度"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "情報量と利用可能な表示領域に合わせて間隔を調整します。"
+
+msgid "Adaptive"
+msgstr "自動調整"
+
+msgid "Comfortable"
+msgstr "標準"
+
+msgid "Compact"
+msgstr "コンパクト"

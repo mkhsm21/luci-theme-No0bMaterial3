@@ -581,3 +581,18 @@ msgstr "Власний колір"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "HEX-значення для власного основного кольору."
+
+msgid "Interface density"
+msgstr "Щільність інтерфейсу"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Налаштовує інтервали відповідно до щільності інформації та доступної області перегляду."
+
+msgid "Adaptive"
+msgstr "Адаптивна"
+
+msgid "Comfortable"
+msgstr "Комфортна"
+
+msgid "Compact"
+msgstr "Компактна"

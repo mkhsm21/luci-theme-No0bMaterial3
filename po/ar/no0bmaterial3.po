@@ -581,3 +581,18 @@ msgstr "لون مخصص"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "قيمة لون HEX تُستخدم كلون أساسي مخصص."
+
+msgid "Interface density"
+msgstr "كثافة الواجهة"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "اضبط المسافات وفقًا لكثافة المعلومات والمساحة المتاحة في إطار العرض."
+
+msgid "Adaptive"
+msgstr "تكيفي"
+
+msgid "Comfortable"
+msgstr "مريح"
+
+msgid "Compact"
+msgstr "مضغوط"

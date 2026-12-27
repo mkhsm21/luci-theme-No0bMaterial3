@@ -581,3 +581,18 @@ msgstr "Kolor niestandardowy"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "Wartość HEX używana jako niestandardowy kolor podstawowy."
+
+msgid "Interface density"
+msgstr "Gęstość interfejsu"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Dostosuj odstępy do ilości informacji i dostępnego obszaru widoku."
+
+msgid "Adaptive"
+msgstr "Adaptacyjny"
+
+msgid "Comfortable"
+msgstr "Wygodny"
+
+msgid "Compact"
+msgstr "Kompaktowy"

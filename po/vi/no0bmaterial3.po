@@ -581,3 +581,18 @@ msgstr "Màu tùy chỉnh"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "Giá trị HEX dùng làm màu chính tùy chỉnh."
+
+msgid "Interface density"
+msgstr "Mật độ giao diện"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Điều chỉnh khoảng cách theo mật độ thông tin và không gian hiển thị hiện có."
+
+msgid "Adaptive"
+msgstr "Thích ứng"
+
+msgid "Comfortable"
+msgstr "Thoải mái"
+
+msgid "Compact"
+msgstr "Gọn"

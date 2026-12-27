@@ -582,3 +582,18 @@ msgstr "Color personalizado"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "Un valor HEX para el color primario personalizado."
+
+msgid "Interface density"
+msgstr "Densidad de la interfaz"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Ajusta el espaciado según la densidad de información y el espacio disponible."
+
+msgid "Adaptive"
+msgstr "Adaptativa"
+
+msgid "Comfortable"
+msgstr "Cómoda"
+
+msgid "Compact"
+msgstr "Compacta"

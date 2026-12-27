@@ -582,3 +582,18 @@ msgstr "自定义颜色"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "用作自定义主色的 HEX 值。"
+
+msgid "Interface density"
+msgstr "界面密度"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "根据信息密度和可用视口空间调整间距。"
+
+msgid "Adaptive"
+msgstr "自适应"
+
+msgid "Comfortable"
+msgstr "舒适"
+
+msgid "Compact"
+msgstr "紧凑"

@@ -581,3 +581,18 @@ msgstr "사용자 지정 색상"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "사용자 지정 기본 색상으로 사용할 HEX 값입니다."
+
+msgid "Interface density"
+msgstr "인터페이스 밀도"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "정보량과 사용 가능한 화면 공간에 맞게 간격을 조정합니다."
+
+msgid "Adaptive"
+msgstr "자동"
+
+msgid "Comfortable"
+msgstr "편안함"
+
+msgid "Compact"
+msgstr "컴팩트"

@@ -581,3 +581,18 @@ msgstr "Пользовательский цвет"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "HEX-значение для пользовательского основного цвета."
+
+msgid "Interface density"
+msgstr "Плотность интерфейса"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Настраивает интервалы с учетом плотности информации и доступной области просмотра."
+
+msgid "Adaptive"
+msgstr "Адаптивная"
+
+msgid "Comfortable"
+msgstr "Комфортная"
+
+msgid "Compact"
+msgstr "Компактная"

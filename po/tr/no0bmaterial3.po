@@ -581,3 +581,18 @@ msgstr "Özel renk"
 
 msgid "A HEX color used as the custom primary color."
 msgstr "Özel ana renk olarak kullanılacak HEX değeri."
+
+msgid "Interface density"
+msgstr "Arayüz yoğunluğu"
+
+msgid "Adjust spacing for information density and available viewport space."
+msgstr "Boşlukları bilgi yoğunluğuna ve kullanılabilir görüntüleme alanına göre ayarlayın."
+
+msgid "Adaptive"
+msgstr "Uyarlanabilir"
+
+msgid "Comfortable"
+msgstr "Rahat"
+
+msgid "Compact"
+msgstr "Kompakt"
