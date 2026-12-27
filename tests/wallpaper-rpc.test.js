@@ -45,8 +45,8 @@ except (ValueError,KeyError,IndexError,TypeError):
 uci() {
   case "$*" in
     *online_wallpaper) printf '%s\\n' "$WALLPAPER_SOURCE" ;;
-    *unsplash_api_key) printf '%s\\n' "${UNSPLASH_KEY:-unsplash-fixture}" ;;
-    *wallhaven_api_key) printf '%s\\n' "${WALLHAVEN_KEY:-wallhaven-fixture}" ;;
+    *unsplash_api_key) printf '%s\\n' "\${UNSPLASH_KEY:-unsplash-fixture}" ;;
+    *wallhaven_api_key) printf '%s\\n' "\${WALLHAVEN_KEY:-wallhaven-fixture}" ;;
     *use_exact_resolution) printf '1\\n' ;;
   esac
 }
