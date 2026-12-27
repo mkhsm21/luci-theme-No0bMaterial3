@@ -1370,3 +1370,107 @@ dialog > .alert-message.success {
   color: var(--md-sys-color-on-success-container);
 }
 
+/* Data surfaces — cards, interface summaries, tables and tooltips. */
+:root {
+  --md-sys-component-card-container-color: var(--md-sys-color-surface-container-low);
+  --md-sys-component-card-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-card-container-elevation: var(--md-sys-elevation-level1);
+  --md-sys-component-card-outline: var(--md-sys-color-outline-variant);
+  --md-sys-component-table-header-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-table-header-text: var(--md-sys-color-on-surface);
+  --md-sys-component-table-row-hover: var(--md-sys-color-surface-container-high);
+  --md-sys-component-table-row-alternate: var(--md-sys-color-surface-container-low);
+  --md-sys-component-tooltip-color: var(--md-sys-color-inverse-surface);
+  --md-sys-component-tooltip-text: var(--md-sys-color-inverse-on-surface);
+  --md-sys-component-tooltip-elevation: var(--md-sys-elevation-level2);
+}
+
+.cbi-section,
+.cbi-section-error,
+[data-tab-title],
+.ifacebox,
+.native-page-card {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-component-card-container-color);
+  border: 1px solid var(--md-sys-component-card-outline);
+  border-radius: var(--md-sys-component-card-container-shape);
+  box-shadow: var(--md-sys-component-card-container-elevation);
+}
+.cbi-modal .cbi-section,
+.cbi-section .cbi-section {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.ifacebox {
+  min-width: 0;
+  overflow: hidden;
+}
+.ifacebox-head {
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+.ifacebox-head.active {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+}
+.ifacebox-head.active * {
+  color: inherit;
+}
+.ifacebox-body {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+/* Data tables use tonal headers and restrained row separation. */
+table,
+.table {
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline-variant);
+}
+table :where(th, .th),
+.table :where(.th, .cbi-section-table-titles .cbi-section-table-cell) {
+  color: var(--md-sys-component-table-header-text);
+  background-color: var(--md-sys-component-table-header-color);
+  font-family: var(--md-sys-typescale-label-medium-font-family);
+  font-size: var(--md-sys-typescale-label-medium-font-size);
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing);
+}
+table :where(td, th),
+.table :where(.td, .th) {
+  border-color: var(--md-sys-color-outline-variant);
+}
+table tbody tr + tr,
+.table > .tbody > .tr + .tr {
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+table tbody tr:nth-child(even),
+.table > .tbody > .tr:nth-child(even) {
+  background-color: var(--md-sys-component-table-row-alternate);
+}
+table tbody tr:hover,
+.table > .tbody > .tr:hover {
+  background-color: var(--md-sys-component-table-row-hover);
+}
+.tr.placeholder,
+.table .tr.placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Tooltips behave as elevated inverse-surface containers. */
+.cbi-tooltip {
+  color: var(--md-sys-component-tooltip-text);
+  background-color: var(--md-sys-component-tooltip-color);
+  border: 1px solid color-mix(in srgb, var(--md-sys-component-tooltip-text) 18%, transparent);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-component-tooltip-elevation);
+  font-family: var(--md-sys-typescale-body-small-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  font-weight: var(--md-sys-typescale-body-small-font-weight);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+}
+

@@ -221,3 +221,23 @@ test('dialogs and overlays consume Material 3 scrim, surface, elevation and sema
   ])
     assert.ok(source.includes(selector), selector);
 });
+
+
+test('data surfaces bind cards, tables and tooltips to Material 3 semantic roles', () => {
+  for (const declaration of [
+    '--md-sys-component-card-container-color: var(--md-sys-color-surface-container-low)',
+    '--md-sys-component-card-outline: var(--md-sys-color-outline-variant)',
+    '--md-sys-component-table-header-color: var(--md-sys-color-surface-container-high)',
+    '--md-sys-component-table-row-hover: var(--md-sys-color-surface-container-high)',
+    '--md-sys-component-tooltip-color: var(--md-sys-color-inverse-surface)',
+    '--md-sys-component-tooltip-text: var(--md-sys-color-inverse-on-surface)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.ifacebox-head.active',
+    'table tbody tr:hover',
+    '.table > .tbody > .tr:hover',
+    '.cbi-tooltip'
+  ])
+    assert.ok(source.includes(selector), selector);
+});
