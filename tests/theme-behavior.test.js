@@ -314,7 +314,7 @@ jsonfilter() { return 1; }
 		writeFileSync(script, source.replace(imports, stub)
 			.replace('WGET=/usr/libexec/wget-ssl', `WGET="${downloader}"`)
 			.replace('CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"', 'CACHE="$TEST_CACHE"')
-			.replace('WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
+			.replace('WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
 		for (const wallpaper of ['unsplash', 'unsplash_123']) {
 			const output = execFileSync('sh', [script, 'call', 'get_url'], {
 				input: '{}\n', encoding: 'utf8',
