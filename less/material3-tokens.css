@@ -754,3 +754,82 @@ input:where([type="button"], [type="submit"], [type="reset"]) {
   min-height: var(--md-sys-size-control-height);
 }
 
+/* -------------------------------------------------------------------------
+ * Motion, state layers and accessibility
+ * ---------------------------------------------------------------------- */
+.m3-motion-standard {
+  transition-timing-function: var(--md-sys-motion-easing-standard);
+}
+.m3-motion-emphasized {
+  transition-timing-function: var(--md-sys-motion-easing-emphasized);
+}
+.m3-state-layer-host {
+  position: relative;
+  isolation: isolate;
+}
+.m3-state-layer-host::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+@media (hover: hover) {
+  .m3-state-layer-host:hover::after {
+    opacity: var(--md-sys-state-hover-opacity);
+  }
+}
+.m3-state-layer-host:focus-visible::after,
+.m3-state-layer-host:focus-within::after {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+.m3-state-layer-host:active::after {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+.m3-state-layer-host[aria-disabled="true"]::after,
+.m3-state-layer-host:disabled::after,
+.m3-state-layer-host[disabled]::after {
+  opacity: var(--md-sys-state-disabled-container-opacity);
+}
+
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+::selection {
+  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary);
+}
+@media (prefers-contrast: more) {
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+  :where(input, select, textarea, .cbi-dropdown) {
+    border-color: var(--md-sys-color-outline);
+  }
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .m3-state-layer-host::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
