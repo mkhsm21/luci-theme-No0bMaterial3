@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, '..');
 const pageFix = fs.readFileSync(path.join(root, 'less/page-fix.less'), 'utf8');
 const adguard = fs.readFileSync(path.join(root, 'less/pages/adguardhome.less'), 'utf8');
 const nikki = fs.readFileSync(path.join(root, 'less/pages/nikki.less'), 'utf8');
+const internet = fs.readFileSync(path.join(root, 'less/pages/internet-detector.less'), 'utf8');
 
 test('AdGuard Home and Nikki adapters are imported and route-scoped', () => {
   assert.match(pageFix, /@import "pages\/adguardhome\.less";/);
@@ -38,4 +39,14 @@ test('Nikki editor and logs use accessible local monospace controls without taki
   assert.match(nikki, /overflow:\s*auto/);
   assert.match(nikki, /focus-visible/);
   assert.doesNotMatch(nikki, /setInterval|setTimeout|poll\.add|poll\.remove|rpc\.declare|uci\.set/);
+});
+
+test('Internet Detector status uses scoped Material 3 semantic roles without changing probe behavior', () => {
+  assert.match(pageFix, /@import "pages\/internet-detector\.less";/);
+  assert.match(internet, /body\[data-page\^="admin-status-overview"\]/);
+  assert.match(internet, /--md-sys-color-success-container/);
+  assert.match(internet, /--md-sys-color-error-container/);
+  assert.match(internet, /--md-sys-color-on-success-container/);
+  assert.match(internet, /--md-sys-color-on-error-container/);
+  assert.doesNotMatch(internet, /setInterval|setTimeout|fs\.exec|ping|checkInterval/);
 });
