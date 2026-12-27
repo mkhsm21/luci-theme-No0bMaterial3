@@ -23,3 +23,14 @@ No0bMaterial3 release records.
 
 Retain the repository's LICENSE file and all applicable file-level
 copyright and license notices when modifying or distributing the source.
+
+## Font asset policy
+
+The theme uses a local system font stack (`Roboto`, `Noto Sans`, and platform
+sans-serif fallbacks) and does not bundle webfont binaries. This avoids an
+unverified redistribution grant for the former TypoGraphica asset and avoids
+relying on a Google Sans binary whose exact upstream build could not be
+established from the repository provenance. No CDN or remote font request is
+required. If a bundled font is proposed in future, include its exact upstream
+version, license text, copyright notice, and redistribution verification
+before adding the binary.
