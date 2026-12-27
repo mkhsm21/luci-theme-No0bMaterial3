@@ -145,3 +145,22 @@ test('desktop shell maps top app bar and navigation drawer to Material 3 semanti
     assert.ok(source.includes(declaration), declaration);
   assert.ok(source.includes('.main-left .nav > li > :is(a, button):first-child.active'));
 });
+
+
+test('native selection controls and feedback components use semantic status roles', () => {
+  for (const declaration of [
+    '--danger-bg: var(--md-sys-color-error-container)',
+    '--success-bg: var(--md-sys-color-success-container)',
+    '--warning-bg: var(--md-sys-color-warning-container)',
+    '--notice-bg: var(--md-sys-color-info-container)',
+    '--progress-bg: var(--md-sys-color-surface-container-high)',
+    '--progress-fill: var(--md-sys-color-primary)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  assert.ok(source.includes('input:is([type="checkbox"], [type="radio"])'));
+  assert.ok(source.includes('accent-color: var(--md-sys-color-primary)'));
+  assert.ok(source.includes('.label:is(.success, .positive)'));
+  assert.ok(source.includes('.label:is(.warning, .caution)'));
+  assert.ok(source.includes('.label:is(.danger, .error, .negative)'));
+  assert.ok(source.includes('.label:is(.notice, .info)'));
+});

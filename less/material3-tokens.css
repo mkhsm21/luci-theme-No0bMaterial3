@@ -977,3 +977,93 @@ table :where(th, td),
   margin-top: calc(var(--md-sys-layout-navigation-item-icon-size) / -2);
 }
 
+/* Status, feedback and native selection controls share semantic roles. */
+:root {
+  --danger-bg: var(--md-sys-color-error-container);
+  --error-bg: var(--md-sys-color-error-container);
+  --success-bg: var(--md-sys-color-success-container);
+  --warning-bg: var(--md-sys-color-warning-container);
+  --notice-bg: var(--md-sys-color-info-container);
+  --negative-bg: var(--md-sys-color-error-container);
+
+  --feedback-text: var(--md-sys-color-on-surface);
+  --notice-text: var(--md-sys-color-on-info-container);
+  --label-bg: var(--md-sys-color-surface-variant);
+  --warning-badge-bg: var(--md-sys-color-warning-container);
+  --warning-heading-bg: var(--md-sys-color-warning-container);
+  --warning-heading-color: var(--md-sys-color-on-warning-container);
+  --feedback-heading-bg: var(--md-sys-color-surface-container-high);
+  --feedback-heading-text: var(--md-sys-color-on-surface);
+
+  --reset-bg: var(--md-sys-color-warning-container);
+  --reset-border: var(--md-sys-color-outline);
+  --reset-action-bg: var(--md-sys-color-error);
+  --success-action-bg: var(--md-sys-color-success);
+  --success-action-border: var(--md-sys-color-outline);
+  --warning-action-bg: var(--md-sys-color-warning);
+  --neutral-action-bg: var(--md-sys-color-surface-container-high);
+  --progress-bg: var(--md-sys-color-surface-container-high);
+  --progress-fill: var(--md-sys-color-primary);
+}
+
+/* Native controls preserve platform behavior while following the active seed. */
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--md-sys-color-primary);
+}
+input[type="checkbox"] {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* Feedback surfaces pair container roles with their accessible foregrounds. */
+.danger {
+  color: var(--md-sys-color-on-error-container) !important;
+}
+.warning {
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+.success {
+  color: var(--md-sys-color-on-success-container) !important;
+}
+.notice {
+  color: var(--md-sys-color-on-info-container) !important;
+}
+.alert.error,
+.alert-message.error {
+  color: var(--md-sys-color-on-error-container);
+  background-color: var(--md-sys-color-error-container);
+}
+.label,
+.badge,
+.cbi-badge {
+  text-transform: none;
+  font-weight: var(--md-sys-typescale-label-medium-font-weight);
+  color: var(--md-sys-color-on-surface-variant) !important;
+  background-color: var(--md-sys-color-surface-variant);
+}
+.label:is(.success, .positive),
+.badge:is(.success, .positive) {
+  color: var(--md-sys-color-on-success-container) !important;
+  background-color: var(--md-sys-color-success-container) !important;
+}
+.label:is(.warning, .caution),
+.badge:is(.warning, .caution) {
+  color: var(--md-sys-color-on-warning-container) !important;
+  background-color: var(--md-sys-color-warning-container) !important;
+}
+.label:is(.danger, .error, .negative),
+.badge:is(.danger, .error, .negative) {
+  color: var(--md-sys-color-on-error-container) !important;
+  background-color: var(--md-sys-color-error-container) !important;
+}
+.label:is(.notice, .info),
+.badge:is(.notice, .info) {
+  color: var(--md-sys-color-on-info-container) !important;
+  background-color: var(--md-sys-color-info-container) !important;
+}
+.cbi-progressbar::before {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+.cbi-progressbar > div {
+  background-color: var(--md-sys-color-primary);
+}
+
