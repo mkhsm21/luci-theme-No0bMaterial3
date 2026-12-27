@@ -96,6 +96,21 @@ sh tools/build-theme-assets.sh
 
 Review `base.css`, `admin.css`, `cascade.css`, `material3-tokens.css` and `js-version`. The Material 3 token stylesheet is copied from `less/material3-tokens.css` by the build script. Do not edit the packaged copy instead of updating its source.
 
+Page-specific LuCI and plugin adapters live in `less/pages/` and are
+registered through `less/page-fix.less`. Keep shared components in
+`less/components/`; page adapters should only handle markup or behavior that
+is unique to a page or application. The `tests/page-adapters.test.js` check
+ensures every page adapter is imported exactly once and that the adapter layer
+remains between shared components and responsive rules.
+
+Material 3 semantic component roles are authored in
+`less/material3-tokens.css` and packaged as
+`htdocs/luci-static/no0bmaterial3/css/material3-tokens.css`. Use those roles
+for cards, forms, buttons, navigation, tabs, menus, dialogs, status feedback,
+tables, tooltips and data-visualization series. Preserve plugin-specific DOM
+and state markers, but map their presentation to the active palette where
+possible.
+
 ## LuCI templates and Ucode
 
 Theme templates are stored in `ucode/template/themes/no0bmaterial3/`.
