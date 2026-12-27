@@ -1291,3 +1291,82 @@ input[type="checkbox"][role="switch"]:disabled {
   outline-color: var(--md-sys-color-primary);
 }
 
+/* Dialogs and overlays — Material 3 scrim, surface, elevation and typography. */
+:root {
+  --md-sys-component-dialog-container-color: var(--md-sys-color-surface-container-high);
+  --md-sys-component-dialog-container-outline: var(--md-sys-color-outline-variant);
+  --md-sys-component-dialog-container-elevation: var(--md-sys-elevation-level3);
+  --md-sys-component-dialog-scrim: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  --md-sys-component-dialog-headline-font: var(--md-sys-typescale-headline-small-font-family);
+  --md-sys-component-dialog-headline-size: var(--md-sys-typescale-headline-small-font-size);
+  --md-sys-component-dialog-headline-line-height: var(--md-sys-typescale-headline-small-line-height);
+}
+
+#modal_overlay {
+  background: var(--md-sys-component-dialog-scrim);
+  transition:
+    opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+.modal,
+dialog {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-component-dialog-container-color);
+  border: 1px solid var(--md-sys-component-dialog-container-outline);
+  border-radius: var(--md-sys-component-dialog-container-shape);
+  box-shadow: var(--md-sys-component-dialog-container-elevation);
+}
+.modal > h4,
+dialog > h1,
+dialog > h2,
+dialog > h3,
+dialog > h4 {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-component-dialog-headline-font);
+  font-size: var(--md-sys-component-dialog-headline-size);
+  font-weight: var(--md-sys-typescale-headline-small-font-weight);
+  line-height: var(--md-sys-component-dialog-headline-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing);
+}
+.modal > p,
+dialog > p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.modal .right:has(> :is(.btn, .cbi-button)),
+.modal .button-row {
+  gap: var(--md-sys-spacing-2);
+}
+.modal .right > .btn,
+.modal .right > .cbi-button,
+.modal .button-row > .btn,
+.modal .button-row > .cbi-button {
+  min-height: var(--md-sys-size-touch-target);
+  border-radius: var(--md-sys-component-button-container-shape);
+}
+.modal > .alert-message,
+dialog > .alert-message {
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+.modal > .alert-message.error,
+.modal > .alert-message.danger,
+dialog > .alert-message.error,
+dialog > .alert-message.danger {
+  border-color: var(--md-sys-color-error);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.modal > .alert-message.warning,
+dialog > .alert-message.warning {
+  border-color: var(--md-sys-color-warning);
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+.modal > .alert-message.success,
+dialog > .alert-message.success {
+  border-color: var(--md-sys-color-success);
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+

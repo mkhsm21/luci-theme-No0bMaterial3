@@ -202,3 +202,22 @@ test('tabs, menus and dynamic lists use Material 3 surface, shape and state role
   ])
     assert.ok(source.includes(selector), selector);
 });
+
+
+test('dialogs and overlays consume Material 3 scrim, surface, elevation and semantic status roles', () => {
+  for (const declaration of [
+    '--md-sys-component-dialog-container-color: var(--md-sys-color-surface-container-high)',
+    '--md-sys-component-dialog-container-outline: var(--md-sys-color-outline-variant)',
+    '--md-sys-component-dialog-container-elevation: var(--md-sys-elevation-level3)',
+    '--md-sys-component-dialog-headline-size: var(--md-sys-typescale-headline-small-font-size)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '#modal_overlay',
+    '.modal > h4',
+    '.modal > .alert-message.error',
+    '.modal > .alert-message.warning',
+    '.modal > .alert-message.success'
+  ])
+    assert.ok(source.includes(selector), selector);
+});
