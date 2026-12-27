@@ -19,9 +19,9 @@ This inventory compares Git blob SHA values and byte sizes for the bundled stati
 
 A tree comparison of the current candidate branch against the upstream Argon tree found **48 image/icon assets** in the current `htdocs/luci-static/no0bmaterial3/` namespace:
 
-- **41 assets are byte-identical** to their corresponding Argon upstream paths.
+- **40 assets remain byte-identical** to their corresponding Argon upstream paths after removal of the unverified wallpaper.
 - **5 assets are modified** in the current tree and carry No0bMaterial3 branding: `favicon.ico`, `icon/android-icon-192x192.png`, `icon/apple-icon-144x144.png`, `icon/favicon-16x16.png` and `icon/favicon-32x32.png`.
-- **2 assets have no upstream counterpart**: `icon/no0bmaterial3.svg` and `img/no0bmaterial3.svg`. They are project-branded vector assets.
+- **3 assets have no upstream counterpart**: `icon/no0bmaterial3.svg`, `img/no0bmaterial3.svg` and the project-created `img/background-default.svg`. They are project-branded/original assets.
 
 The 41 identical assets include the 28-icon SVG catalogue, the volume control icons, the blank fallback image and the inherited login wallpaper. Their matching current/upstream SHA-1 blob IDs were compared through the Git trees; the comparison is recorded here as source provenance, not as a new cryptographic licence attestation.
 
