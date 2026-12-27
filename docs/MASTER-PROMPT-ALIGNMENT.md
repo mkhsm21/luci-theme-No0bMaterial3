@@ -64,7 +64,7 @@ The latest available device snapshot dated 2026-12-27 reports:
 - `NoobGlass` and `Argon` are registered in `luci.themes`, but are not the active `mediaurlbase` in that snapshot.
 - No `luci-mod-dashboard` package was found in the captured installed-package list.
 
-This is a dated snapshot, not a live query. It does not authorise router-side changes. Do not assume that r14 is installed.
+This is a dated snapshot, not a live query. It does not authorise router-side changes. Do not assume that r15 is installed.
 
 ## 5. Source CI evidence
 
