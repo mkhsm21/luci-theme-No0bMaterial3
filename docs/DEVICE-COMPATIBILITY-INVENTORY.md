@@ -30,18 +30,18 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 |---|---|---|---|
 | `luci-app-3ginfo-lite` | `1.0.78` | `less/pages/3ginfo-lite.less`; scoped to `admin/modem/3ginfo-lite/*`, covers native two-column status tables, signal badges and `.cbi-progressbar` widgets | Dedicated source adapter present; live browser QA pending |
 | `luci-app-adguardhome` | `2.0.0.3-r1` | `less/pages/adguardhome.less`; scoped to `admin/services/adguardhome`, maps Running/Not running status output to semantic success/error containers | Dedicated source adapter present; live browser QA pending |
-| `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix.less` exists | Possible mapping; confirm route and DOM before claiming coverage |
+| `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix-plus.less`; scoped to `admin/network/bandix_plus`, bridges the add-on's `theme-light`/`theme-dark` variables to active Material 3 tokens | Dedicated source adapter present; live browser QA pending |
 | `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab.less` and `crontabhelper.less` exist | Possible mapping; confirm exact page coverage |
 | `luci-app-diskman` | `0.2.13-r4` | `less/pages/diskman.less` | Dedicated adapter present; live QA pending |
 | `luci-app-internet-detector` | `1.7.0-r1` | `less/pages/internet-detector.less`; scoped to the Overview status include `.id-connected`/`.id-disconnected`, maps status colors to semantic success/error roles | Dedicated source adapter present; live browser QA pending |
 | `luci-app-modemdata` | `1.0.32` | `less/pages/modemdata.less`; scoped to `admin/modem/modemdata/*`, maps connection/signal states, interface cards, diagnostics output and modal surfaces to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
 | `luci-app-nikki` | `1.26.2-r1` | `less/pages/nikki.less`; scoped to `admin/services/nikki/*`, styles native CBI text editor/log views with a responsive monospace control | Dedicated source adapter present; live browser QA pending |
 | `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
-| `luci-app-ramfree` | `1.0-r3` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
-| `luci-app-remote-pro` | `2.0.0` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
-| `luci-app-sms-tool-js` | `2.0.41` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-ramfree` | `1.0-r3` | Upstream `view/ramfree.js` runs `sync` and `sysctl -w vm.drop_caches=3` in `load()`, then redirects to LuCI root; no rendered theme-owned UI | No page adapter applicable; do not add theme styling or change the add-on's memory-clearing behavior |
+| `luci-app-remote-pro` | `2.0.0` | Public repository `lutfiwidianto/luci-app-remote-pro` exposes only `README.md` and `version.json` at the inspected branch; no LuCI view/CSS files were available to inspect | Adapter deferred until exact installed route and rendered DOM/source are available |
+| `luci-app-sms-tool-js` | `2.0.41` | `less/pages/sms-tool-js.less`; scoped to six modem messaging routes, adapts SMS table, command output, progress and narrow-screen layout | Dedicated source adapter present; live browser QA pending |
 | `luci-app-tailscale` | `1.2.6-r1` | `less/pages/tailscale.less` | Dedicated adapter present; live QA pending |
-| `luci-app-tomato-tunnel` | `1.8.2-r1` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-tomato-tunnel` | `1.8.2-r1` | `less/pages/tomato-tunnel.less`; scoped to `admin/services/tomato-tunnel`, maps its own cards, tiles, charts, status and logs to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
 | `luci-app-ttyd` | `26.209.74111~9268532` | `less/pages/ttyd.less` | Dedicated adapter present; live QA pending |
 | `luci-app-package-manager` | `26.209.74111~9268532` | `less/pages/package-manager.less` and `package-manager-legacy.less` | Dedicated adapter present; live QA pending |
 
@@ -63,7 +63,7 @@ Their presence is not evidence that those packages are installed on this router 
 
 1. **3ginfo-lite, modemdata, AdGuard Home, Nikki and Internet Detector:** live-check each adapter separately. These pages use different DOM and styling contracts; do not assume one adapter covers another.
 2. **AdGuard Home and Nikki:** live-check the new route-scoped status/editor adapters, especially service-state refresh, tab behavior and log/editor usability.
-3. **RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel:** inspect exact installed page markup before writing adapters. Bandix Plus and Crontab Wizard remain probable mappings needing route/DOM confirmation.
+3. **Remote Pro:** capture exact installed route and rendered DOM because its public repository exposes no view/CSS source. **Crontab Wizard:** confirm whether existing Crontab adapters match the installed page route/DOM. RAMFree has no UI to theme.
 4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
 
 ## Modem add-on source audit
@@ -92,6 +92,15 @@ Automated adapter assertions are in `tests/third-party-adapters.test.js`.
 The captured upstream `luci-app-internet-detector` source adds a status include to the LuCI overview page. Its JavaScript injects global CSS variables for connected/disconnected colors, targets `:root[data-darkmode="true"]`, and emits `.id-connected`, `.id-disconnected` and `.id-label-status` elements. The new adapter is scoped to the overview route, overrides the add-on's inherited color variables and maps the two status states to Material 3 semantic success/error containers. It does not modify the add-on's ping hosts, probe behavior or configured check interval.
 
 Automated coverage is included in `tests/third-party-adapters.test.js`.
+
+
+## SMS Tool JS, Tomato Tunnel and Bandix Plus source audit
+
+- **SMS Tool JS:** upstream menu registers six pages beneath `admin/modem/luci-app-sms-tool-js`: received messages, send messages, call log, USSD, AT commands and configuration/support. The received-message view injects global `th, td` rules and a `data-darkmode` selector; command pages render status output and modem controls. The new `less/pages/sms-tool-js.less` scopes the theme treatment to those routes, styles `#smsTable`, command output, progress bars and mobile table overflow. It does not execute modem commands, change SMS RPC, or own form actions. Live navigation-away testing is important because the add-on inserts its own style element into `document.head`.
+- **Tomato Tunnel:** upstream menu uses `admin/services/tomato-tunnel`. Its view loads a dynamic `app.js` and a separate `tt.css`; the add-on owns service operations, logs, charts and status. The new `less/pages/tomato-tunnel.less` maps the confirmed `.tt-*` component classes to semantic surfaces, status roles, chart colors and responsive sizing. No service, RPC or dynamic-loader behavior was changed.
+- **Bandix Plus:** upstream menu routes to `admin/network/bandix_plus/index` and `settings`. Its view injects layout CSS, loads an external status stylesheet and derives a `theme-light`/`theme-dark` class from a theme detector that does not recognize the No0bMaterial3 root mode attribute. The new `less/pages/bandix-plus.less` overrides the add-on's `--bplus-*` semantic variables for both classes using live Material 3 tokens, with route-scoped layouts for its existing cards, panels, tables and modal components. Polling, charts, data APIs and preference storage remain add-on-owned.
+
+Automated assertions for these adapters are in `tests/remaining-addons.test.js`.
 
 ## Evidence limitations
 
