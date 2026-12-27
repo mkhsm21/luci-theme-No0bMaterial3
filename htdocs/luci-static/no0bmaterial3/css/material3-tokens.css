@@ -926,3 +926,54 @@ table :where(th, td),
   }
 }
 
+/* Desktop application shell — Material 3 top app bar and navigation drawer. */
+:root {
+  --header-bg: var(--md-sys-color-surface-container);
+  --header-color: var(--md-sys-color-on-surface);
+  --menu-color: var(--md-sys-color-on-surface-variant);
+  --menu-highlight-text: var(--md-sys-color-on-secondary-container);
+  --menu-highlight-bg: var(--md-sys-color-secondary-container);
+  --menu-hover-text: var(--md-sys-color-on-surface);
+  --menu-hover-bg: var(--md-sys-color-surface-container-high);
+
+  --md-sys-layout-navigation-item-height: 3rem;
+  --md-sys-layout-navigation-item-inset-inline: var(--md-sys-spacing-3);
+  --md-sys-layout-navigation-item-icon-size: 1.25rem;
+  --md-sys-component-navigation-item-container-shape: var(--radius-pill);
+}
+
+.main-left .nav > li > :is(a, button):first-child {
+  min-height: var(--md-sys-layout-navigation-item-height);
+  padding-block: var(--md-sys-spacing-3);
+  padding-inline-end: var(--md-sys-layout-navigation-item-inset-inline);
+  border-radius: var(--md-sys-component-navigation-item-container-shape);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  transition:
+    color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+.main-left .nav > li > :is(a, button):first-child.active {
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+.main-left .nav > li > :is(a, button):first-child.active::after {
+  color: var(--md-sys-color-on-secondary-container);
+}
+@media (hover: hover) {
+  .main-left .nav > li > :is(a, button):first-child:hover:not(.active) {
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
+  }
+  .main-left .nav > li > :is(a, button):first-child:hover:not(.active) .menu-icon {
+    color: var(--md-sys-color-primary);
+  }
+}
+.main-left .nav > li > :is(a, button):first-child .menu-icon {
+  width: var(--md-sys-layout-navigation-item-icon-size);
+  height: var(--md-sys-layout-navigation-item-icon-size);
+  margin-top: calc(var(--md-sys-layout-navigation-item-icon-size) / -2);
+}
+
