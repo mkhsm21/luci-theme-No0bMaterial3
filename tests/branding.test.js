@@ -133,12 +133,19 @@ test('pending uploads prevent overlapping updates and leave controls usable afte
 });
 
 
+
 test('default wordmark is an accessible vector using active Material 3 semantic colors', () => {
-	assert.match(wordmarkTemplate, /<span class="no0bmaterial3-wordmark" role="img" aria-label="No0bWRT">/);
-	assert.match(wordmarkTemplate, /<svg[\\s\\S]*?viewBox="0 0 130 30"/);
-	assert.match(wordmarkTemplate, /class="no0bmaterial3-wordmark-primary"[^>]*>No0b<\\/text>/);
-	assert.match(wordmarkTemplate, /class="no0bmaterial3-wordmark-secondary"[^>]*>WRT<\\/text>/);
-	assert.match(headTemplate, /\\.no0bmaterial3-wordmark-primary\\s*\\{\\s*fill:\\s*var\\(--md-sys-color-primary\\);\\s*\\}/);
-	assert.match(headTemplate, /\\.no0bmaterial3-wordmark-secondary\\s*\\{\\s*fill:\\s*var\\(--md-sys-color-secondary\\);\\s*\\}/);
-	assert.doesNotMatch(headTemplate, /--no0bmaterial3-wordmark-(?:primary|secondary):/);
+	assert.ok(wordmarkTemplate.includes('<span class="no0bmaterial3-wordmark" role="img" aria-label="No0bWRT">'));
+	assert.ok(wordmarkTemplate.includes('<svg'));
+	assert.ok(wordmarkTemplate.includes('viewBox="0 0 130 30"'));
+	assert.ok(wordmarkTemplate.includes('class="no0bmaterial3-wordmark-primary" x="0"'));
+	assert.ok(wordmarkTemplate.includes('class="no0bmaterial3-wordmark-secondary" x="64"'));
+	assert.ok(headTemplate.includes('.no0bmaterial3-wordmark-primary {'));
+	assert.ok(headTemplate.includes('fill: var(--md-sys-color-primary);'));
+	assert.ok(headTemplate.includes('.no0bmaterial3-wordmark-secondary {'));
+	assert.ok(headTemplate.includes('fill: var(--md-sys-color-secondary);'));
+	assert.ok(headTemplate.includes('for (let role in material3_light)'));
+	assert.ok(headTemplate.includes('for (let role in material3_dark)'));
+	assert.ok(!headTemplate.includes('--no0bmaterial3-wordmark-primary:'));
+	assert.ok(!headTemplate.includes('--no0bmaterial3-wordmark-secondary:'));
 });
