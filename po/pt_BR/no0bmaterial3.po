@@ -24,10 +24,6 @@ msgstr "0 transparente - 1 opaco (sugestão: transparente: 0 ou translúcido: 0.
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "Uma cor HEX (padrão: #A1A58A)."
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "Uma cor HEX (padrão: #40574B)."
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "Ação"
