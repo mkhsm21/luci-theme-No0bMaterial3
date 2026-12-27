@@ -117,6 +117,78 @@
 			--blur-opacity-light:{{ blur_opacity }};
 			--blur-radius-dark:{{ blur_radius_dark }}px;
 			--blur-opacity-dark:{{ blur_opacity_dark }};
+			--no0bmaterial3-wordmark-primary: var(--light-primary);
+			--no0bmaterial3-wordmark-secondary: var(--dark-primary);
+		}
+		:root[data-argon-mode="dark"] {
+			--no0bmaterial3-wordmark-primary: var(--dark-primary);
+			--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
+		}
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
+				--no0bmaterial3-wordmark-primary: var(--dark-primary);
+				--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
+			}
+		}
+		.no0bmaterial3-wordmark {
+			display: inline-flex;
+			align-items: baseline;
+			gap: .015em;
+			font-family: var(--font-family-sans-serif, sans-serif);
+			font-size: 1.55rem;
+			font-weight: 700;
+			letter-spacing: -.055em;
+			line-height: 1;
+			white-space: nowrap;
+			text-decoration: none;
+			vertical-align: middle;
+		}
+		.no0bmaterial3-wordmark-primary {
+			color: var(--no0bmaterial3-wordmark-primary);
+		}
+		.no0bmaterial3-wordmark-secondary {
+			color: var(--no0bmaterial3-wordmark-secondary);
+		}
+		.no0bmaterial3-brand-hostname {
+			color: var(--muted-text);
+			font-family: var(--font-family-sans-serif, sans-serif);
+			font-size: .7rem;
+			font-weight: 500;
+			letter-spacing: .025em;
+			line-height: 1.2;
+			text-align: center;
+		}
+		.main-left .sidenav-header .no0bmaterial3-sidebar-brand {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: .35rem;
+			width: 100%;
+			font-size: 1rem;
+			line-height: 1.2;
+			text-decoration: none;
+			text-wrap: nowrap;
+		}
+		.no0bmaterial3-sidebar-brand .no0bmaterial3-wordmark {
+			font-size: 1.5rem;
+		}
+		.no0bmaterial3-header-brand {
+			display: inline-flex;
+			align-items: center;
+			text-decoration: none;
+		}
+		.no0bmaterial3-header-brand .no0bmaterial3-wordmark {
+			font-size: 1.15rem;
+		}
+		.login-page .login-form .brand.no0bmaterial3-login-brand {
+			flex-direction: column;
+			justify-content: center;
+			gap: .5rem;
+			text-align: center;
+			text-decoration: none;
+		}
+		.no0bmaterial3-login-brand .no0bmaterial3-wordmark {
+			font-size: 2rem;
 		}
 	</style>
 	<!-- Stylesheets -->

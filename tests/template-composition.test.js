@@ -26,6 +26,27 @@ test('No0bMaterial3 browser and PWA icons use project-owned assets', () => {
 	assert.match(fs.readFileSync(path.join(root, 'img/no0bmaterial3.svg'), 'utf8'), /<title id="title">No0bMaterial3<\/title>/);
 });
 
+test('No0bWRT wordmark uses live palette tokens on the application sidebar and default login', () => {
+	const renderer = createRenderer(templates);
+	try {
+		for (const entry of ['application', 'sysauth']) {
+			const { html } = renderer.render(entry, { settings: { primary: '#6750A4', mode: 'normal' } });
+			assert.match(html, /class="no0bmaterial3-wordmark"/);
+			assert.match(html, /class="no0bmaterial3-wordmark-primary" aria-hidden="true">No0b/);
+			assert.match(html, /class="no0bmaterial3-wordmark-secondary" aria-hidden="true">WRT/);
+			assert.match(html, /--no0bmaterial3-wordmark-primary: var\(--light-primary\);/);
+			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--dark-primary\);/);
+			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--dark-link-color\);/);
+		}
+		const application = renderer.render('application', {}).html;
+		assert.match(application, /class="no0bmaterial3-sidebar-brand"/);
+		assert.match(application, /class="no0bmaterial3-header-brand"/);
+		const custom = renderer.render('sysauth', { branding: { logo: 'custom.png' } }).html;
+		assert.match(custom, /branding\/custom\.png/);
+		assert.doesNotMatch(custom, /class="no0bmaterial3-login-brand"/);
+	} finally { renderer.close(); }
+});
+
 test('application and login compose the same head with their own resource boundaries', () => {
 	const renderer = createRenderer(templates);
 	try {
@@ -242,7 +263,8 @@ test('login partials retain image/video, branding and authentication scope and s
 		});
 		assert.match(html, /data-login-style="centered"/);
 		assert.match(html, /\/branding\/custom.png/);
-		assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\.svg"/);
+		assert.match(html, /src="\/luci-static\/no0bmaterial3\/branding\/custom\.png"/);
+		assert.doesNotMatch(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\.svg"/);
 		assert.match(html, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
 		assert.doesNotMatch(html, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		assert.match(html, /<video loop muted playsinline id="video"/);
@@ -259,7 +281,9 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(application, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
 		assert.doesNotMatch(application, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		const image = renderer.render('sysauth', { configExists: false, backgrounds: [] }).html;
-		assert.match(image, /src="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\.svg"/);
+		assert.match(image, /class="no0bmaterial3-wordmark"/);
+		assert.match(image, />No0b<\/span><span class="no0bmaterial3-wordmark-secondary"/);
+		assert.match(image, /aria-label="No0bWRT"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
 		assert.match(image, /img\/bg1.webp/);

@@ -1,0 +1,4 @@
+{# Shared, palette-aware No0bWRT typographic brand mark. #}
+<span class="no0bmaterial3-wordmark" role="img" aria-label="No0bWRT">
+	<span class="no0bmaterial3-wordmark-primary" aria-hidden="true">No0b</span><span class="no0bmaterial3-wordmark-secondary" aria-hidden="true">WRT</span>
+</span>
