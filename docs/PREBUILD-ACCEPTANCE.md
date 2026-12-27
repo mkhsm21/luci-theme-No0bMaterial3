@@ -1,0 +1,146 @@
+# No0bMaterial3 — Pre-build Acceptance Matrix
+
+**Candidate:** `0.1.1-r14`  
+**Working branch:** `phase-2.4-prebuild-acceptance-audit`  
+**Parent candidate:** `phase-2.3.13-r14-progressbar-responsive`  
+**Purpose:** complete source, design, compatibility, accessibility, documentation and pre-install QA before intentionally building release IPK/APK packages.
+
+This document separates checks that can be completed before packaging from checks that, by definition, require a built package or a live OpenWrt installation. A successful source test is not evidence of visual correctness on every LuCI page or third-party application.
+
+## 1. Build policy
+
+- Routine pull-request CI runs source validation only.
+- The reusable package build is gated by the explicit `build-packages` pull-request label.
+- `.github/workflows/package-build.yml` retains `workflow_dispatch` for the final, deliberate package-build stage.
+- Do not add the `build-packages` label or manually dispatch package builds until every pre-build gate in this matrix is reviewed and closed.
+- Package artifacts created by workflow run `52126142108` predate this gate. They are preliminary outputs, not approved for installation or release.
+
+## 2. Current verified baseline
+
+| Area | Evidence | State |
+|---|---|---|
+| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r14`, architecture metadata remains package-managed | Verified in source |
+| Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
+| Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte | Verified |
+| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52127197986`, job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
+| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52127197986`, job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
+| Package-build gate | Same run: `package-build` job | Skipped as intended |
+| Router changes | No router or installed package changes were made during this audit | Not performed |
+
+## 3. Existing source coverage (do not repeat without a specific failure)
+
+The repository already contains automated coverage for the following areas. The audit must confirm that the tests still correspond to the current implementation and that any new requirement is covered; mere file existence is not enough.
+
+### Design system and theming
+- Semantic Material 3 tokens, typography roles, 4px spacing, shape, elevation, motion and state-layer roles: `less/material3-tokens.css`, `tests/design-tokens.test.js`.
+- Seed-derived light/dark palette generation and input normalization: `root/usr/share/ucode/luci/no0bmaterial3-palette.uc`, `tests/palette.test.js`.
+- Appearance mode and preference behavior: `htdocs/luci-static/resources/no0bmaterial3-appearance.js`, `tests/appearance.test.js`, `tests/no0bmaterial3-config.test.js`.
+- Adaptive density and density settings are also represented in the configuration and design-token tests.
+
+### Shell, navigation and responsiveness
+- Shared LuCI shell templates: `ucode/template/themes/no0bmaterial3/`.
+- Responsive rules: `less/responsive.less`, `less/layout.less`, `less/spacing.less`.
+- Menu and navigation behavior: `htdocs/luci-static/resources/menu-no0bmaterial3.js`, `tests/menu-navigation.test.js`.
+- Page-specific adapter inventory and cascade order: `less/pages/`, `less/page-fix.less`, `tests/page-adapters.test.js`.
+
+### Components and interaction
+- Shared controls, forms, overlays, tables, tabs, lists and feedback: `less/components/`.
+- Range slider, snackbar and dynamic branding helpers: `htdocs/luci-static/resources/no0bmaterial3/`.
+- Component contracts include chips, segmented buttons, FABs, progress indicators, Snackbar and Navigation Rail: `tests/design-tokens.test.js`, `tests/snackbar.test.js`, `tests/theme-behavior.test.js`.
+
+### LuCI compatibility and application integration
+- Common LuCI component styles: `less/components/`.
+- Page-specific application compatibility: `less/pages/`.
+- Adapter registration and order: `tests/page-adapters.test.js`.
+- Browser selector fallback behavior: `htdocs/luci-static/resources/no0bmaterial3-compat.js`, `tests/browser-compat.test.js`.
+
+### Branding, login, wallpaper and settings
+- Dynamic wordmark and custom branding: `ucode/template/themes/no0bmaterial3/brand_wordmark.ut`, `root/usr/share/ucode/luci/no0bmaterial3-branding.uc`, `tests/branding.test.js`, `tests/template-composition.test.js`.
+- Login/template boundaries and resource ordering: `ucode/template/themes/no0bmaterial3/`, `tests/template-composition.test.js`, `tests/theme-behavior.test.js`.
+- Wallpaper/config RPC and media validation: `root/usr/libexec/rpcd/`, `tests/test_branding.py`, `tests/test_config_rpc.py`, `tests/wallpaper-rpc.test.js`, `tests/background-playback.test.js`.
+
+### Package safety, translations and release metadata
+- Theme registration must not change the active theme: `tests/test_theme_registration.py`.
+- Independent No0bMaterial3 configuration and no automatic Argon migration: `tests/test_no_legacy_migration.py`.
+- Translation catalog consistency: `tests/test_translations.py`.
+- Package identity and release metadata logic: `tests/test_release_package_identity.py`, `tests/test_release_packages.py`, `tests/release-behavior.test.js`.
+
+## 4. Pre-build audit gates
+
+All items below must be reviewed before allowing IPK/APK compilation.
+
+### Gate A — Requirements and architecture traceability
+- [ ] Reconcile the current Master Prompt and current project decisions against implemented source; superseded Argon/Tauri/local-build directions must not override the current independent native LuCI package scope.
+- [ ] Confirm package ID, theme ID, UCI, RPC, ACL, menu, Ucode namespace and static-resource paths are consistently No0bMaterial3.
+- [ ] Confirm no unrelated router/network/modem/firewall/firmware behavior is introduced.
+- [ ] Confirm changes remain patchable, scoped, reversible and documented.
+
+### Gate B — Design-system completeness
+- [ ] Audit semantic roles in both light and dark/system appearance, including success, warning, info and error status roles.
+- [ ] Audit Antique Celadon and Material 3 Default/custom-primary palette paths, including wordmark and login branding token inheritance.
+- [ ] Audit typography, 4px spacing, shape, tonal surfaces/elevation, responsive density and motion token consumption across shared components.
+- [ ] Check that component styles do not bypass semantic tokens with arbitrary hard-coded palette values without a documented exception.
+
+### Gate C — Shell and responsive behavior
+- [ ] Audit desktop sidebar/topbar, tablet navigation rail and mobile drawer/bottom navigation as one navigation contract.
+- [ ] Check breakpoint agreement between CSS and JavaScript and ensure there is no uncovered fractional-width gap.
+- [ ] Check safe-area insets, sticky regions, content min-width, long labels, scrolling and accidental document-level horizontal overflow.
+- [ ] Confirm density modes remain usable at each viewport class.
+
+### Gate D — Components, native LuCI and third-party compatibility
+- [ ] Inventory shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets.
+- [ ] Confirm native LuCI DOM, event ownership, validation, UCI form behavior and Save & Apply actions are preserved.
+- [ ] Audit every registered `less/pages/*.less` adapter against its intended page/package; verify import order and selector scope.
+- [ ] Record untested third-party applications separately rather than claiming universal compatibility.
+
+### Gate E — Accessibility and interaction runtime
+- [ ] Check accessible names, roles, selected/expanded/disabled states and label associations for theme-owned controls.
+- [ ] Check keyboard operation, focus entry/return, Escape handling, modal focus containment, Arrow-key behavior and disabled controls.
+- [ ] Confirm reduced-motion and forced-colors behavior across shared components and navigation.
+- [ ] Diagnostics must never activate the primary Save & Apply action or any destructive/network-affecting operation.
+
+### Gate F — Source integrity, tests and documentation
+- [ ] Confirm generated CSS and resource fingerprints are reproducible from source.
+- [ ] Confirm all JS, shell and Ucode entry points pass syntax/module resolution checks.
+- [ ] Confirm translations have no invalid, fuzzy or missing required messages and retain placeholders/markup.
+- [ ] Confirm README, development guide, release notes, screenshots policy and package map describe current behavior and identities.
+- [ ] Confirm tests cover all changes introduced since the prior candidate.
+
+### Gate G — Live-browser pre-build visual QA
+Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval.
+
+Viewport matrix:
+- [ ] 360×800
+- [ ] 375×812
+- [ ] 390×844
+- [ ] 430×932
+- [ ] 768×1024
+- [ ] 1024×768
+- [ ] 1280×800
+- [ ] 1440×900
+- [ ] 1920×1080
+- [ ] Exact widths immediately below, at and above every responsive breakpoint
+
+For representative LuCI pages, record:
+- [ ] Light, dark and system appearance.
+- [ ] Adaptive, comfortable and compact density.
+- [ ] Sidebar/rail/drawer, content bounds, table behavior and form alignment.
+- [ ] Long text, validation, dropdown/dialog overflow and loading/empty/error states.
+- [ ] Keyboard focus, reduced motion, forced colors and browser console errors.
+- [ ] Screenshots captured from a real running No0bMaterial3 instance; never describe synthetic previews as device screenshots.
+
+## 5. Final build and post-build gates (intentionally deferred)
+
+Only after Gates A–G are closed:
+
+1. Explicitly enable the package build gate (or manually dispatch the package workflow).
+2. Build IPK for OpenWrt 24.10.8 and APK v3 for OpenWrt 25.12.7.
+3. Verify package identity, versions, dependencies, translation package count/version, theme registration payload, file modes and archive integrity.
+4. Extract and inspect package contents; confirm critical processed CSS, templates, Ucode modules, JS resources and fingerprints survived packaging.
+5. Verify SHA-256 manifests and artifact-to-build provenance.
+6. Review package size and storage implications against the router's available space before any transfer.
+7. Router installation and runtime acceptance are a separate approval-controlled stage. Verify and download the recovery backup first; preserve the active theme and existing configuration. Never access or modify the separate dual-boot NVMe device.
+
+## 6. Completion rule
+
+A source/CI pass closes only the source-validation item it actually tested. Gates A–G require explicit evidence. Package build is the final pre-release gate, while package-content audit and live-router acceptance necessarily occur after a package exists. The candidate is not stable or install-approved until those post-build checks also pass.
