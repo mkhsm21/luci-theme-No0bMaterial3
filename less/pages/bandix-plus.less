@@ -1,0 +1,140 @@
+// out: false
+// Scoped bridge for luci-app-bandix-plus, whose own light/dark detector does
+// not recognize No0bMaterial3's data-argon-mode root attribute.
+// Both add-on theme classes map to the live Material 3 semantic tokens.
+body[data-page^="admin-network-bandix_plus"] .bplus-page,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-light,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-dark {
+  --bplus-bg: var(--md-sys-color-surface);
+  --bplus-card: var(--md-sys-color-surface-container);
+  --bplus-text: var(--md-sys-color-on-surface);
+  --bplus-sub: var(--md-sys-color-on-surface-variant);
+  --bplus-border: var(--md-sys-color-outline-variant);
+  --bplus-accent: var(--md-sys-color-primary);
+  --bplus-up: var(--md-sys-color-tertiary);
+  --bplus-down: var(--md-sys-color-primary);
+  --bplus-up-v4: var(--md-sys-color-tertiary);
+  --bplus-up-v6: var(--md-sys-color-tertiary);
+  --bplus-down-v4: var(--md-sys-color-primary);
+  --bplus-down-v6: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+}
+
+body[data-page^="admin-network-bandix_plus"] {
+  .bplus-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bplus-page .bplus-card,
+  .bplus-page .bplus-panel,
+  .bplus-page .bplus-stat-card {
+    min-width: 0;
+    max-width: 100%;
+    border-color: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .bplus-page .bplus-table,
+  .bplus-page .table-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--md-sys-shape-corner-medium);
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .bplus-page .bplus-table th,
+  .bplus-page .bplus-table td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .bplus-page .bplus-status-down-notice {
+    border-color: var(--md-sys-color-error);
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    border-radius: var(--md-sys-shape-corner-large);
+  }
+
+  .bplus-page .bplus-badge,
+  .bplus-page .bplus-header-badge {
+    border-radius: var(--md-sys-shape-corner-full);
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .bplus-page .bplus-control-grid,
+  .bplus-page .bplus-trend-toolbar,
+  .bplus-page .bplus-device-toolbar {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bplus-page .cbi-input-text,
+  .bplus-page .cbi-input-select,
+  .bplus-page .cbi-input-textarea,
+  .bplus-page input,
+  .bplus-page select,
+  .bplus-page textarea {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bplus-page .bplus-modal,
+  .bplus-page .bplus-overlay {
+    max-width: min(72rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-network-bandix_plus"] {
+    .bplus-page .bplus-table,
+    .bplus-page .table-wrapper {
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+    }
+
+    .bplus-page .bplus-table {
+      min-width: 36rem;
+    }
+
+    .bplus-page .bplus-control-grid {
+      flex-wrap: wrap;
+    }
+
+    .bplus-page .bplus-control-grid .cbi-input-text,
+    .bplus-page .bplus-control-grid .cbi-input-select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .bplus-page .bplus-modal,
+    .bplus-page .bplus-overlay {
+      max-width: calc(100vw - 1rem);
+      margin-inline: .5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-network-bandix_plus"] {
+    .bplus-page *,
+    .bplus-page *::before,
+    .bplus-page *::after {
+      transition: none !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
