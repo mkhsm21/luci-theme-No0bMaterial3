@@ -1751,3 +1751,198 @@ table,
   font-variant-numeric: tabular-nums;
 }
 
+
+
+/* Material 3 chips — assist, filter, input and suggestion variants. */
+:root {
+  --md-sys-component-chip-container-color: var(--md-sys-color-surface);
+  --md-sys-component-chip-container-outline: var(--md-sys-color-outline);
+  --md-sys-component-chip-label-color: var(--md-sys-color-on-surface);
+  --md-sys-component-chip-icon-color: var(--md-sys-color-on-surface-variant);
+  --md-sys-component-chip-selected-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-chip-selected-label-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-chip-selected-icon-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-chip-container-height: 2rem;
+  --md-sys-component-chip-container-inset-inline: var(--md-sys-spacing-3);
+  --md-sys-component-chip-icon-size: 1.125rem;
+  --md-sys-component-chip-avatar-size: 1.5rem;
+  --md-sys-component-chip-disabled-opacity: var(--md-sys-state-disabled-content-opacity);
+}
+
+/*
+ * The .m3-chip API is additive: it does not restyle arbitrary labels or
+ * change LuCI's existing badge and CBI form semantics.
+ */
+.m3-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-2);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--md-sys-component-chip-container-height);
+  padding-block: 0;
+  padding-inline: var(--md-sys-component-chip-container-inset-inline);
+  border: 1px solid var(--md-sys-component-chip-container-outline);
+  border-radius: var(--md-sys-component-chip-container-shape);
+  color: var(--md-sys-component-chip-label-color);
+  background-color: var(--md-sys-component-chip-container-color);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-chip:is(button, input) {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.m3-chip--assist,
+.m3-chip--suggestion {
+  background-color: var(--md-sys-component-chip-container-color);
+}
+
+.m3-chip--filter {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.m3-chip--input {
+  border-color: transparent;
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.m3-chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-chip__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--md-sys-component-chip-icon-size);
+  height: var(--md-sys-component-chip-icon-size);
+  color: var(--md-sys-component-chip-icon-color);
+}
+
+.m3-chip__icon > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m3-chip__avatar {
+  flex: 0 0 auto;
+  width: var(--md-sys-component-chip-avatar-size);
+  height: var(--md-sys-component-chip-avatar-size);
+  margin-inline-start: calc(var(--md-sys-spacing-1) * -1);
+  border-radius: var(--md-sys-shape-corner-full);
+  object-fit: cover;
+}
+
+.m3-chip__remove {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: calc(var(--md-sys-spacing-1) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: currentColor;
+  background: transparent;
+  cursor: pointer;
+}
+
+.m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: transparent;
+  color: var(--md-sys-component-chip-selected-label-color);
+  background-color: var(--md-sys-component-chip-selected-container-color);
+}
+
+.m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) .m3-chip__icon {
+  color: var(--md-sys-component-chip-selected-icon-color);
+}
+
+.m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]):hover {
+    border-color: var(--md-sys-color-on-surface);
+  }
+
+  .m3-chip__remove:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.m3-chip:is(button, [role="button"], a):not(:disabled, [disabled], [aria-disabled="true"]):active {
+  background-color: color-mix(in srgb, currentColor 12%, var(--md-sys-component-chip-container-color));
+}
+
+.m3-chip:focus-visible,
+.m3-chip__remove:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.m3-chip:is(:disabled, [disabled], [aria-disabled="true"]) {
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  opacity: var(--md-sys-component-chip-disabled-opacity);
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .m3-chip:is(button, [role="button"], a),
+  .m3-chip__remove {
+    min-height: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-chip,
+  .m3-chip__remove {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-chip {
+    border-color: ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .m3-chip:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+    border-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .m3-chip:focus-visible,
+  .m3-chip__remove:focus-visible {
+    outline-color: Highlight;
+  }
+}

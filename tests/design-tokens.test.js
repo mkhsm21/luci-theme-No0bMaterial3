@@ -316,3 +316,31 @@ test('loading indicators use the current Material 3 primary and tonal track role
   assert.ok(source.includes('.cbi-progressbar'));
   assert.ok(source.includes('font-variant-numeric: tabular-nums'));
 });
+
+
+test('Material 3 chips expose reusable assist, filter, input and suggestion variants', () => {
+  for (const declaration of [
+    '--md-sys-component-chip-container-color: var(--md-sys-color-surface)',
+    '--md-sys-component-chip-container-outline: var(--md-sys-color-outline)',
+    '--md-sys-component-chip-selected-container-color: var(--md-sys-color-secondary-container)',
+    '--md-sys-component-chip-selected-label-color: var(--md-sys-color-on-secondary-container)',
+    '--md-sys-component-chip-container-height: 2rem'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.m3-chip {',
+    '.m3-chip--assist',
+    '.m3-chip--suggestion',
+    '.m3-chip--filter',
+    '.m3-chip--input',
+    '.m3-chip__icon',
+    '.m3-chip__avatar',
+    '.m3-chip__remove',
+    '[aria-pressed="true"]',
+    ':focus-visible'
+  ])
+    assert.ok(source.includes(selector), selector);
+  assert.match(source, /@media \(pointer: coarse\)[\s\S]*?\.m3-chip/);
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-chip/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-chip/);
+});

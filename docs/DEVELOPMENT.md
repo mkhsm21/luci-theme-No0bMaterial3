@@ -111,6 +111,26 @@ tables, tooltips and data-visualization series. Preserve plugin-specific DOM
 and state markers, but map their presentation to the active palette where
 possible.
 
+
+### Material 3 chips
+
+Reusable chip markup uses the `.m3-chip` class with one variant modifier:
+
+- `.m3-chip--assist` for contextual actions.
+- `.m3-chip--filter` for selectable filters; expose selection with
+  `aria-pressed="true|false"`.
+- `.m3-chip--input` for entered values, with an optional avatar/icon and
+  a separately focusable `.m3-chip__remove` button.
+- `.m3-chip--suggestion` for suggested actions or query refinements.
+
+Use `.m3-chip__label`, `.m3-chip__icon`, and `.m3-chip__avatar` for
+consistent internal alignment. Use native buttons for interactive chips and
+retain their native keyboard behavior. The component follows the active
+semantic palette, density-independent 32px base height, coarse-pointer touch
+targets, reduced-motion preferences and forced-color mode. This API is
+additive; existing LuCI `.label`, `.badge` and `.cbi-badge` classes keep
+their current meaning.
+
 ## LuCI templates and Ucode
 
 Theme templates are stored in `ucode/template/themes/no0bmaterial3/`.
