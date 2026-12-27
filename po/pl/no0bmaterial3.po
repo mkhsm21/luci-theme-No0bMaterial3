@@ -23,10 +23,6 @@ msgstr "0 przezroczysty - 1 nieprzezroczysty (sugerowane: przezroczysty: 0 lub p
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "Kolor zapisany za pomocą kodu HEX (domyślnie: #A1A58A)."
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "Kolor zapisany za pomocą kodu HEX (domyślnie: #40574B)."
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "Akcja"
