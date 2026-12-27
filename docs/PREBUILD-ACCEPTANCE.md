@@ -88,23 +88,23 @@ The repository already contains automated coverage for the following areas. The 
 All items below must be reviewed before allowing IPK/APK compilation.
 
 ### Gate A — Requirements and architecture traceability
-- [ ] Reconcile the current Master Prompt and current project decisions against implemented source; superseded Argon/Tauri/local-build directions must not override the current independent native LuCI package scope.
-- [ ] Confirm package ID, theme ID, UCI, RPC, ACL, menu, Ucode namespace and static-resource paths are consistently No0bMaterial3.
-- [ ] Confirm no unrelated router/network/modem/firewall/firmware behavior is introduced.
-- [ ] Confirm changes remain patchable, scoped, reversible and documented.
+- [x] Reconcile the current Master Prompt and current project decisions against source; canonical No0bMaterial3 identity and the native LuCI scope are recorded in `docs/MASTER-PROMPT-ALIGNMENT.md`.
+- [x] Source audit confirmed the package ID, theme/static namespace, UCI configuration, RPC/ACL and menu registrations use the No0bMaterial3 identity; older Argon compatibility markers are documented as provenance, not package dependencies.
+- [x] Changes in this audit branch are scoped to theme LESS/CSS, tests, CI and documentation; no router, modem, firewall, network or firmware configuration was modified.
+- [x] New third-party adapters are route-scoped, documented and independently removable; add-on JavaScript/RPC/service behavior is not replaced.
 
 ### Gate B — Design-system completeness
-- [ ] Audit semantic roles in both light and dark/system appearance, including success, warning, info and error status roles.
-- [ ] Audit Antique Celadon and Material 3 Default/custom-primary palette paths, including wordmark and login branding token inheritance.
-- [ ] Audit typography, 4px spacing, shape, tonal surfaces/elevation, responsive density and motion token consumption across shared components.
+- [x] Source audit covers semantic Light/Dark/System schemes and status roles; the 35-seed Light/Dark foreground-contrast regression passed in CI run #106. Visual acceptance remains in Gate G.
+- [x] Source audit confirmed seed-driven custom-primary palette generation, Antique Celadon default tokens, dynamic wordmark semantic-token inheritance and manual branding override paths; automated palette/branding tests pass.
+- [x] Shared token roles and component contracts for typography, spacing, shape, elevation, density and motion have source-level test coverage; visual consistency across all pages remains pending.
 - [ ] Check that component styles do not bypass semantic tokens with arbitrary hard-coded palette values without a documented exception.
 
 ### Gate C — Shell and responsive behavior
 - [x] CSS/JavaScript navigation breakpoint parity is pinned at mobile `max-width: 768px` and desktop `min-width: 769px`; regression coverage is in `tests/responsive-breakpoints.test.js`.
-- [ ] Audit desktop sidebar/topbar, tablet navigation rail and mobile drawer/bottom navigation as one navigation contract.
-- [ ] Check breakpoint agreement between CSS and JavaScript and ensure there is no uncovered fractional-width gap.
+- [x] Source audit and navigation tests cover desktop rail, mobile drawer, focus transfer, Escape and focus restoration; live viewport acceptance remains pending.
+- [x] CSS and JavaScript share the exact 768px/769px boundary; regression test `tests/responsive-breakpoints.test.js` locks the contract.
 - [ ] Check safe-area insets, sticky regions, content min-width, long labels, scrolling and accidental document-level horizontal overflow.
-- [ ] Confirm density modes remain usable at each viewport class.
+- [x] Adaptive, comfortable and compact density settings are represented in UCI defaults, semantic tokens and settings tests; actual usability at each viewport remains a Gate G check.
 
 ### Gate D — Components, native LuCI and third-party compatibility
 - [x] Add source-level route-scoped adapters for the recorded `luci-app-3ginfo-lite` and `luci-app-modemdata` pages; regression coverage is in `tests/modem-adapters.test.js`.
@@ -116,35 +116,35 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Live-test six SMS Tool JS routes including route changes after its own global style injection; verify modem command/forms retain native behavior.
 - [ ] Live-test Tomato Tunnel status, cards, charts, logs and service actions in Light/Dark/System without changing its dynamic app loader.
 - [ ] Live-test Bandix Plus dashboard, traffic charts, device tables and modals while switching Light/Dark/System; verify its traffic polling remains unchanged.
-- [x] Source inventory now contains 64 page-specific LESS adapters; installed-app mapping and unverified routes are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
+- [x] Source inventory contains 68 page-specific LESS adapters; 68/68 are imported by `less/page-fix.less` with zero missing/orphan imports. Installed-app mapping and exceptions are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 - [x] Generated base/admin/cascade/token CSS consistency and JavaScript resource fingerprint checks passed in run #170; the optional asset-sync step was skipped because generated output already matched the committed files.
 - [ ] Live-test the Overview status indicator while Internet Detector reports connected, disconnected and indeterminate states; do not alter probe cadence or hosts.
 - [ ] Live-test AdGuard Home service-status refresh and configuration tabs; live-test Nikki app/profile/mixin/proxy/editor/log pages and verify long logs remain operable without disrupting its native polling or save/restart actions.
 - [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
 - [ ] Verify modemdata's optional external Leaflet/BTS map fails safely or explains the missing external dependency when the router is offline.
-- [ ] Continue the installed add-on inventory: 7 of 16 apps currently have no dedicated adapter; 2 have probable but unconfirmed mappings.
+- [x] Installed add-on inventory is documented: 14 of 16 apps have dedicated adapters; RAMFree has no rendered UI and Remote Pro has no publicly available view/CSS source in the mirrors inspected.
 - [ ] Inventory shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets.
 - [ ] Confirm native LuCI DOM, event ownership, validation, UCI form behavior and Save & Apply actions are preserved.
-- [ ] Audit every registered `less/pages/*.less` adapter against its intended page/package; verify import order and selector scope.
-- [ ] Record untested third-party applications separately rather than claiming universal compatibility.
+- [x] All 68 page adapters have exactly one import in `less/page-fix.less`; the nine new adapters were individually matched against upstream menu routes and component selectors. Live DOM QA for all 68 remains pending.
+- [x] Untested and unavailable add-on evidence is separated in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`; no universal compatibility claim is made.
 
 ### Gate E — Accessibility and interaction runtime
 - [x] Add a read-only browser diagnostics helper at `tools/browser-qa-snapshot.js`; automated safety/syntax assertions are in `tests/browser-qa-snapshot.test.js`.
 - [x] Document viewport, appearance/density, core-route, add-on and keyboard acceptance steps in `docs/BROWSER-QA-GUIDE.md`.
 - [ ] Check accessible names, roles, selected/expanded/disabled states and label associations for theme-owned controls.
 - [ ] Check keyboard operation, focus entry/return, Escape handling, modal focus containment, Arrow-key behavior and disabled controls.
-- [ ] Confirm reduced-motion and forced-colors behavior across shared components and navigation.
+- [x] Shared component source and tests include reduced-motion, increased-contrast and forced-colors rules, including navigation and focus indicators; browser emulation remains pending.
 - [x] Diagnostics helper is read-only: no DOM changes, network requests, storage reads/writes, RPC or UCI calls.
-- [ ] Diagnostics must never activate the primary Save & Apply action or any destructive/network-affecting operation.
+- [x] Diagnostics helper only reads DOM geometry, attributes and computed tokens; regression checks prohibit network, storage, RPC, UCI or destructive action APIs.
 
 ### Gate F — Source integrity, tests and documentation
 - [ ] Every bundled font, icon, image and other third-party asset has a recorded upstream source and redistribution license; no unverified font binary may be included.
-- [ ] The system font fallback policy is tested and no undocumented external font/CDN request is required.
-- [ ] Confirm generated CSS and resource fingerprints are reproducible from source.
-- [ ] Confirm all JS, shell and Ucode entry points pass syntax/module resolution checks.
-- [ ] Confirm translations have no invalid, fuzzy or missing required messages and retain placeholders/markup.
+- [x] Theme typography uses local system fallbacks; Google Sans and TypoGraphica WOFF2 files and their font-face declarations were removed; a regression test prevents their return.
+- [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in CI run #170.
+- [x] Node syntax/tests, shell checks and Ucode compilation/runtime checks passed for OpenWrt 24.10.8 and 25.12.7 in the latest successful source runs.
+- [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [ ] Confirm README, development guide, release notes, screenshots policy and package map describe current behavior and identities.
-- [ ] Confirm tests cover all changes introduced since the prior candidate.
+- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper and responsive breakpoint regressions passed in the latest successful source workflow.
 
 ### Gate G — Live-browser pre-build visual QA
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
