@@ -14,7 +14,7 @@ test('No0bMaterial3 browser and PWA icons use project-owned assets', () => {
 	const manifest = JSON.parse(fs.readFileSync(path.join(root, 'icon/manifest.json'), 'utf8'));
 	assert.equal(manifest.name, 'No0bMaterial3');
 	assert.equal(manifest.short_name, 'No0bMaterial3');
-	assert.equal(manifest.theme_color, '#6750A4');
+	assert.equal(manifest.theme_color, '#40574B');
 	assert.equal(manifest.icons[0].src, 'android-icon-192x192.png');
 	for (const file of [
 		'favicon.ico', 'icon/favicon-16x16.png', 'icon/favicon-32x32.png',
@@ -139,7 +139,7 @@ test('application and login use the selected primary color with white text', () 
 		assert.match(css, /--accent-fill: var\(--primary\);/);
 		for (const entry of ['application', 'sysauth']) {
 			for (const [primary, color] of [
-				[undefined, '#6750A4'], ['#5E72E4', '#5E72E4'], ['invalid', '#6750A4'],
+				[undefined, '#40574B'], ['#5E72E4', '#5E72E4'], ['invalid', '#40574B'],
 				['#fff', '#fff'], ['#123456', '#123456']
 			]) {
 				const { html } = renderer.render(entry, { settings: { primary } });

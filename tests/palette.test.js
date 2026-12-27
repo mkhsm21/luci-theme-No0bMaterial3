@@ -107,7 +107,7 @@ test('Material 3 color schemes expose complete, deterministic light and dark sem
 
 test('palette generation normalizes invalid seeds and preserves distinct preset hue families', () => {
 	const results = evaluate('[material3_scheme(values[0], false), material3_scheme(values[1], false)]',
-		['not-a-color', '#6750A4']);
+		['not-a-color', '#40574B']);
 	assert.deepEqual(results[0], results[1]);
 	const celadon = evaluate('material3_scheme(values[0], false)', ['#40574B']);
 	const material = evaluate('material3_scheme(values[0], false)', ['#6750A4']);

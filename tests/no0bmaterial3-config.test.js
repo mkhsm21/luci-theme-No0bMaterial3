@@ -348,11 +348,11 @@ test('palette selector offers Material 3, Antique Celadon and custom colors whil
 	const palette = state.button('palette');
 	const primary = state.button('primary');
 	assert.deepEqual(palette.keylist, ['material', 'antique-celadon', 'custom']);
-	assert.equal(palette.default, 'material');
+	assert.equal(palette.default, 'antique-celadon');
 	assert.equal(palette.rmempty, false);
 	assert.equal(palette.cfgvalue('global'), 'antique-celadon');
 	assert.deepEqual(primary.dependency, ['palette', 'custom']);
-	assert.equal(primary.default, '#6750A4');
+	assert.equal(primary.default, '#40574B');
 	assert.equal(primary.retain, true);
 
 	state.settings.primary = '#123456';
@@ -366,7 +366,7 @@ test('palette selector offers Material 3, Antique Celadon and custom colors whil
 
 	const fresh = fixture({ settings: {} });
 	await fresh.render();
-	assert.equal(fresh.button('palette').cfgvalue('global'), 'material');
+	assert.equal(fresh.button('palette').cfgvalue('global'), 'antique-celadon');
 });
 
 

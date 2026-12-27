@@ -160,13 +160,13 @@ const configResult = '{mode, primary, dark_primary, blur_radius, blur_radius_dar
 test('shared head uses safe defaults for missing and invalid settings', () => {
 	const empty = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult);
 	assert.equal(empty.mode, 'normal');
-	assert.equal(empty.primary, '#6750A4');
+	assert.equal(empty.primary, '#40574B');
 	assert.match(empty.dark_primary, /^#[0-9a-f]{6}$/);
 	assert.equal(empty.blur_radius, '10');
 	assert.equal(empty.blur_radius_dark, '10');
 	assert.equal(empty.blur_opacity, '0.5');
 	assert.equal(empty.blur_opacity_dark, '0.5');
-	assert.equal(empty.bar_color, '#6750A4');
+	assert.equal(empty.bar_color, '#40574B');
 	assert.deepEqual(runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {}, false), empty);
 	const invalid = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
 		primary: 'red;}', blur: '-1', transparency: '2', mode: 'unknown'

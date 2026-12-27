@@ -17,7 +17,7 @@ Release information: see the [No0bMaterial3 GitHub Releases](https://github.com/
 
 - Responsive LuCI interface.
 - Light, dark and system-following appearance.
-- Material 3 Default and Antique Celadon color presets, plus a custom primary color.
+- Antique Celadon is the default palette; Material 3 Default and custom primary colors are also available.
 - Seed-derived Material 3 semantic colors for light and dark appearances.
 - Adaptive, Comfortable and Compact interface density settings.
 - Classic and centered login layouts.
