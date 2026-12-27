@@ -28,6 +28,7 @@ This document separates checks that can be completed before packaging from check
 | Font redistribution policy | Removed Google Sans and TypoGraphica WOFF2 assets (67,588 bytes); system font stack and local monospace fallbacks; regression coverage in `tests/design-tokens.test.js` | Verified in source; live-browser typography QA pending |
 | Source adapter import integrity | 68 files in `less/pages/`, 68 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified |
 | SMS global style isolation | Non-SMS native table and checkbox overrides cover the unscoped rules injected by `readsms.js`; tested in run #170 | Passed |
+| Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
 | Package-build gate | Run #170: `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
@@ -127,9 +128,12 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Record untested third-party applications separately rather than claiming universal compatibility.
 
 ### Gate E — Accessibility and interaction runtime
+- [x] Add a read-only browser diagnostics helper at `tools/browser-qa-snapshot.js`; automated safety/syntax assertions are in `tests/browser-qa-snapshot.test.js`.
+- [x] Document viewport, appearance/density, core-route, add-on and keyboard acceptance steps in `docs/BROWSER-QA-GUIDE.md`.
 - [ ] Check accessible names, roles, selected/expanded/disabled states and label associations for theme-owned controls.
 - [ ] Check keyboard operation, focus entry/return, Escape handling, modal focus containment, Arrow-key behavior and disabled controls.
 - [ ] Confirm reduced-motion and forced-colors behavior across shared components and navigation.
+- [x] Diagnostics helper is read-only: no DOM changes, network requests, storage reads/writes, RPC or UCI calls.
 - [ ] Diagnostics must never activate the primary Save & Apply action or any destructive/network-affecting operation.
 
 ### Gate F — Source integrity, tests and documentation
@@ -142,7 +146,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Confirm tests cover all changes introduced since the prior candidate.
 
 ### Gate G — Live-browser pre-build visual QA
-Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval.
+Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
 
 Viewport matrix:
 - [ ] 360×800
