@@ -75,6 +75,7 @@ GitHub Actions runs #106, #114, #170, #188 and final source run #200 verified th
 - Run #170 validated the 68-adapter source set, SMS global-style isolation and generated stylesheet parity; both OpenWrt source/runtime jobs passed. The package-build job was skipped by design.
 - Run #188 validated safe-area viewport/layout support, all current LESS output and source regression tests on both OpenWrt targets; package-build remained skipped.
 - Run #200 validated the final r15 source candidate, project-owned SVG wallpaper fallback, updated login/Bing tests, current generated assets and all source tests on both OpenWrt targets; package-build remained skipped.
+- Run #208 validated the package-specific immediate theme-registration postinst and root-staging guard on both OpenWrt targets; package-build remained skipped.
 - Run #197 (`52148021255`, PR-head commit `62d0689a05e6dad6d477531360d030d3054d57f5`) reran the current PR-head source/runtime checks successfully on OpenWrt 24.10.8 and 25.12.7; package-build remained skipped. This confirms source CI only, not live-browser or router acceptance.
 - Package-build jobs were skipped by the explicit gate in both runs.
 
