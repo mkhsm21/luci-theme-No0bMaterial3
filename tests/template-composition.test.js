@@ -176,7 +176,7 @@ test('standalone stylesheet imports follow the contents of each compiled sheet',
 	assert.deepEqual(fs.readFileSync(path.join(css, 'cascade.css'), 'utf8').trim().split('\n'), imports);
 });
 
-test('LuCI modules track package updates and Argon builds independently', () => {
+test('LuCI modules track package updates independently', () => {
 	const renderer = createRenderer(templates);
 	try {
 		for (const pkgs_update_time of [undefined, 0, 1700000000, 1700000001]) {
@@ -225,6 +225,7 @@ test('login partials retain image/video, branding and authentication scope and s
 		});
 		assert.match(html, /data-login-style="centered"/);
 		assert.match(html, /\/branding\/custom.png/);
+		assert.match(html, /data-fallback="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\\.svg"/);
 		assert.match(html, /<video loop muted playsinline id="video"/);
 		assert.match(html, /background.webm" type="video\/webm"/);
 		assert.match(html, /prefers-reduced-motion: reduce/);
@@ -235,7 +236,11 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(html, /autocomplete="one-time-code"/);
 		assert.ok(html.indexOf('id="auth-widget"') < html.indexOf('src="/auth-plugin.js"'));
 		assert.ok(html.indexOf('src="/auth-plugin.js"') < html.indexOf('input.focus()'));
+		const application = renderer.render('application', {}).html;
+		assert.match(application, /href="https:\/\/github\.com\/mkhsm21\/luci-theme-No0bMaterial3" target="_blank">No0bMaterial3/);
+		assert.doesNotMatch(application, /ArgonTheme|github\.com\/jerrykuku\/luci-theme-argon/);
 		const image = renderer.render('sysauth', { configExists: false, backgrounds: [] }).html;
+		assert.match(image, /src="\/luci-static\/no0bmaterial3\/img\/no0bmaterial3\\.svg"/);
 		assert.match(image, /data-login-style="classic"/);
 		assert.match(image, /class="main-bg argon-background-media"/);
 		assert.match(image, /img\/bg1.webp/);

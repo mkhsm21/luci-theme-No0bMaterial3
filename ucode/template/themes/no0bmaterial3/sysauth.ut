@@ -39,7 +39,7 @@
 	const boardinfo = ubus.call("system", "board");
 	const hostname = striptags(boardinfo?.hostname ?? '?');
 	const branding = get_branding();
-	const logo_url = branding.logo ? media + '/branding/' + branding.logo : media + '/img/argon.svg';
+	const logo_url = branding.logo ? media + '/branding/' + branding.logo : media + '/img/no0bmaterial3.svg';
 
 %}
 <!-- Login Page Start -->
@@ -49,7 +49,7 @@
 	<main class="login-container">
 		<div class="login-form">
 			<!-- Logo Start -->
-			<a class="brand" href="/"><img src="{{ logo_url }}" class="icon" alt="" data-fallback="{{ media }}/img/argon.svg" onerror="this.onerror=null;this.src=this.dataset.fallback">
+			<a class="brand" href="/"><img src="{{ logo_url }}" class="icon" alt="" data-fallback="{{ media }}/img/no0bmaterial3.svg" onerror="this.onerror=null;this.src=this.dataset.fallback">
 				<span class="brand-text">{{ hostname }}</span>
 			</a>
 			<!-- Logo End -->
