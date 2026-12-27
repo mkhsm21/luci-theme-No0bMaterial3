@@ -2538,3 +2538,189 @@ table,
     outline-color: Highlight;
   }
 }
+
+
+/* Material 3 floating action buttons — small, regular, large and extended. */
+:root {
+  --md-sys-component-fab-container-color: var(--md-sys-color-primary-container);
+  --md-sys-component-fab-content-color: var(--md-sys-color-on-primary-container);
+  --md-sys-component-fab-small-container-color: var(--md-sys-color-secondary-container);
+  --md-sys-component-fab-small-content-color: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-fab-small-size: 2.5rem;
+  --md-sys-component-fab-regular-size: 3.5rem;
+  --md-sys-component-fab-large-size: 6rem;
+  --md-sys-component-fab-extended-height: 3.5rem;
+  --md-sys-component-fab-small-icon-size: 1.5rem;
+  --md-sys-component-fab-icon-size: 1.5rem;
+  --md-sys-component-fab-large-icon-size: 2.25rem;
+  --md-sys-component-fab-extended-inset-inline: var(--md-sys-spacing-6);
+  --md-sys-component-fab-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-fab-small-container-shape: var(--md-sys-shape-corner-medium);
+  --md-sys-component-fab-large-container-shape: var(--md-sys-shape-corner-extra-large);
+  --md-sys-component-fab-extended-container-shape: var(--md-sys-shape-corner-large);
+  --md-sys-component-fab-container-elevation: var(--md-sys-elevation-level3);
+  --md-sys-component-fab-hover-elevation: var(--md-sys-elevation-level4);
+}
+
+/*
+ * FABs are high-emphasis actions, not general-purpose buttons. Keep them
+ * opt-in and position them within the page/view that owns the primary action.
+ * Native button/link semantics and their click/navigation behavior are kept.
+ */
+.m3-fab {
+  --m3-fab-size: var(--md-sys-component-fab-regular-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-container-shape);
+  --m3-fab-container: var(--md-sys-component-fab-container-color);
+  --m3-fab-content: var(--md-sys-component-fab-content-color);
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-3);
+  inline-size: var(--m3-fab-size);
+  block-size: var(--m3-fab-size);
+  min-inline-size: var(--m3-fab-size);
+  min-block-size: var(--m3-fab-size);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--m3-fab-shape);
+  color: var(--m3-fab-content);
+  background: var(--m3-fab-container);
+  background-image: none;
+  box-shadow: var(--md-sys-component-fab-container-elevation);
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.m3-fab__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--m3-fab-icon-size);
+  block-size: var(--m3-fab-icon-size);
+  color: currentColor;
+}
+
+.m3-fab__icon > :is(svg, img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.m3-fab__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m3-fab--small {
+  --m3-fab-size: var(--md-sys-component-fab-small-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-small-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-small-container-shape);
+  --m3-fab-container: var(--md-sys-component-fab-small-container-color);
+  --m3-fab-content: var(--md-sys-component-fab-small-content-color);
+}
+
+.m3-fab--large {
+  --m3-fab-size: var(--md-sys-component-fab-large-size);
+  --m3-fab-icon-size: var(--md-sys-component-fab-large-icon-size);
+  --m3-fab-shape: var(--md-sys-component-fab-large-container-shape);
+}
+
+.m3-fab--extended {
+  --m3-fab-shape: var(--md-sys-component-fab-extended-container-shape);
+
+  inline-size: auto;
+  block-size: var(--md-sys-component-fab-extended-height);
+  min-inline-size: 5rem;
+  min-block-size: var(--md-sys-component-fab-extended-height);
+  padding-inline: var(--md-sys-component-fab-extended-inset-inline);
+  border-radius: var(--m3-fab-shape);
+}
+
+@media (hover: hover) {
+  .m3-fab:hover:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--md-sys-component-fab-hover-elevation);
+  }
+}
+
+.m3-fab:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+  box-shadow: var(--md-sys-component-fab-container-elevation);
+}
+
+.m3-fab:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.m3-fab:disabled,
+.m3-fab[aria-disabled="true"] {
+  color: var(--m3-fab-content);
+  box-shadow: none;
+  opacity: var(--md-sys-state-disabled-content-opacity);
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .m3-fab--small {
+    min-inline-size: var(--md-sys-size-touch-target);
+    min-block-size: var(--md-sys-size-touch-target);
+  }
+
+  .m3-fab--extended {
+    min-block-size: var(--md-sys-size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-fab {
+    transition: none;
+  }
+
+  .m3-fab:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .m3-fab {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+
+  .m3-fab:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .m3-fab:disabled,
+  .m3-fab[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

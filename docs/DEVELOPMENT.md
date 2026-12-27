@@ -125,6 +125,22 @@ forced-color states. A small progressive-enhancement script updates only the
 visual rail progress for dynamically inserted sliders; it does not own or
 rewrite the slider value.
 
+### Material 3 floating action buttons
+
+Use FABs sparingly for the single most important action in a view. Choose
+`.m3-fab` for the regular icon button, with `.m3-fab--small`,
+`.m3-fab--large`, or `.m3-fab--extended` for the corresponding size and
+labelled variant. Put an icon inside `.m3-fab__icon`; extended FABs can add a
+text node inside `.m3-fab__label`.
+
+Use a native `button type="button"` for an in-place action or an `a` element
+when the action navigates. Icon-only FABs need an accessible name
+(`aria-label`); do not add redundant `role="button"` to native buttons or
+links. Keep the placement and safe-area spacing owned by the page-level view
+rather than fixing all FABs globally. The variants inherit the active
+Material 3 semantic palette and elevation, with focus, disabled, coarse-pointer,
+reduced-motion and forced-color treatments.
+
 ### Material 3 segmented buttons
 
 Use a labelled `role="group"` wrapper with `.m3-segmented-button` and

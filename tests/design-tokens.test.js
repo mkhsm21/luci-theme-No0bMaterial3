@@ -440,3 +440,34 @@ test('Material 3 segmented buttons expose selected toggle states and accessible 
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-segmented-button__item/);
   assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-segmented-button/);
 });
+
+
+test('Material 3 FABs expose small, regular, large and extended primary-action variants', () => {
+  for (const declaration of [
+    '--md-sys-component-fab-container-color: var(--md-sys-color-primary-container)',
+    '--md-sys-component-fab-content-color: var(--md-sys-color-on-primary-container)',
+    '--md-sys-component-fab-small-size: 2.5rem',
+    '--md-sys-component-fab-regular-size: 3.5rem',
+    '--md-sys-component-fab-large-size: 6rem',
+    '--md-sys-component-fab-extended-height: 3.5rem',
+    '--md-sys-component-fab-container-elevation: var(--md-sys-elevation-level3)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+
+  for (const selector of [
+    '.m3-fab {',
+    '.m3-fab__icon',
+    '.m3-fab__label',
+    '.m3-fab--small',
+    '.m3-fab--large',
+    '.m3-fab--extended',
+    ':focus-visible',
+    ':disabled'
+  ])
+    assert.ok(source.includes(selector), selector);
+
+  assert.match(source, /@media \(hover: hover\)[\s\S]*?\.m3-fab:hover/);
+  assert.match(source, /@media \(pointer: coarse\)[\s\S]*?\.m3-fab--small/);
+  assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-fab/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-fab/);
+});
