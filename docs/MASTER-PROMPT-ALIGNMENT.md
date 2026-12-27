@@ -30,10 +30,13 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer behavior and navigation tests | Source implementation and automated tests present |
 | Component library | Shared controls, forms, tables, overlays, chips, progress indicators, segmented buttons, FAB and Snackbar styles | Broad source coverage; page-by-page live QA pending |
 | Dashboard / System Overview | `less/pages/dashboard.less`, `less/pages/overview.less`, and the native overview enhancement `no0bmaterial3-overview.js` are present | Source styling/enhancement exists; the Master Prompt requires browser testing of Dashboard and System Overview, so live desktop/mobile acceptance remains pending. The captured package list did not show an optional `luci-mod-dashboard` add-on. |
-| Third-party integration | 64 page-specific LESS adapters plus shared LuCI compatibility styles; scoped adapters cover 3ginfo-lite, modemdata, AdGuard Home, Nikki and Internet Detector | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 4 of 16 recorded installed apps still have no dedicated adapter and 2 have only a probable mapping; all live page QA remains pending |
+| Third-party integration | 67 page-specific LESS adapters plus shared LuCI compatibility styles; scoped adapters cover 3ginfo-lite, modemdata, AdGuard Home, Nikki, Internet Detector, SMS Tool JS, Tomato Tunnel and Bandix Plus | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 13 of 16 recorded apps have dedicated source adapters, Crontab Wizard is a probable mapping, RAMFree has no rendered UI, and Remote Pro's public repo has no view/CSS source. All live page QA remains pending |
 | Modem pages | `less/pages/3ginfo-lite.less` and `less/pages/modemdata.less`; adapters are scoped to their menu route families and use semantic tokens | Source adapters and regression tests added; live-browser acceptance and modemdata offline BTS-map behavior remain pending |
 | AdGuard Home / Nikki | `less/pages/adguardhome.less` styles the native service-status output; `less/pages/nikki.less` styles the CBI editor and live log textareas | Source adapters and scoped regression tests added; live-browser acceptance remains pending |
 | Internet Detector | `less/pages/internet-detector.less` adapts the native Overview status include to Material 3 success/error semantic roles | Source adapter and regression test added; live-browser acceptance remains pending |
+| SMS Tool JS | `less/pages/sms-tool-js.less` styles modem-message table, command output and responsive layout | Source adapter and regression test added; live-browser acceptance pending |
+| Tomato Tunnel | `less/pages/tomato-tunnel.less` maps the app's own panels, charts, status and logs to Material 3 semantic roles | Source adapter and regression test added; live-browser acceptance pending |
+| Bandix Plus | `less/pages/bandix-plus.less` bridges both add-on theme classes to live Material 3 tokens | Source adapter and regression test added; live-browser acceptance pending |
 | Accessibility | Automated tests cover parts of keyboard/focus/ARIA behavior; CSS includes reduced-motion and forced-colors rules | Source coverage present; real-browser accessibility acceptance pending |
 | Performance | Vanilla LuCI modules and scoped DOM enhancement; build/check scripts perform syntax and behavior checks | Partial: no current live router CPU/RAM/polling profile is recorded |
 | Offline operation | Local wallpaper option and local assets exist; online wallpaper RPC is optional and configured off by default in shipped UCI defaults | Source design supports offline core use; complete network-disabled runtime test pending |
@@ -95,8 +98,8 @@ its exact upstream version, license text and provenance before packaging.
 ## 7. Known work remaining before package build
 
 1. Complete browser QA of Dashboard and System Overview, as explicitly required by the Master Prompt. Confirm native overview data and layout render correctly; do not invent static values or replace native LuCI behavior.
-2. Inspect the remaining third-party pages without dedicated adapters, prioritizing RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel; confirm the probable Bandix/Crontab route mappings.
-3. Live-check the new 3ginfo-lite and modemdata adapters plus every other major adapter; confirm native page behavior, polling and RPC remain intact.
+2. Inspect Remote Pro's live route/DOM and confirm Crontab Wizard's existing adapter mapping; RAMFree has no rendered UI to theme.
+3. Live-check all eight new route-scoped adapters (3ginfo-lite, modemdata, AdGuard Home, Nikki, Internet Detector, SMS Tool JS, Tomato Tunnel and Bandix Plus); confirm native page behavior, polling and RPC remain intact.
 4. Complete browser visual QA across the viewport, appearance and density matrix.
 5. Perform browser accessibility checks with keyboard, reduced motion and forced colors.
 6. Capture actual router resource usage and polling behavior under representative dashboard and add-on pages.
