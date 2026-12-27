@@ -44,7 +44,7 @@ apk add --allow-untrusted ./luci-theme-no0bmaterial3-*.apk
 如有对应语言包，请安装同次发行、相同包格式的
 `luci-i18n-no0bmaterial3-*`。不要混用 IPK 和 APK 格式。
 
-安装后，在 LuCI 的主题设置中选择 **No0bMaterial3**。
+安装程序只会将 **No0bMaterial3** 注册为可选主题，不会自动切换当前主题。准备切换时，请在 LuCI 的设计设置中手动选择它。
 
 打开 **系统 → No0bMaterial3 Settings** 配置主题。
 
