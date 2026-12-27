@@ -2650,7 +2650,7 @@ code {
 }
 #syslog {
   font-size: small;
-  font-family: 'Google Sans';
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   line-height: 1.25;
   overflow-y: hidden;
   width: 100%;
@@ -6387,16 +6387,16 @@ pre.command-output {
   border: 1px solid var(--oc-border);
   background-color: var(--oc-control-bg);
   border-radius: var(--radius-panel);
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
   box-shadow: none;
 }
 [data-page^="admin-services-openclash"] #debug-rc-output > textarea {
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
 }
 [data-page^="admin-services-openclash"] .CodeMirror,
 [data-page^="admin-services-openclash"] .cm-editor {
   font-size: inherit;
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
 }
 [data-page^="admin-services-openclash"] .cbi-button-up,
 [data-page^="admin-services-openclash"] .cbi-button-down {
