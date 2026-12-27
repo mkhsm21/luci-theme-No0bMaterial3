@@ -2196,7 +2196,7 @@ table,
   box-sizing: border-box;
   position: relative;
   width: 100%;
-  min-width: 10rem;
+  min-width: 0;
   max-width: 100%;
   height: var(--md-sys-component-progress-linear-track-height);
   margin-block: calc(var(--md-sys-spacing-5) + var(--md-sys-spacing-2)) var(--md-sys-spacing-2);
