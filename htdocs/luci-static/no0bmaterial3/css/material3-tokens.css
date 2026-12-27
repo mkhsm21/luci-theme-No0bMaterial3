@@ -1809,7 +1809,6 @@ table,
 .m3-chip:is(button, input) {
   appearance: none;
   -webkit-appearance: none;
-  font: inherit;
   cursor: pointer;
 }
 
@@ -2085,6 +2084,10 @@ table,
 .cbi-range-slider > input[type="range"]:disabled::-moz-range-thumb {
   background: var(--md-sys-color-outline);
   box-shadow: none;
+}
+
+.cbi-range-slider > input[type="range"]:disabled::-moz-range-progress {
+  background: var(--md-sys-color-surface-container);
 }
 
 .cbi-range-slider > output.cbi-range-slider-value {

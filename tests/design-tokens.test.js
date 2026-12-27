@@ -342,7 +342,8 @@ test('Material 3 chips expose reusable assist, filter, input and suggestion vari
     assert.ok(source.includes(selector), selector);
   assert.match(source, /@media \(pointer: coarse\)[\s\S]*?\.m3-chip/);
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.m3-chip/);
-  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-chip/);
+  assert.match(source, /@media \(forced-colors: active\)[\s\S]*?\.m3-chip/);  assert.doesNotMatch(source, /\.m3-chip:is\(button, input\)\s*\{[^}]*font:\s*inherit/s);
+
 });
 
 
