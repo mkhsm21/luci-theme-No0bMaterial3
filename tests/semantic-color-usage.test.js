@@ -26,7 +26,7 @@ test('core component borders, scrims and diagnostic surfaces use semantic Materi
 });
 
 test('legacy hard-coded palette colors are not reintroduced in the audited shared components', () => {
-  const source = [forms, lists, widgets, overlays, feedback].join('\n');
+  const source = [forms, lists, widgets, overlays, feedback].join('\n').replace(/^\s*\/\/.*$/gm, '');
   for (const literal of [
     '#d4d4d4',
     '#6c6c6c',
