@@ -34,9 +34,9 @@ test('No0bWRT wordmark uses live palette tokens on the application sidebar and d
 			assert.match(html, /class="no0bmaterial3-wordmark"/);
 			assert.match(html, /class="no0bmaterial3-wordmark-primary" aria-hidden="true">No0b/);
 			assert.match(html, /class="no0bmaterial3-wordmark-secondary" aria-hidden="true">WRT/);
-			assert.match(html, /--no0bmaterial3-wordmark-primary: var\(--light-primary\);/);
-			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--dark-primary\);/);
-			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--dark-link-color\);/);
+			assert.match(html, /--no0bmaterial3-wordmark-primary: var\(--md-sys-color-primary\);/);
+			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--md-sys-color-secondary\);/);
+			assert.match(html, /--no0bmaterial3-wordmark-secondary: var\(--md-sys-color-tertiary\);/);
 		}
 		const application = renderer.render('application', {}).html;
 		assert.match(application, /class="brand no0bmaterial3-sidebar-brand"/);
