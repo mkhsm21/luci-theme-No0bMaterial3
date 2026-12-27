@@ -22,11 +22,13 @@ This document separates checks that can be completed before packaging from check
 | Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r14`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
 | Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte; base/admin/cascade CSS regenerated and compared by the source check | Verified in run #114 |
-| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52129273862`, job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
-| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52129273862`, job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
+| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52143017605` (#170), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
+| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52143017605` (#170), job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
 | Palette contrast regression | Light/dark Material 3 semantic foreground pairs across 35 seeds; text pairs ≥4.5:1 and outline ≥3:1; CI run #106 | Passed |
 | Font redistribution policy | Removed Google Sans and TypoGraphica WOFF2 assets (67,588 bytes); system font stack and local monospace fallbacks; regression coverage in `tests/design-tokens.test.js` | Verified in source; live-browser typography QA pending |
-| Package-build gate | Runs #106 and #114: `package-build` job | Skipped as intended |
+| Source adapter import integrity | 68 files in `less/pages/`, 68 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified |
+| SMS global style isolation | Non-SMS native table and checkbox overrides cover the unscoped rules injected by `readsms.js`; tested in run #170 | Passed |
+| Package-build gate | Run #170: `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -113,7 +115,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [ ] Live-test Tomato Tunnel status, cards, charts, logs and service actions in Light/Dark/System without changing its dynamic app loader.
 - [ ] Live-test Bandix Plus dashboard, traffic charts, device tables and modals while switching Light/Dark/System; verify its traffic polling remains unchanged.
 - [x] Source inventory now contains 64 page-specific LESS adapters; installed-app mapping and unverified routes are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
-- [x] Generated source CSS artifact from workflow #145 was compared against the candidate branch: `admin.css` SHA-256 `5c120d3da91ffceb2af2a38c34e8cc1989e375de24dad2a40b3eaec81c0581c7`, `base.css` `b018efeb9e63248fe8aceef966e8bb64d4351388aad92829a83238d1fe94b0ce`, `cascade.css` `35ad119b985e297e43c1e5ad3715215dfa6d84ac43ada8e3f976bdb1782fb45b`, token CSS `6ce8dbf2ae5751bc7bae9a96d3edab2f59503f4e3149ba4d392c26871c0a17ed`, and `js-version` `3559d96741bc40e1529bb25aecfb0dba2e52b143d22c6f350d95aa027389f1ce`.
+- [x] Generated base/admin/cascade/token CSS consistency and JavaScript resource fingerprint checks passed in run #170; the optional asset-sync step was skipped because generated output already matched the committed files.
 - [ ] Live-test the Overview status indicator while Internet Detector reports connected, disconnected and indeterminate states; do not alter probe cadence or hosts.
 - [ ] Live-test AdGuard Home service-status refresh and configuration tabs; live-test Nikki app/profile/mixin/proxy/editor/log pages and verify long logs remain operable without disrupting its native polling or save/restart actions.
 - [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
