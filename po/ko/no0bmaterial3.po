@@ -23,10 +23,6 @@ msgstr "0은 투명, 1은 불투명입니다(권장: 투명은 0, 반투명은 0
 msgid "A HEX Color (default: #A1A58A)."
 msgstr "16진수 색상 코드(기본값: #A1A58A)."
 
-#: htdocs/luci-static/resources/view/no0bmaterial3-config.js:222
-msgid "A HEX color (default: #40574B)."
-msgstr "16진수 색상 코드(기본값: #40574B)."
-
 #: htdocs/luci-static/resources/view/no0bmaterial3-config.js:347
 msgid "Action"
 msgstr "작업"
