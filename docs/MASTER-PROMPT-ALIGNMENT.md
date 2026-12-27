@@ -23,7 +23,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 |---|---|---|
 | Native LuCI theme | OpenWrt package Makefile, Ucode theme templates, UCI defaults, menu and RPC registration | Source implementation present |
 | Preserve LuCI behavior | Native LuCI pages and widgets are styled/adapted; no replacement LuCI backend | Source intent present; live functional QA pending |
-| Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles, 35-seed light/dark contrast regression | Source and automated contrast tests pass; visual/browser acceptance pending |
+| Material 3 Expressive + Antique Celadon | Semantic token source, color/palette generator, component styles, 35-seed light/dark contrast regression and shared-component semantic color audit | Source and automated contrast/component token tests pass; visual/browser acceptance pending |
 | Typography and font redistribution | System stack uses Roboto/Noto Sans/platform sans-serif fallbacks; no WOFF2 fonts are bundled | Source decision implemented and regression test added; browser typography QA pending |
 | Light, Dark and System modes | Shared theme tokens and appearance RPC/UI | Source implementation and automated tests present |
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
