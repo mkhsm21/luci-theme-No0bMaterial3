@@ -7897,6 +7897,21 @@ body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
 }
+/*
+ * readsms.js appends unscoped "th, td" and "td input[type=checkbox]" rules to
+ * document.head. LuCI can navigate without a full reload, so neutralize that
+ * leak on other routes while keeping the SMS page's own table styling.
+ */
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) th,
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td {
+  padding: 0.5em !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td input[type="checkbox"] {
+  float: none !important;
+  margin: 0 !important;
+}
 @media (max-width: 48rem) {
   body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable {
     display: block;
