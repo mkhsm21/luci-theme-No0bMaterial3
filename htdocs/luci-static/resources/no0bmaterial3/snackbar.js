@@ -39,7 +39,10 @@
 			return null;
 
 		var actionOptions = options.action && typeof options.action === 'object' ? options.action : null;
-		var hasAction = !!(actionOptions && typeof actionOptions.label === 'string' && actionOptions.label.trim());
+		var actionHref = actionOptions && typeof actionOptions.href === 'string' &&
+			(/^\//.test(actionOptions.href) || /^https?:\/\//i.test(actionOptions.href));
+		var hasAction = !!(actionOptions && typeof actionOptions.label === 'string' &&
+			actionOptions.label.trim() && (actionHref || typeof actionOptions.onClick === 'function'));
 		var variant = validVariants.indexOf(options.variant) !== -1 ? options.variant : 'default';
 		var placement = validPlacements.indexOf(options.placement) !== -1 ? options.placement : 'bottom-start';
 		var timeout = typeof options.timeout === 'number' && isFinite(options.timeout)
@@ -160,10 +163,10 @@
 		document.addEventListener('visibilitychange', onVisibilityChange);
 
 		if (hasAction) {
-			if (typeof actionOptions.href === 'string' &&
-				(/^\//.test(actionOptions.href) || /^https?:\/\//i.test(actionOptions.href))) {
+			if (actionHref) {
 				actionButton = document.createElement('a');
 				actionButton.href = actionOptions.href;
+				actionButton.addEventListener('click', function() { dismiss(false); });
 			}
 			else {
 				actionButton = document.createElement('button');
@@ -213,10 +216,7 @@
 			actions.appendChild(closeButton);
 		}
 
-		if (actions.childNodes.length)
-			snackbar.appendChild(content);
-		else
-			snackbar.appendChild(content);
+		snackbar.appendChild(content);
 		if (actions.childNodes.length)
 			snackbar.appendChild(actions);
 		host.appendChild(snackbar);
