@@ -21,9 +21,13 @@ apk add --allow-untrusted ./luci-theme-no0bmaterial3-*.apk
 ```
 
 Install a matching `luci-i18n-no0bmaterial3-*` package when it is available
-for the same release and package format. After installation, select
-**No0bMaterial3** in LuCI design settings and open
-**System → No0bMaterial3 Settings** to configure the theme.
+for the same release and package format.
+
+The package automatically registers **No0bMaterial3** in LuCI's theme list.
+It deliberately does not change `luci.main.mediaurlbase`, so the theme already
+active on the router remains active. Select **No0bMaterial3** in LuCI design
+settings only when you are ready to switch. Open **System → No0bMaterial3
+Settings** to configure the theme.
 
 ### Configuration and existing Argon installations / 配置与现有 Argon 安装
 

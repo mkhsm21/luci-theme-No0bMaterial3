@@ -190,6 +190,31 @@
 		.no0bmaterial3-login-brand .no0bmaterial3-wordmark {
 			font-size: 2rem;
 		}
+		.no0bmaterial3-branding-preview {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 160px;
+			max-width: 100%;
+			min-width: 64px;
+			height: 64px;
+			padding: .5rem;
+			border-radius: var(--radius-control);
+			background: var(--surface-muted);
+			overflow: hidden;
+		}
+		.no0bmaterial3-branding-preview [hidden] {
+			display: none !important;
+		}
+		.no0bmaterial3-branding-preview .argon-branding-preview-image {
+			max-width: 100%;
+			max-height: 64px;
+			object-fit: contain;
+		}
+		.no0bmaterial3-branding-preview-wordmark {
+			font-size: 1.1rem;
+			letter-spacing: -.06em;
+		}
 	</style>
 	<!-- Stylesheets -->
 	{% if (node?.css): %}

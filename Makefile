@@ -34,7 +34,7 @@ LUCI_DEPENDS:=\
 	+coreutils-timeout
 
 PKG_VERSION:=0.1.1
-PKG_RELEASE:=9
+PKG_RELEASE:=10
 PKG_LICENSE:=Apache-2.0 MIT
 
 # Keep translation package versions deterministic.

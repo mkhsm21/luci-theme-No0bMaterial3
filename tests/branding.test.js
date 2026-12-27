@@ -8,12 +8,14 @@ const source = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/resou
 const image = 'image-' + 'a'.repeat(64) + '.png';
 
 function fixture(options = {}) {
-	const state = { notifications: [], uploads: [], calls: [], cleanups: [], buttons: [], images: [], ...options };
+	const state = { notifications: [], uploads: [], calls: [], cleanups: [], buttons: [], images: [], previewContainers: [], ...options };
 	let config = { result: 0, favicon: '', logo: '' };
 	const E = (tag, attrs, children) => {
-		const node = { tag, attrs, children, ...attrs, appendChild(child) { this.children.push(child); } };
+		const node = { tag, attrs, children: children || [], ...attrs, appendChild(child) { this.children.push(child); } };
 		if (tag === 'button') state.buttons.push(node);
 		if (tag === 'img') state.images.push(node);
+		if (tag === 'div' && attrs?.['data-branding-preview'])
+			state.previewContainers.push(node);
 		return node;
 	};
 	const rpc = { declare: spec => async (...args) => {
@@ -46,16 +48,37 @@ test('branding can be set independently, shared, and restored without reloading 
 	const state = fixture();
 	await state.render();
 	assert.equal(state.buttons[1].disabled, true);
+	const logo = state.previewContainers[0];
+	const logoImage = logo.children[0];
+	const wordmark = logo.children[1];
+	assert.ok(state.images[0].src.endsWith('favicon-32x32.png'));
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
+	assert.equal(wordmark.children[0].children[0], 'No0b');
+	assert.equal(wordmark.children[1].children[0], 'WRT');
+
 	await state.click(0);
 	assert.ok(state.images[0].src.endsWith(image));
-	assert.ok(state.images[1].src.endsWith('no0bmaterial3.svg'));
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
 	assert.equal(state.buttons[1].disabled, false);
+
 	await state.click(2);
+	assert.ok(logoImage.src.endsWith(image));
+	assert.equal(logoImage.hidden, false);
+	assert.equal(wordmark.hidden, true);
+
 	await state.click(1);
 	assert.ok(state.images[0].src.endsWith('favicon-32x32.png'));
-	assert.ok(state.images[1].src.endsWith(image));
+	await state.click(3);
+	assert.equal(logoImage.hidden, true);
+	assert.equal(wordmark.hidden, false);
+
 	await state.click(4);
-	assert.ok(state.images.every(node => node.src.endsWith(image)));
+	assert.ok(state.images[0].src.endsWith(image));
+	assert.ok(logoImage.src.endsWith(image));
+	assert.equal(logoImage.hidden, false);
+	assert.equal(wordmark.hidden, true);
 	assert.equal(state.notifications.length, 0);
 	assert.equal(new Set(state.uploads).size, 3);
 	assert.deepEqual(state.cleanups, state.uploads);

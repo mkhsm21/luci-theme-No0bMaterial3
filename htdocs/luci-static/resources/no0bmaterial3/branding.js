@@ -19,7 +19,7 @@ return baseclass.extend({
 		var previews = {};
 		var defaults = {
 			favicon: L.resource('../no0bmaterial3/icon/favicon-32x32.png'),
-			logo: L.resource('../no0bmaterial3/img/no0bmaterial3.svg')
+			logo: null
 		};
 		var labels = { favicon: _('Browser icon'), logo: _('Login logo') };
 		var available = state && state.result === 0;
@@ -31,7 +31,17 @@ return baseclass.extend({
 
 		function refresh() {
 			Object.keys(previews).forEach(function(kind) {
-				previews[kind].src = assetUrl(kind);
+				if (kind === 'logo') {
+					var preview = previews.logo;
+					var customLogo = assetUrl('logo');
+					preview.image.hidden = !customLogo;
+					preview.wordmark.hidden = !!customLogo;
+					if (customLogo)
+						preview.image.src = customLogo;
+				}
+				else {
+					previews[kind].src = assetUrl(kind);
+				}
 			});
 			buttons.forEach(function(button) {
 				button.node.disabled = !!(map.readonly || busy || !available ||
@@ -84,11 +94,36 @@ return baseclass.extend({
 		}
 
 		var cards = Object.keys(labels).map(function(kind) {
-			var preview = E('img', {
-				'src': assetUrl(kind), 'alt': labels[kind], 'width': 64, 'height': 64,
-				'error': function() { if (this.getAttribute('src') !== defaults[kind]) this.src = defaults[kind]; }
-			});
-			previews[kind] = preview;
+			var preview;
+			if (kind === 'logo') {
+				var image = E('img', {
+					'alt': labels[kind], 'width': 160, 'height': 64,
+					'class': 'argon-branding-preview-image', 'hidden': true,
+					'error': function() {
+						this.hidden = true;
+						previews.logo.wordmark.hidden = false;
+					}
+				});
+				var wordmark = E('span', {
+					'class': 'no0bmaterial3-wordmark no0bmaterial3-branding-preview-wordmark',
+					'role': 'img', 'aria-label': 'No0bWRT'
+				}, [
+					E('span', { 'class': 'no0bmaterial3-wordmark-primary', 'aria-hidden': 'true' }, [ 'No0b' ]),
+					E('span', { 'class': 'no0bmaterial3-wordmark-secondary', 'aria-hidden': 'true' }, [ 'WRT' ])
+				]);
+				preview = E('div', {
+					'class': 'argon-branding-preview no0bmaterial3-branding-preview',
+					'data-branding-preview': 'logo'
+				}, [ image, wordmark ]);
+				previews.logo = { image: image, wordmark: wordmark };
+			}
+			else {
+				preview = E('img', {
+					'src': assetUrl(kind), 'alt': labels[kind], 'width': 64, 'height': 64,
+					'error': function() { if (this.getAttribute('src') !== defaults[kind]) this.src = defaults[kind]; }
+				});
+				previews[kind] = preview;
+			}
 			return E('div', { 'class': 'argon-branding-card' }, [
 				E('h4', {}, labels[kind]),
 				E('div', { 'class': 'argon-branding-row' }, [

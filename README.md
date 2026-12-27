@@ -48,8 +48,10 @@ apk add --allow-untrusted ./luci-theme-no0bmaterial3-*.apk
 Install a matching `luci-i18n-no0bmaterial3-*` translation package when it is
 available in the same release and package format.
 
-After installation, select **No0bMaterial3** in LuCI's design settings.
-Open **System → No0bMaterial3 Settings** to configure the theme.
+The package registers **No0bMaterial3** in LuCI's theme list automatically
+without changing the currently active theme. Select it in LuCI's design
+settings when you are ready to switch. Open **System → No0bMaterial3 Settings**
+to configure the theme.
 
 ## Configuration
 
