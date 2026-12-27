@@ -140,8 +140,8 @@
 			--dark-selected-hover-bg: {{ palette.hover }};
 			--dark-accent-ring: {{ palette.ring }};
 			--dark-accent-shadow: {{ palette.shadow }};
-			{% for (let role, color in material3_light): %}
-			--md-sys-color-{{ role }}: {{ color }};
+			{% for (let role in material3_light): %}
+			--md-sys-color-{{ role }}: {{ material3_light[role] }};
 			{% endfor %}
 			--blur-radius-light:{{ blur_radius }}px;
 			--blur-opacity-light:{{ blur_opacity }};
@@ -151,16 +151,16 @@
 			--no0bmaterial3-wordmark-secondary: var(--dark-primary);
 		}
 		:root[data-argon-mode="dark"] {
-			{% for (let role, color in material3_dark): %}
-			--md-sys-color-{{ role }}: {{ color }};
+			{% for (let role in material3_dark): %}
+			--md-sys-color-{{ role }}: {{ material3_dark[role] }};
 			{% endfor %}
 			--no0bmaterial3-wordmark-primary: var(--dark-primary);
 			--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
 		}
 		@media (prefers-color-scheme: dark) {
 			:root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
-				{% for (let role, color in material3_dark): %}
-				--md-sys-color-{{ role }}: {{ color }};
+				{% for (let role in material3_dark): %}
+				--md-sys-color-{{ role }}: {{ material3_dark[role] }};
 				{% endfor %}
 				--no0bmaterial3-wordmark-primary: var(--dark-primary);
 				--no0bmaterial3-wordmark-secondary: var(--dark-link-color);

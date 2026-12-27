@@ -245,7 +245,8 @@ export function material3_scheme(color, dark) {
 		warning: warning_seed,
 		info: info_seed
 	};
-	for (let name, seed in status_seeds) {
+	for (let name in status_seeds) {
+		let seed = status_seeds[name];
 		let base_tone = dark ? 0.82 : 0.44;
 		let on_tone = dark ? 0.20 : 0.99;
 		let container_tone = dark ? 0.32 : 0.92;

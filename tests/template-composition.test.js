@@ -139,7 +139,7 @@ test('application and login use the selected primary color with white text', () 
 		assert.match(css, /--accent-fill: var\(--primary\);/);
 		for (const entry of ['application', 'sysauth']) {
 			for (const [primary, color] of [
-				[undefined, '#40574B'], ['#5E72E4', '#5E72E4'], ['invalid', '#40574B'],
+				[undefined, '#6750A4'], ['#5E72E4', '#5E72E4'], ['invalid', '#6750A4'],
 				['#fff', '#fff'], ['#123456', '#123456']
 			]) {
 				const { html } = renderer.render(entry, { settings: { primary } });
