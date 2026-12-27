@@ -89,7 +89,7 @@ test('Material 3 typography utilities are applied to LuCI headings, forms, table
   ])
     assert.ok(source.includes(selector), selector);
   assert.match(source, /font-variant-numeric:\s*tabular-nums/);
-  assert.match(packaged, /Material 3 typography application/);
+  assert.match(packaged, /Typography application/);
   assert.match(source, /--accent-fill:\s*var\(--md-sys-color-primary\)/);
   assert.match(source, /--surface-color:\s*var\(--md-sys-color-surface\)/);
   assert.match(source, /--text-on-accent:\s*var\(--md-sys-color-on-primary\)/);

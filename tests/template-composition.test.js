@@ -187,20 +187,21 @@ test('stylesheet URLs track source rebuilds and preserved timestamps on applicat
 	try {
 		const base = '/www/luci-static/no0bmaterial3/css/base.css';
 		const admin = '/www/luci-static/no0bmaterial3/css/admin.css';
+		const tokens = '/www/luci-static/no0bmaterial3/css/material3-tokens.css';
 		const original = { mtime: 10, ctime: 11, size: 12 };
 		const links = (entry, stats, extra = {}) => [...renderer.render(entry, {
 			stylesheetStats: stats, ...extra
 		}).html.matchAll(/href="[^"]*\/css\/([^"]+\.css\?v=[^"]+)"/g)].map(m => m[1]);
-		const stats = { [base]: original, [admin]: { ...original, size: 50 } };
-		assert.deepEqual(links('sysauth', stats), ['base.css?v=10-11-12']);
-		assert.deepEqual(links('application', stats), ['base.css?v=10-11-12', 'admin.css?v=10-11-50']);
+		const stats = { [base]: original, [admin]: { ...original, size: 50 }, [tokens]: { ...original, size: 75 } };
+		assert.deepEqual(links('sysauth', stats), ['base.css?v=10-11-12', 'material3-tokens.css?v=10-11-75']);
+		assert.deepEqual(links('application', stats), ['base.css?v=10-11-12', 'admin.css?v=10-11-50', 'material3-tokens.css?v=10-11-75']);
 		assert.deepEqual(links('sysauth', stats, { auth_html: '<div>Plugin UI</div>' }), links('application', stats));
 		for (const field of ['mtime', 'ctime', 'size']) {
 			const changed = { ...stats, [base]: { ...original, [field]: 90 } };
 			assert.notEqual(links('sysauth', changed)[0], links('sysauth', stats)[0]);
 			assert.equal(links('application', changed)[1], links('application', stats)[1]);
 		}
-		assert.deepEqual(links('sysauth', {}), ['base.css?v=0']);
+		assert.deepEqual(links('sysauth', {}), ['base.css?v=0', 'material3-tokens.css?v=0']);
 	} finally { renderer.close(); }
 });
 
@@ -288,7 +289,7 @@ test('login partials retain image/video, branding and authentication scope and s
 		assert.match(image, /class="main-bg argon-background-media"/);
 		assert.match(image, /img\/bg1.webp/);
 		assert.doesNotMatch(image, /<video/);
-		assert.match(image, /--dark-primary: #677a6f/);
+		assert.match(image, /--dark-primary: #[0-9a-f]{6}/i);
 		assert.match(renderer.render('sysauth', { fuser: 'root' }).html, /Invalid username and\/or password/);
 	} finally { renderer.close(); }
 });

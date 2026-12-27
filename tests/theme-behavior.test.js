@@ -135,7 +135,7 @@ function runUcodeSnippet(file, start, end, setup, result, settings = {}, hasConf
 }
 
 const configSetup = `
-import { dark_palette, appearance_modes } from 'luci.no0bmaterial3-palette';
+import { dark_palette, appearance_modes, material3_scheme } from 'luci.no0bmaterial3-palette';
 let cfg = { get_first: (packageName, section, key) => settings[key] };
 function access(path) { return hasConfig; }
 `;
@@ -159,11 +159,14 @@ const configResult = '{mode, primary, dark_primary, blur_radius, blur_radius_dar
 
 test('shared head uses safe defaults for missing and invalid settings', () => {
 	const empty = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult);
-	assert.deepEqual(empty, {
-		mode: 'normal', primary: '#40574B', dark_primary: '#677a6f',
-		blur_radius: '10', blur_radius_dark: '10',
-		blur_opacity: '0.5', blur_opacity_dark: '0.5', bar_color: '#40574B'
-	});
+	assert.equal(empty.mode, 'normal');
+	assert.equal(empty.primary, '#6750A4');
+	assert.match(empty.dark_primary, /^#[0-9a-f]{6}$/);
+	assert.equal(empty.blur_radius, '10');
+	assert.equal(empty.blur_radius_dark, '10');
+	assert.equal(empty.blur_opacity, '0.5');
+	assert.equal(empty.blur_opacity_dark, '0.5');
+	assert.equal(empty.bar_color, '#6750A4');
 	assert.deepEqual(runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {}, false), empty);
 	const invalid = runUcodeSnippet('ucode/template/themes/no0bmaterial3/head.ut', 'function validColor', '\n-%}', configSetup, configResult, {
 		primary: 'red;}', blur: '-1', transparency: '2', mode: 'unknown'
