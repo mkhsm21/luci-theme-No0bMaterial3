@@ -29,7 +29,7 @@ For ongoing work, the repository identity is treated as the later canonical rena
 | Adaptive Density | UCI default uses `adaptive`; token and settings tests cover adaptive/comfortable/compact | Source implementation and automated tests present |
 | Adaptive Navigation | Existing LuCI menu tree, responsive sidebar/rail behavior, mobile drawer behavior and navigation tests | Source implementation and automated tests present |
 | Component library | Shared controls, forms, tables, overlays, chips, progress indicators, segmented buttons, FAB and Snackbar styles | Broad source coverage; page-by-page live QA pending |
-| Overview / dashboard | Native LuCI overview styles and an optional `luci-mod-dashboard` adapter exist; the overview helper augments native interface counters | Partial: the 2026-12-27 package snapshot contains no `luci-mod-dashboard` entry, and source does not demonstrate a dedicated data-backed No0bMaterial3 dashboard with all requested memory/storage/CPU/uptime/interface cards and charts |
+| Dashboard / System Overview | `less/pages/dashboard.less`, `less/pages/overview.less`, and the native overview enhancement `no0bmaterial3-overview.js` are present | Source styling/enhancement exists; the Master Prompt requires browser testing of Dashboard and System Overview, so live desktop/mobile acceptance remains pending. The captured package list did not show an optional `luci-mod-dashboard` add-on. |
 | Third-party integration | 59 page-specific LESS adapters plus shared LuCI compatibility styles | Partial: see `DEVICE-COMPATIBILITY-INVENTORY.md`; 10 of 16 packages from the recorded device snapshot have no clearly matching dedicated adapter |
 | Modem pages | No clearly matching adapters for recorded `luci-app-3ginfo-lite` or `luci-app-modemdata` in current `less/pages/` inventory | Gap: inspect actual routes/DOM before adding scoped adapters |
 | Accessibility | Automated tests cover parts of keyboard/focus/ARIA behavior; CSS includes reduced-motion and forced-colors rules | Source coverage present; real-browser accessibility acceptance pending |
@@ -46,10 +46,10 @@ However, source files still retain documented Argon provenance and historical co
 
 This is not evidence of a runtime dependency on the Argon package. It is evidence that the source history is not a completely clean-room implementation. Preserve all applicable license and copyright notices. Do not delete or rename compatibility hooks without proving their consumers and impact.
 
-The router's active theme at the 2026-12-24 audit snapshot was a separate theme. No NoobGlass design, source, template or asset is intentionally introduced by this candidate. The project must continue to use the active theme only as a temporary safety fallback and not copy its implementation.
+The latest available read-only router snapshot (2026-12-27) reports the active LuCI media path as `/luci-static/no0bmaterial3` and the installed package as `0.1.1-r11`. UCI also lists `NoobGlass` and `Argon` as registered theme choices; registration does not mean either is active. The same snapshot records `luci-theme-argon` and `luci-app-argon-config` as installed legacy packages. This candidate does not use NoobGlass design, source, templates, assets or dependencies, and the No0bMaterial3 package retains its separate package/UCI/RPC/static namespaces. Device installation is not inferred from source candidate progress: r14 has not been installed.
 
 
-## Router state clarification
+## 4. Router state clarification
 
 The latest available device snapshot dated 2026-12-27 reports:
 - Active theme path: `/luci-static/no0bmaterial3`.
@@ -60,7 +60,7 @@ The latest available device snapshot dated 2026-12-27 reports:
 
 This is a dated snapshot, not a live query. It does not authorise router-side changes. Do not assume that r14 is installed.
 
-## 4. Source CI evidence
+## 5. Source CI evidence
 
 GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the latest source-check batches:
 
@@ -70,7 +70,7 @@ GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the l
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
 
-## 5. Font provenance finding and resolution
+## 6. Font provenance finding and resolution
 
 The previous candidate bundled Google Sans and TypoGraphica WOFF2 files without
 a repository-level record proving the exact binary source and matching
@@ -90,9 +90,9 @@ The change is covered by a regression test and is subject to the source CSS
 rebuild/consistency check in CI. If a bundled font is reintroduced later, add
 its exact upstream version, license text and provenance before packaging.
 
-## 5. Known work remaining before package build
+## 7. Known work remaining before package build
 
-1. Complete the dashboard/Overview decision: confirm whether native LuCI overview styling is sufficient or whether the Master Prompt's complete, data-backed dashboard is still required as a dedicated theme view. Do not use static placeholder values.
+1. Complete browser QA of Dashboard and System Overview, as explicitly required by the Master Prompt. Confirm native overview data and layout render correctly; do not invent static values or replace native LuCI behavior.
 2. Inspect missing third-party pages from the device inventory, prioritizing 3ginfo-lite and modemdata.
 3. Confirm every major adapter preserves native page behavior and remains within scoped selectors.
 4. Complete browser visual QA across the viewport, appearance and density matrix.
@@ -101,6 +101,6 @@ its exact upstream version, license text and provenance before packaging.
 7. Verify offline core operation with external access unavailable; online wallpaper should fail safely to a local fallback.
 8. Verify backup/rollback procedures with an actual package candidate after the final build, not by inference from source-only tests.
 
-## 6. Build policy
+## 8. Build policy
 
 Do not build IPK or APK until the pre-build acceptance matrix items above have evidence and have been reviewed. The PR package-build job requires the explicit `build-packages` label. The package workflow's manual dispatch remains available for the final build stage. Do not add the label or dispatch the workflow during this audit.
