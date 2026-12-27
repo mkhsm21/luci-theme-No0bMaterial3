@@ -532,7 +532,7 @@ span.spinning {
   border: 0;
   border-radius: var(--radius-panel) !important;
   background-color: var(--surface-raised);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 2px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--section-shadow);
   text-shadow: none;
 }
 .alert.error,
@@ -1557,7 +1557,7 @@ input:is([type="checkbox"], [type="radio"]):disabled {
 }
 .cbi-section-node-tabbed {
   margin-top: 0;
-  border: 0 solid #d4d4d4;
+  border: 0 solid var(--md-sys-color-outline-variant);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
 }
 .cbi-section-node-tabbed > [data-tab-title] {
@@ -2087,7 +2087,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   display: none;
 }
 .cbi-dropdown > ul > li[display]:not([display="0"]) {
-  border-left: thin solid #ccc;
+  border-left: thin solid var(--md-sys-color-outline-variant);
 }
 .cbi-dropdown[empty] > ul {
   max-width: 1px;
@@ -2319,7 +2319,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   overscroll-behavior: contain;
   transition: opacity 0.125s ease-in;
   opacity: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 70%, transparent);
   -webkit-overflow-scrolling: touch;
 }
 .modal {
@@ -2814,7 +2814,7 @@ code {
 #iwsvg2,
 #bwsvg {
   background-color: var(--surface-color);
-  border: thin solid #d4d4d4 !important;
+  border: thin solid var(--md-sys-color-outline-variant) !important;
 }
 #iwsvg {
   border-top: 0 !important;
@@ -2885,7 +2885,7 @@ code {
 .zonebadge .ifacebadge {
   margin: 0.1rem 0.2rem;
   padding: 0.2rem 0.3rem;
-  border: thin solid #6c6c6c;
+  border: thin solid var(--md-sys-color-outline-variant);
 }
 .zonebadge > input[type="text"] {
   min-width: 10rem;
@@ -2961,7 +2961,7 @@ td.cbi-value-field var,
 }
 .cbi-optionals {
   padding: 1rem 1rem 0 1rem;
-  border-top: thin solid #ccc;
+  border-top: thin solid var(--md-sys-color-outline-variant);
 }
 .cbi-dropdown-container {
   position: relative;
@@ -2982,7 +2982,7 @@ span[data-tooltip] .label {
   position: absolute;
   z-index: 1000;
   inset-inline-start: -10000px;
-  box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px var(--accent-shadow-color);
+  box-shadow: 3px 4px 8px var(--accent-shadow-color);
   border-radius: var(--radius-panel);
   background: var(--surface-color);
   white-space: pre;
@@ -3058,7 +3058,7 @@ label[data-index][data-depends] {
   height: 100%;
   content: "";
   top: 0;
-  background-color: rgba(0, 0, 0, 0.56);
+  background-color: color-mix(in srgb, var(--md-sys-color-scrim) 56%, transparent);
   transition: opacity 0.15s ease;
 }
 .darkMask.active {
@@ -3076,10 +3076,10 @@ label[data-index][data-depends] {
   width: 100%;
   padding: 8.5px;
   white-space: pre;
-  color: #eee;
-  background-color: #101010;
+  color: var(--md-sys-color-inverse-on-surface);
+  background-color: var(--md-sys-color-inverse-surface);
   border-radius: var(--radius-panel);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 2px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--md-sys-elevation-level1);
 }
 input[name="ping"],
 input[name="traceroute"],
