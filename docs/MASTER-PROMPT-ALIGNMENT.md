@@ -74,6 +74,7 @@ GitHub Actions runs `52128315426` (#106) and `52129273862` (#114) verified the l
 - Run #114 validated the font cleanup and refreshed cache fingerprints; both OpenWrt source/runtime jobs passed.
 - Run #170 validated the 68-adapter source set, SMS global-style isolation and generated stylesheet parity; both OpenWrt source/runtime jobs passed. The package-build job was skipped by design.
 - Run #188 validated safe-area viewport/layout support, all current LESS output and source regression tests on both OpenWrt targets; package-build remained skipped.
+- Run #197 (`52148021255`, PR-head commit `62d0689a05e6dad6d477531360d030d3054d57f5`) reran the current PR-head source/runtime checks successfully on OpenWrt 24.10.8 and 25.12.7; package-build remained skipped. This confirms source CI only, not live-browser or router acceptance.
 - Package-build jobs were skipped by the explicit gate in both runs.
 
 The source check script validates JavaScript syntax, shell and Ucode module compilation, generated stylesheet consistency, Node tests and Python tests. This is strong source-level evidence, but not browser screenshot evidence or a live router acceptance result.
