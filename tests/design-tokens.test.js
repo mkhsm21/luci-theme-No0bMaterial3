@@ -271,3 +271,10 @@ test('form fields and button variants share Material 3 interaction and semantic 
   ])
     assert.ok(source.includes(selector), selector);
 });
+
+
+test('button density remains adaptive on desktop and touch targets expand for coarse pointers', () => {
+  assert.ok(source.includes('min-height: var(--md-sys-size-control-height)'));
+  assert.ok(source.includes('@media (pointer: coarse)'));
+  assert.ok(source.includes('min-height: var(--md-sys-size-touch-target)'));
+});

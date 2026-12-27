@@ -1584,7 +1584,7 @@ table tbody tr:hover,
 .btn,
 .cbi-button,
 input:where([type="button"], [type="submit"], [type="reset"]) {
-  min-height: var(--md-sys-size-touch-target);
+  min-height: var(--md-sys-size-control-height);
   border-radius: var(--md-sys-component-button-container-shape);
   font-family: var(--md-sys-typescale-label-large-font-family);
   font-size: var(--md-sys-typescale-label-large-font-size);
@@ -1646,5 +1646,12 @@ input:where([type="button"], [type="submit"], [type="reset"]) {
 input:where([type="button"], [type="submit"], [type="reset"]):focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .btn,
+  .cbi-button,
+  input:where([type="button"], [type="submit"], [type="reset"]) {
+    min-height: var(--md-sys-size-touch-target);
+  }
 }
 
