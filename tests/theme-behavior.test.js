@@ -76,12 +76,15 @@ test('translated menu labels keep node-name icons and nested links keep their la
 	}] }, 'admin');
 	const link = rendered.children[0].children[0];
 	assert.equal(link.children[0].attrs['data-icon'], 'status');
-	assert.equal(link.children[1], '状态');
+	assert.equal(link.children[1].attrs.class, 'nav-label');
+	assert.equal(link.children[1].children[0], '状态');
 	assert.equal(link.tag, 'button');
 	assert.equal(link.attrs['aria-expanded'], 'false');
 	assert.equal(link.attrs['aria-controls'], rendered.children[0].children[1].id);
 	assert.equal(rendered.children[0].children[1].inert, true);
-	assert.equal(rendered.children[0].children[1].children[0].children[0].children[0], '概览');
+	const nestedLabel = rendered.children[0].children[1].children[0].children[0].children[0];
+	assert.equal(nestedLabel.attrs.class, 'nav-label');
+	assert.equal(nestedLabel.children[0], '概览');
 });
 
 test('an event originating on a decorative icon expands its owning button', () => {

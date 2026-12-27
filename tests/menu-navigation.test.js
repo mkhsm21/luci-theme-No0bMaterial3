@@ -53,7 +53,7 @@ function fixture() {
 		matchMedia: query => query === '(min-width: 769px)' ? desktop : mobile,
 		localStorage: storage
 	};
-	const menu = new Function('baseclass', 'ui', 'L', 'document', 'window', source)(
+	const menu = new Function('baseclass', 'ui', 'L', 'document', 'window', '_', source)(
 		{ extend: object => object },
 		{
 			menu: { load: () => loaded },
@@ -63,7 +63,7 @@ function fixture() {
 			bind: (fn, context) => fn.bind(context),
 			env: { dispatchpath: ['admin', 'status', 'overview'] }
 		},
-		document, window
+		document, window, value => value
 	);
 	let mainRenders = 0, tabRenders = 0;
 	menu.renderModeMenu = () => { mainRenders++; };
