@@ -39,16 +39,18 @@
 				updateProgress(slider);
 		}, true);
 
-		const observer = new MutationObserver(records => {
-			for (const record of records)
-				for (const node of record.addedNodes)
-					scan(node);
-		});
+		if (typeof MutationObserver === 'function') {
+			const observer = new MutationObserver(records => {
+				for (const record of records)
+					for (const node of record.addedNodes)
+						scan(node);
+			});
 
-		observer.observe(document.documentElement, {
-			childList: true,
-			subtree: true
-		});
+			observer.observe(document.documentElement, {
+				childList: true,
+				subtree: true
+			});
+		}
 	}
 
 	if (document.readyState === 'loading')
