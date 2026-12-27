@@ -43,3 +43,7 @@ License references reviewed on 2026-12-27:
 - TypoGraphica: https://www.sharkshock.net/license.html
 - Google Sans source project: https://github.com/googlefonts/googlesans
 - Google Fonts Google Sans OFL text: https://github.com/google/fonts/tree/main/ofl/googlesans
+
+## Default login background
+
+The inherited Argon `img/bg1.webp` file was identical to the upstream Argon asset, but the examined upstream history did not record an individual photographer/photo URL. The upstream stylesheet only contained a generic Unsplash reference. To avoid redistributing a photograph whose individual licence chain could not be verified, No0bMaterial3 removes that image and now uses the project-created `img/background-default.svg` as its neutral login fallback/poster. Users can still select local image/video backgrounds or configured online providers; those existing override flows remain unchanged.
