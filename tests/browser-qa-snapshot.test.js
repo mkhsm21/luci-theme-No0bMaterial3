@@ -27,6 +27,10 @@ test('browser QA snapshot helper is valid JavaScript and exposes the required re
     assert.ok(source.includes(field), field);
 });
 
+test('browser QA snapshot helper never reads form control values', () => {
+  assert.equal(/\\.value\\b/.test(source), false, 'form values must never be read');
+});
+
 test('browser QA snapshot helper is read-only and makes no network or storage calls', () => {
   for (const forbidden of [
     'fetch(', 'XMLHttpRequest', 'WebSocket', 'sendBeacon',
