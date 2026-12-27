@@ -1,0 +1,176 @@
+// out: false
+// Scoped compatibility for luci-app-modemdata.
+// Preserve its native polling, RPC, CBI controls and diagnostic table behavior.
+body[data-page^="admin-modem-modemdata"] {
+  --connection-connected-bg: var(--md-sys-color-success-container);
+  --connection-disconnected-bg: var(--md-sys-color-surface-container-high);
+  --connection-text: var(--md-sys-color-on-surface);
+
+  --signal-excellent-bg: var(--md-sys-color-success-container);
+  --signal-good-bg: var(--md-sys-color-warning-container);
+  --signal-fair-bg: var(--md-sys-color-warning-container);
+  --signal-poor-bg: var(--md-sys-color-error-container);
+  --signal-nodata-bg: var(--md-sys-color-surface-container-high);
+  --signal-text-light: var(--md-sys-color-on-surface);
+  --signal-text-dark: var(--md-sys-color-on-surface);
+
+  --modemdata-card-bg: var(--md-sys-color-surface-container);
+  --modemdata-card-border: var(--md-sys-color-outline-variant);
+  --modemdata-text-primary: var(--md-sys-color-on-surface);
+  --modemdata-text-secondary: var(--md-sys-color-on-surface-variant);
+
+  .connection-status,
+  .signal-badge {
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  .signal-badge--excellent {
+    color: var(--md-sys-color-on-success-container) !important;
+  }
+
+  .signal-badge--good,
+  .signal-badge--fair {
+    color: var(--md-sys-color-on-warning-container) !important;
+  }
+
+  .signal-badge--poor {
+    color: var(--md-sys-color-on-error-container) !important;
+  }
+
+  .signal-badge--nodata {
+    color: var(--md-sys-color-on-surface) !important;
+  }
+
+  .ifacebox {
+    min-width: min(100%, 14rem);
+    max-width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    box-sizing: border-box;
+  }
+
+  .ifacebox-body {
+    min-width: 0;
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .ifacebox-body .ifacebadge {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container-high);
+    overflow-wrap: anywhere;
+  }
+
+  .table,
+  table.table {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table th,
+  .table td,
+  .table .th,
+  .table .td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .table .td.left p code {
+    max-width: 100%;
+    color: var(--md-sys-color-on-surface) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+    background: var(--md-sys-color-surface-container-high) !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+
+  .cbi-progressbar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cbi-modal {
+    width: min(600px, calc(100vw - 2rem));
+    max-width: min(600px, calc(100vw - 2rem)) !important;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  #mselect {
+    min-width: 0;
+    max-width: 100%;
+    border-radius: var(--md-sys-shape-corner-small);
+    border-color: var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  #cmd_modal_output {
+    max-width: 100%;
+    color: var(--md-sys-color-on-surface) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+    background: var(--md-sys-color-surface-container-low) !important;
+    font-family: var(--md-sys-typescale-technical-font-family);
+    overflow: auto;
+  }
+}
+
+html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] {
+  .connection-status,
+  .signal-badge {
+    border-color: var(--md-sys-color-outline-variant);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-argon-mode="light"]):not([data-argon-mode="dark"])
+    body[data-page^="admin-modem-modemdata"] {
+    .connection-status,
+    .signal-badge {
+      border-color: var(--md-sys-color-outline-variant);
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-modemdata"] {
+    .ifacebox {
+      min-width: min(100%, 14rem);
+      flex: 1 1 100%;
+      margin: .5rem 0;
+    }
+
+    .table .td.left p code {
+      white-space: pre-wrap !important;
+    }
+
+    .cbi-modal {
+      width: calc(100vw - 1rem);
+      max-width: calc(100vw - 1rem) !important;
+      margin-inline: .5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-modemdata"] {
+    .signal-badge,
+    .connection-status,
+    .table .td.left:hover {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
