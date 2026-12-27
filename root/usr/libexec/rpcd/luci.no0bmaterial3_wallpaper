@@ -8,6 +8,7 @@
 WEB_PIC_SRC="$(uci -q get no0bmaterial3.@global[0].online_wallpaper || echo 'bing')"
 
 # Constrain source-derived cache/lock paths and API query values to known-safe IDs.
+API_KEY=''
 case "$WEB_PIC_SRC" in
 	bing_background) WEB_PIC_SRC=bing ;;
 	none|bing|unsplash|wallhaven) ;;
@@ -37,7 +38,7 @@ EXACT_RESO="$(uci -q get no0bmaterial3.@global[0].use_exact_resolution || echo '
 [ "$EXACT_RESO" = "1" ] || EXACT_RESO=0
 
 CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"
-WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"
+WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"
 
 # Older releases give wget-ssl and wget-nossl the same alternative priority.
 # Use the TLS binary directly even when /usr/bin/wget still selects wget-nossl.
