@@ -135,3 +135,28 @@ test('Snackbar rejects unsupported placements and variants to safe defaults', ()
   assert.equal(result.element.getAttribute('data-variant'), 'default');
   assert.equal(result.element.parentNode.getAttribute('data-placement'), 'bottom-start');
 });
+
+
+test('Snackbar renders only actions that can navigate or invoke a callback', () => {
+  const state = harness();
+  const inert = state.api.show({
+    message: 'Notice',
+    action: { label: 'Do nothing', href: 'javascript:alert(1)' }
+  });
+  assert.equal(inert.element.children[1].children.length, 1);
+
+  const navigate = state.api.show({
+    message: 'Open details',
+    action: { label: 'View', href: '/cgi-bin/luci/admin/status/overview' }
+  });
+  const anchor = navigate.element.children[1].children[0];
+  assert.equal(anchor.tagName, 'A');
+  assert.equal(anchor.href, '/cgi-bin/luci/admin/status/overview');
+});
+
+test('Snackbar script is loaded deferred on authenticated LuCI pages with resource fingerprinting', () => {
+  const head = fs.readFileSync(path.join(__dirname, '../ucode/template/themes/no0bmaterial3/head.ut'), 'utf8');
+  assert.match(head, /no0bmaterial3\/snackbar\.js/);
+  assert.match(head, /<script defer src=/);
+  assert.match(head, /readfile\('\/www' \+ media \+ '\/js-version', 16\)/);
+});
