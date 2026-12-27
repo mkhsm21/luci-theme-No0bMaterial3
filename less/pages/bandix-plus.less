@@ -30,7 +30,7 @@ body[data-page^="admin-network-bandix_plus"] {
 
   .bplus-page .bplus-card,
   .bplus-page .bplus-panel,
-  .bplus-page .bplus-stat-card {
+  .bplus-page .bplus-section {
     min-width: 0;
     max-width: 100%;
     border-color: var(--md-sys-color-outline-variant);
@@ -40,7 +40,8 @@ body[data-page^="admin-network-bandix_plus"] {
   }
 
   .bplus-page .bplus-table,
-  .bplus-page .table-wrapper {
+  .bplus-page .bplus-guest-rules-table,
+  .bplus-page .bplus-guest-whitelist-table {
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -49,7 +50,11 @@ body[data-page^="admin-network-bandix_plus"] {
   }
 
   .bplus-page .bplus-table th,
-  .bplus-page .bplus-table td {
+  .bplus-page .bplus-table td,
+  .bplus-page .bplus-guest-rules-table th,
+  .bplus-page .bplus-guest-rules-table td,
+  .bplus-page .bplus-guest-whitelist-table th,
+  .bplus-page .bplus-guest-whitelist-table td {
     min-width: 0;
     overflow-wrap: anywhere;
     border-color: var(--md-sys-color-outline-variant);
@@ -68,9 +73,9 @@ body[data-page^="admin-network-bandix_plus"] {
     border-color: var(--md-sys-color-outline-variant);
   }
 
-  .bplus-page .bplus-control-grid,
   .bplus-page .bplus-trend-toolbar,
-  .bplus-page .bplus-device-toolbar {
+  .bplus-page .bplus-device-toolbar,
+  .bplus-page .bplus-overview-head-tools {
     min-width: 0;
     max-width: 100%;
   }
@@ -86,8 +91,8 @@ body[data-page^="admin-network-bandix_plus"] {
     box-sizing: border-box;
   }
 
-  .bplus-page .bplus-modal,
-  .bplus-page .bplus-overlay {
+  .bplus-page .bplus-modal-overlay,
+  .bplus-page .bplus-modal-panel {
     max-width: min(72rem, calc(100vw - 2rem));
     max-height: calc(100dvh - 2rem);
     overflow: auto;
@@ -109,18 +114,22 @@ body[data-page^="admin-network-bandix_plus"] {
       min-width: 36rem;
     }
 
-    .bplus-page .bplus-control-grid {
+    .bplus-page .bplus-trend-toolbar,
+    .bplus-page .bplus-device-toolbar,
+    .bplus-page .bplus-overview-head-tools {
       flex-wrap: wrap;
     }
 
-    .bplus-page .bplus-control-grid .cbi-input-text,
-    .bplus-page .bplus-control-grid .cbi-input-select {
+    .bplus-page .bplus-trend-toolbar .cbi-input-text,
+    .bplus-page .bplus-trend-toolbar .cbi-input-select,
+    .bplus-page .bplus-device-toolbar .cbi-input-text,
+    .bplus-page .bplus-device-toolbar .cbi-input-select {
       width: 100%;
       min-width: 0;
     }
 
-    .bplus-page .bplus-modal,
-    .bplus-page .bplus-overlay {
+    .bplus-page .bplus-modal-overlay,
+    .bplus-page .bplus-modal-panel {
       max-width: calc(100vw - 1rem);
       margin-inline: .5rem;
     }
