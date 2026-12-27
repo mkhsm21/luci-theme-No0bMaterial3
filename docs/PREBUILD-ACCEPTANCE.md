@@ -21,10 +21,12 @@ This document separates checks that can be completed before packaging from check
 |---|---|---|
 | Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r14`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
-| Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte | Verified |
-| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52127197986`, job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
-| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52127197986`, job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
-| Package-build gate | Same run: `package-build` job | Skipped as intended |
+| Generated token parity | `less/material3-tokens.css` equals `htdocs/luci-static/no0bmaterial3/css/material3-tokens.css` byte-for-byte; base/admin/cascade CSS regenerated and compared by the source check | Verified in run #114 |
+| OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52129273862`, job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
+| OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52129273862`, job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
+| Palette contrast regression | Light/dark Material 3 semantic foreground pairs across 35 seeds; text pairs ≥4.5:1 and outline ≥3:1; CI run #106 | Passed |
+| Font redistribution policy | Removed Google Sans and TypoGraphica WOFF2 assets (67,588 bytes); system font stack and local monospace fallbacks; regression coverage in `tests/design-tokens.test.js` | Verified in source; live-browser typography QA pending |
+| Package-build gate | Runs #106 and #114: `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
