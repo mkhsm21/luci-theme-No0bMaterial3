@@ -104,10 +104,10 @@ test('Material 3 typography utilities are applied to LuCI headings, forms, table
 
 
 test('Material 3 motion and state-layer utilities honor reduced motion and accessibility preferences', () => {
-  assert.match(source, /\\.m3-state-layer-host::after/);
+  assert.match(source, /\.m3-state-layer-host::after/);
   assert.match(source, /--md-sys-state-hover-opacity/);
-  assert.match(source, /prefers-reduced-motion:\\s*reduce/);
-  assert.match(source, /prefers-contrast:\\s*more/);
-  assert.match(source, /forced-colors:\\s*active/);
-  assert.match(source, /outline:\\s*2px solid Highlight/);
+  assert.match(source, /prefers-reduced-motion:\s*reduce/);
+  assert.match(source, /prefers-contrast:\s*more/);
+  assert.match(source, /forced-colors:\s*active/);
+  assert.match(source, /outline:\s*2px solid Highlight/);
 });
