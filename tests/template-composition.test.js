@@ -9,6 +9,23 @@ const createRenderer = require('./helpers/render-templates');
 
 const templates = path.join(__dirname, '../ucode/template/themes/no0bmaterial3');
 
+test('No0bMaterial3 browser and PWA icons use project-owned assets', () => {
+	const root = path.resolve(__dirname, '../htdocs/luci-static/no0bmaterial3');
+	const manifest = JSON.parse(fs.readFileSync(path.join(root, 'icon/manifest.json'), 'utf8'));
+	assert.equal(manifest.name, 'No0bMaterial3');
+	assert.equal(manifest.short_name, 'No0bMaterial3');
+	assert.equal(manifest.theme_color, '#40574B');
+	assert.equal(manifest.icons[0].src, 'android-icon-192x192.png');
+	for (const file of [
+		'favicon.ico', 'icon/favicon-16x16.png', 'icon/favicon-32x32.png',
+		'icon/apple-icon-144x144.png', 'icon/android-icon-192x192.png',
+		'img/no0bmaterial3.svg', 'icon/no0bmaterial3.svg'
+	]) assert.ok(fs.statSync(path.join(root, file)).size > 0, file);
+	assert.deepEqual([...fs.readFileSync(path.join(root, 'favicon.ico')).subarray(0, 4)], [0, 0, 1, 0]);
+	assert.equal(fs.readFileSync(path.join(root, 'icon/favicon-32x32.png')).subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+	assert.match(fs.readFileSync(path.join(root, 'img/no0bmaterial3.svg'), 'utf8'), /<title id="title">No0bMaterial3<\/title>/);
+});
+
 test('application and login compose the same head with their own resource boundaries', () => {
 	const renderer = createRenderer(templates);
 	try {
