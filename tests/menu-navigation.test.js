@@ -217,7 +217,7 @@ test('navigation destinations retain translated visible labels and native title 
 });
 
 test('expanding a nested navigation group promotes the compact rail before opening the submenu', () => {
-	assert.match(source, /if \(expand && window\.matchMedia\('\(min-width: 769px\)'\)\.matches\)\s*this\.setNavigationRailExpanded\(true\)/);
+	assert.match(source, /const compactDesktopRail = !this\.navigationRailExpanded[\s\S]*?window\.matchMedia\('\(min-width: 769px\)'\)\.matches[\s\S]*?if \(compactDesktopRail\)[\s\S]*?this\.setNavigationRailExpanded\(true\)/);
 });
 
 
@@ -250,17 +250,21 @@ test('clicking the current open group expands a compact rail without closing its
 	const f = fixture();
 	f.mobile.matches = false;
 	f.menu.navigationRailExpanded = false;
+	let closeCalls = 0;
+	const submenu = {
+		classList: { add() {}, remove() { closeCalls++; } },
+		inert: false
+	};
 	const trigger = {
 		attributes: { 'aria-expanded': 'true' },
+		nextElementSibling: submenu,
+		getAttribute(name) { return this.attributes[name]; },
 		classList: { remove() {}, add() {} },
 		setAttribute(name, value) { this.attributes[name] = value; }
 	};
-	const submenu = { classList: { add() {}, remove() {} }, inert: false };
-	const previous = f.sidebar.querySelectorAll;
-	f.sidebar.querySelectorAll = () => [submenu];
 	f.menu.handleMenuExpand({ currentTarget: trigger });
 	assert.equal(f.menu.navigationRailExpanded, true);
 	assert.equal(trigger.attributes['aria-expanded'], 'true');
 	assert.equal(submenu.inert, false);
-	f.sidebar.querySelectorAll = previous;
+	assert.equal(closeCalls, 0);
 });
