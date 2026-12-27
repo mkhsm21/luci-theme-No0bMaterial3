@@ -67,6 +67,19 @@ The repository already contains automated coverage for the following areas. The 
 - Translation catalog consistency: `tests/test_translations.py`.
 - Package identity and release metadata logic: `tests/test_release_package_identity.py`, `tests/test_release_packages.py`, `tests/release-behavior.test.js`.
 
+## Master Prompt phase mapping
+
+| Phase | Current status | Remaining evidence |
+|---|---|---|
+| Phase 0 — Discovery | Router/package and source baseline captured | Recheck current router state before any installation |
+| Phase 1 — Source analysis | Package, templates, styles, JS/Ucode, RPC/ACL, dependencies and source history inspected | Per-page browser/DOM inspection |
+| Phase 2 — Design system | Semantic Material 3 tokens, palette generation and contrast regression implemented | Visual review of light/dark palettes and all density modes |
+| Phase 3 — Core components | Broad component implementation and automated tests present | Browser interaction/focus and responsive component checks |
+| Phase 4 — LuCI integration | Shared LuCI styles and page-adapter inventory documented | Add-on pages without dedicated mapping; live compatibility |
+| Phase 5 — Desktop refinement | Source consistency and regression checks pass | Desktop browser review of Dashboard/System Overview and all core LuCI pages |
+| Phase 6 — Mobile adaptation | Responsive styles/navigation/touch adaptation present | Mobile browser review at Master Prompt breakpoints and page set |
+| Phase 7 — Release | Documentation and gated source CI in place | Final package build, package audit, installation/rollback acceptance |
+
 ## 4. Pre-build audit gates
 
 All items below must be reviewed before allowing IPK/APK compilation.
