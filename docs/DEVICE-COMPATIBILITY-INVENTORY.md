@@ -33,7 +33,7 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 | `luci-app-bandix-plus` | `0.1.3-r1` | `less/pages/bandix.less` exists | Possible mapping; confirm route and DOM before claiming coverage |
 | `luci-app-crontab-wizard` | `1.0.3-r20250921` | `less/pages/crontab.less` and `crontabhelper.less` exist | Possible mapping; confirm exact page coverage |
 | `luci-app-diskman` | `0.2.13-r4` | `less/pages/diskman.less` | Dedicated adapter present; live QA pending |
-| `luci-app-internet-detector` | `1.7.0-r1` | No clearly matching adapter found | No dedicated adapter found; live QA pending |
+| `luci-app-internet-detector` | `1.7.0-r1` | `less/pages/internet-detector.less`; scoped to the Overview status include `.id-connected`/`.id-disconnected`, maps status colors to semantic success/error roles | Dedicated source adapter present; live browser QA pending |
 | `luci-app-modemdata` | `1.0.32` | `less/pages/modemdata.less`; scoped to `admin/modem/modemdata/*`, maps connection/signal states, interface cards, diagnostics output and modal surfaces to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
 | `luci-app-nikki` | `1.26.2-r1` | `less/pages/nikki.less`; scoped to `admin/services/nikki/*`, styles native CBI text editor/log views with a responsive monospace control | Dedicated source adapter present; live browser QA pending |
 | `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
@@ -61,9 +61,9 @@ Their presence is not evidence that those packages are installed on this router 
 
 ## Priority queue
 
-1. **3ginfo-lite and modemdata:** live-check each adapter separately. The pages have different DOM and styling contracts; do not assume one adapter covers the other.
+1. **3ginfo-lite, modemdata, AdGuard Home, Nikki and Internet Detector:** live-check each adapter separately. These pages use different DOM and styling contracts; do not assume one adapter covers another.
 2. **AdGuard Home and Nikki:** live-check the new route-scoped status/editor adapters, especially service-state refresh, tab behavior and log/editor usability.
-3. **Internet Detector, RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel:** inspect exact installed page markup before writing adapters. Bandix Plus and Crontab Wizard remain probable mappings needing route/DOM confirmation.
+3. **RAMFree, Remote Pro, SMS Tool JS and Tomato Tunnel:** inspect exact installed page markup before writing adapters. Bandix Plus and Crontab Wizard remain probable mappings needing route/DOM confirmation.
 4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
 
 ## Modem add-on source audit
@@ -85,6 +85,13 @@ The source inspection found:
 The Nikki source was inspected from `nikkinikki-org/OpenWrt-nikki`. AdGuard Home view structure was inspected from the official `openwrt/luci` repository. The exact commits for the older installed packages were not captured in the router package inventory; therefore source inspection is structural evidence, not proof that the installed package files are byte-for-byte identical to the inspected upstream versions.
 
 Automated adapter assertions are in `tests/third-party-adapters.test.js`.
+
+
+## Internet Detector source audit
+
+The captured upstream `luci-app-internet-detector` source adds a status include to the LuCI overview page. Its JavaScript injects global CSS variables for connected/disconnected colors, targets `:root[data-darkmode="true"]`, and emits `.id-connected`, `.id-disconnected` and `.id-label-status` elements. The new adapter is scoped to the overview route, overrides the add-on's inherited color variables and maps the two status states to Material 3 semantic success/error containers. It does not modify the add-on's ping hosts, probe behavior or configured check interval.
+
+Automated coverage is included in `tests/third-party-adapters.test.js`.
 
 ## Evidence limitations
 
