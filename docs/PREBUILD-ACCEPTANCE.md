@@ -29,7 +29,9 @@ This document separates checks that can be completed before packaging from check
 | Source adapter import integrity | 68 files in `less/pages/`, 68 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified |
 | SMS global style isolation | Non-SMS native table and checkbox overrides cover the unscoped rules injected by `readsms.js`; tested in run #170 | Passed |
 | Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
-| Package-build gate | Run #170: `package-build` job | Skipped as intended |
+| Safe-area responsive regression | `tests/safe-area-layout.test.js`; CSS compile and both OpenWrt source targets in run #188 (`52145809158`) | Passed |
+| Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
+| Package-build gate | Run #188: `package-build` job | Skipped as intended |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -104,7 +106,7 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] CSS/JavaScript navigation breakpoint parity is pinned at mobile `max-width: 768px` and desktop `min-width: 769px`; regression coverage is in `tests/responsive-breakpoints.test.js`.
 - [x] Source audit and navigation tests cover desktop rail, mobile drawer, focus transfer, Escape and focus restoration; live viewport acceptance remains pending.
 - [x] CSS and JavaScript share the exact 768px/769px boundary; regression test `tests/responsive-breakpoints.test.js` locks the contract.
-- [x] Source audit confirms shell content uses shrinkable min-width/width constraints and separate scroll containers; no `position: sticky` is used in the core shell. The mobile viewport now enables `viewport-fit=cover` and reserves top/bottom/left/right safe-area insets for header, drawer, content and footer; regression coverage is in `tests/safe-area-layout.test.js`.
+- [x] Source audit confirms shell content uses shrinkable min-width/width constraints and separate scroll containers; no `position: sticky` is used in the core shell. The mobile viewport now enables `viewport-fit=cover` and reserves top/bottom/left/right safe-area insets for header, drawer, content and footer; regression coverage passed on both OpenWrt targets in run #188.
 - [x] Adaptive, comfortable and compact density settings are represented in UCI defaults, semantic tokens and settings tests; actual usability at each viewport remains a Gate G check.
 
 ### Gate D — Components, native LuCI and third-party compatibility
