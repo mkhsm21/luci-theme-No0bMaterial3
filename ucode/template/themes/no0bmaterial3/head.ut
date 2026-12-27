@@ -147,43 +147,41 @@
 			--blur-opacity-light:{{ blur_opacity }};
 			--blur-radius-dark:{{ blur_radius_dark }}px;
 			--blur-opacity-dark:{{ blur_opacity_dark }};
-			--no0bmaterial3-wordmark-primary: var(--md-sys-color-primary);
-			--no0bmaterial3-wordmark-secondary: var(--md-sys-color-secondary);
 		}
 		:root[data-argon-mode="dark"] {
 			{% for (let role in material3_dark): %}
 			--md-sys-color-{{ role }}: {{ material3_dark[role] }};
 			{% endfor %}
-			--no0bmaterial3-wordmark-primary: var(--dark-primary);
-			--no0bmaterial3-wordmark-secondary: var(--md-sys-color-tertiary);
 		}
 		@media (prefers-color-scheme: dark) {
 			:root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) {
 				{% for (let role in material3_dark): %}
 				--md-sys-color-{{ role }}: {{ material3_dark[role] }};
 				{% endfor %}
-				--no0bmaterial3-wordmark-primary: var(--dark-primary);
-				--no0bmaterial3-wordmark-secondary: var(--dark-link-color);
 			}
 		}
 		.no0bmaterial3-wordmark {
 			display: inline-flex;
-			align-items: baseline;
-			gap: .015em;
+			align-items: center;
 			font-family: var(--font-family-sans-serif, sans-serif);
 			font-size: 1.55rem;
 			font-weight: 700;
-			letter-spacing: -.055em;
 			line-height: 1;
 			white-space: nowrap;
 			text-decoration: none;
 			vertical-align: middle;
 		}
+		.no0bmaterial3-wordmark-svg {
+			display: block;
+			width: 4.333em;
+			height: 1em;
+			overflow: visible;
+		}
 		.no0bmaterial3-wordmark-primary {
-			color: var(--no0bmaterial3-wordmark-primary);
+			fill: var(--md-sys-color-primary);
 		}
 		.no0bmaterial3-wordmark-secondary {
-			color: var(--no0bmaterial3-wordmark-secondary);
+			fill: var(--md-sys-color-secondary);
 		}
 		.no0bmaterial3-brand-hostname {
 			color: var(--muted-text);
