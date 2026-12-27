@@ -1175,3 +1175,119 @@ input[type="checkbox"][role="switch"]:disabled {
   }
 }
 
+/* Tabs, lists and menus — semantic surface and state roles. */
+:root {
+  --md-sys-component-tab-active-indicator-color: var(--md-sys-color-primary);
+  --md-sys-component-tab-active-indicator-height: 0.1875rem;
+  --md-sys-component-tab-active-container: var(--md-sys-color-secondary-container);
+  --md-sys-component-tab-active-on-container: var(--md-sys-color-on-secondary-container);
+  --md-sys-component-menu-row-height: 2.75rem;
+  --md-sys-component-menu-row-shape: var(--md-sys-shape-corner-small);
+  --md-sys-component-list-row-shape: var(--md-sys-shape-corner-small);
+}
+
+.tabs {
+  gap: var(--md-sys-spacing-1);
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level0);
+}
+.tabs > li {
+  border-block-end: var(--md-sys-component-tab-active-indicator-height) solid transparent;
+  border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0;
+  padding-block: var(--md-sys-spacing-3);
+  font: var(--md-sys-typescale-label-large-font-weight)
+    var(--md-sys-typescale-label-large-font-size) /
+    var(--md-sys-typescale-label-large-line-height)
+    var(--md-sys-typescale-label-large-font-family);
+}
+.tabs > li[class~="active"] {
+  color: var(--md-sys-color-primary);
+  background: transparent;
+  border-block-end-color: var(--md-sys-component-tab-active-indicator-color);
+}
+.tabs > li[class~="active"] > a,
+.tabs > li > a {
+  color: inherit;
+}
+@media (hover: hover) {
+  .tabs > li:hover:not(.active) {
+    background: var(--md-sys-color-surface-container-high);
+  }
+}
+.cbi-tabmenu {
+  gap: var(--md-sys-spacing-1);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
+}
+.cbi-tabmenu > li {
+  background: transparent;
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+  border-block-end: var(--md-sys-component-tab-active-indicator-height) solid transparent;
+}
+.cbi-tabmenu > li[class~="cbi-tab"] {
+  color: var(--md-sys-component-tab-active-on-container);
+  background: var(--md-sys-component-tab-active-container);
+  border-block-end-color: var(--md-sys-component-tab-active-container);
+}
+.cbi-tabmenu > li > a {
+  color: inherit;
+  font: var(--md-sys-typescale-label-large-font-weight)
+    var(--md-sys-typescale-label-large-font-size) /
+    var(--md-sys-typescale-label-large-line-height)
+    var(--md-sys-typescale-label-large-font-family);
+}
+.cbi-tab-descr {
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-body-small-font-weight)
+    var(--md-sys-typescale-body-small-font-size) /
+    var(--md-sys-typescale-body-small-line-height)
+    var(--md-sys-typescale-body-small-font-family);
+}
+
+/* Pop-up menu surfaces use a tonal container, subtle outline and M3 elevation. */
+.cbi-dropdown[open] > ul.dropdown,
+.cbi-dropdown > ul.dropdown,
+.dropdown-menu,
+.dropdown-menu > li > ul {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-level2);
+}
+.cbi-dropdown[open] > ul.dropdown > li,
+.dropdown-menu > li {
+  min-height: var(--md-sys-component-menu-row-height);
+  border-radius: var(--md-sys-component-menu-row-shape);
+  color: var(--md-sys-color-on-surface);
+}
+.cbi-dropdown[open] > ul.dropdown > li:hover,
+.dropdown-menu > li:hover {
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-high);
+}
+.cbi-dropdown[open] > ul.dropdown > li[ selected ],
+.cbi-dropdown[open] > ul.dropdown > li[selected],
+.dropdown-menu > li[aria-selected="true"] {
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+
+/* Dynamic list rows become restrained tonal surfaces without changing DOM order. */
+.cbi-dynlist > .item,
+.cbi-dynlist > .add-item {
+  border-radius: var(--md-sys-component-list-row-shape);
+}
+.cbi-dynlist > .item:focus-within,
+.cbi-dynlist > .add-item:focus-within {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+.cbi-dynlist > .item.drag-over,
+.cbi-dynlist > .add-item:has(.drag-over) {
+  background: var(--md-sys-color-secondary-container);
+  outline-color: var(--md-sys-color-primary);
+}
+

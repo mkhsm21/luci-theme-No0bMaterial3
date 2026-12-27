@@ -182,3 +182,23 @@ test('selection controls expose native checkbox/radio tokens and an accessible A
   assert.ok(source.includes('appearance: none'));
   assert.ok(source.includes('@media (forced-colors: active)'));
 });
+
+
+test('tabs, menus and dynamic lists use Material 3 surface, shape and state roles', () => {
+  for (const declaration of [
+    '--md-sys-component-tab-active-indicator-color: var(--md-sys-color-primary)',
+    '--md-sys-component-tab-active-container: var(--md-sys-color-secondary-container)',
+    '--md-sys-component-menu-row-height: 2.75rem',
+    '--md-sys-component-menu-row-shape: var(--md-sys-shape-corner-small)'
+  ])
+    assert.ok(source.includes(declaration), declaration);
+  for (const selector of [
+    '.tabs > li[class~="active"]',
+    '.cbi-tabmenu > li[class~="cbi-tab"]',
+    '.cbi-dropdown[open] > ul.dropdown',
+    '.dropdown-menu',
+    '.cbi-dynlist > .item:focus-within',
+    '.cbi-dynlist > .item.drag-over'
+  ])
+    assert.ok(source.includes(selector), selector);
+});
