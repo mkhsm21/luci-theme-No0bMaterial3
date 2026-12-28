@@ -269,6 +269,13 @@ Together with the Light preview sequence, this visually demonstrates that the sa
 
 **Acceptance boundary:** both mode checks were performed using an in-memory DevTools style injection against the existing router runtime. They validate the candidate CSS behavior visually, but do not prove the same CSS is installed as part of the r16 package. Exact candidate runtime retesting, 1440 px desktop checks, System appearance, remaining viewport matrix and keyboard/accessibility checks remain pending.
 
+
+#### Bandix Plus Auto/System — dark preference check, 2026-12-29
+
+With No0bMaterial3 mode set to `normal` (Auto), the browser reported `prefers-color-scheme: dark = true` and `light = false`. The active Material 3 tokens were `surface #030403`, `surface-container #060807` and `on-surface #e3e5e4`. The Bandix bridge variables matched those values exactly: background `#030403`, card `#060807`, text `#e3e5e4`.
+
+This confirms Auto/System Dark propagation through the temporary semantic-token bridge. The complementary System Light preference check is still pending. This remains browser-preview evidence, not installed r16 package acceptance.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
