@@ -367,3 +367,8 @@ After the user attempted to dismiss the dialog using its visible **Close** butto
 #### Close retry confirmation — Schedule rules dialog, 2026-12-29
 
 A second read-only snapshot after the user attempted the visible **Close** action again returned `dialogStillExists: true`, `dialogVisible: true`, `activeTag: BODY` and `isSettingsButton: false`. The Schedule rules panel therefore remained visibly present in the DOM after the retry, and focus was still on BODY rather than the invoking Settings button. This confirms that the attempted Close interaction did not result in an observed dismissal. The evidence does not establish why the click was ineffective (for example, whether the button event was received or the add-on's close handler failed). Focus restoration cannot be tested until dismissal succeeds. No Save or Add rule action was activated.
+
+
+#### Close control DOM inspection — Schedule rules dialog, 2026-12-29
+
+A read-only inspection of the three dialog buttons found **Save**, **Add rule** and **Close**. All three are enabled `type="button"` controls. The Close control has class `.btn.cbi-button.cbi-button-reset`, with no `aria-label`, `title` or inline `onclick` attribute. The absence of an inline handler does not prove that no JavaScript listener is attached; framework/delegated event handling remains possible. This DOM snapshot alone does not explain why the dialog stayed visible after the user's Close attempts. Do not activate Save or Add rule while investigating.
