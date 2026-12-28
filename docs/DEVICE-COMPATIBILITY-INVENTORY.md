@@ -191,6 +191,24 @@ This capture is visual evidence only. It does not prove that saving, validation,
 
 The Settings tab does not show a Delete action. The earlier request to locate a Delete button on the Status/Interface Overview screenshot was incorrect; the visible gear button there is the interface Settings control. Do not use the Settings screenshot to infer device-row actions or the Dashboard table's reachability.
 
+
+### Bandix Plus Status — mobile viewport capture, 2026-12-29
+
+A five-image browser screenshot sequence was supplied at a responsive mobile viewport of approximately 390 CSS pixels wide. The capture covers the Status page from the upper interface/trend area through Device List, Device Usage Ranking, Traffic Timeline and Guest control.
+
+Observed layout:
+
+- **Interface Overview:** the interface card fits within the single-column content area. Counter values are visually abbreviated/truncated in their small statistic cells, while the IPv4/IPv6 and inbound/outbound summary rows remain arranged within the card.
+- **Trend samples:** filter controls stack vertically. The heading, entry-count indicator and chart legend share a compact header area; the chart is constrained to the panel width.
+- **Device List:** the section heading and filters stack vertically. The table keeps its desktop-style multi-column layout; only the left portion (Iface, Hostname, MAC and part of IPv4) is visible in the screenshot. Right-hand columns, including Actions, are outside the visible horizontal portion. The screenshot does not establish whether the Device List table has a reachable horizontal scroll area, so swipe/scroll reachability must be tested before classifying this as clipping.
+- **Device Usage Ranking:** the filters, date fields, query/reset controls and quick-range buttons reflow into a vertical layout. The ranking rows fit the content width, with metadata and totals compactly arranged.
+- **Traffic Timeline:** filters, date fields, quick-range buttons, aggregation and device selectors stack into a single-column flow. The chart and three usage summary cards fit within the panel.
+- **Guest control:** the table retains its multi-column structure. Its visible header is horizontally truncated and a horizontal scrollbar is visible at the bottom of the table container, indicating an internal horizontal scrolling affordance. The screenshot does not demonstrate the far-right columns after scrolling.
+
+No Save, Query, Reset, Add rule, Device Settings or row-menu action was activated. These images are visual evidence, not confirmation of functional data queries or backend behavior. The capture footer from the corresponding desktop sequence identifies No0bMaterial3 `v0.1.1` on OpenWrt `24.10.8`, but does not identify the package revision; therefore it is not proof of r16 runtime acceptance.
+
+**Mobile follow-up required:** horizontally swipe within the Device List table and Guest rules table to confirm that their rightmost columns are reachable and that scrolling is contained within each table wrapper. In particular, confirm that the Device List Actions controls (Settings and the three-dot menu) can be reached. Do not activate those controls. A horizontal table affordance is acceptable when it is visible/operable and does not create page-level horizontal overflow; do not force the dense multi-column tables into unreadable squeezed columns merely to make every field fit at once.
+
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
