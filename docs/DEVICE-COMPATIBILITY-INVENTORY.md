@@ -397,3 +397,8 @@ Stepping into the native `closeScheduleHubAll()` method shows this ordered seque
 #### Bandix Plus hub hide implementation inspected — 2026-12-29
 
 Stepping into `hideScheduleHubModal()` shows that it checks `this.el.scheduleHubOverlay` and, when present, removes the CSS class `show` from that overlay via `classList.remove('show')`. The overlay element is expected to remain in the DOM; therefore `dialogStillExists: true` alone is not evidence of failed dismissal. The decisive post-close checks are whether the overlay loses `show` and whether it becomes visually hidden, followed by whether focus returns to the originating Settings control. The screenshot shows the debugger paused at the method's condition before confirming that the class removal executed. No Save or Add rule action was activated.
+
+
+#### Close execution and post-dismissal focus result — 2026-12-29
+
+After stepping through `closeScheduleHubAll()` and `hideScheduleHubModal()`, the read-only post-execution snapshot reported the Schedule rules panel still present in the DOM but hidden: the panel computed `visibility: hidden`; its `.bplus-modal-overlay` ancestor had `visibility: hidden`, `opacity: 0` and no `show` class. The overlay remained a DOM node by design, so this is a successful visual dismissal, not a close failure. The active element after dismissal was `BODY`, not the invoking `.bplus-device-settings-btn`. Therefore, dismissal is confirmed for this tested interaction, while focus restoration to the invoking Settings control failed. This result supersedes the earlier provisional interpretation that the dialog remained visibly open; earlier snapshots were captured before the close method had been stepped through to completion. No Save or Add rule action was activated.
