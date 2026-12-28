@@ -168,14 +168,14 @@ Run against a safe preview or an already-installed candidate only when one is av
 
 **Device List horizontal scrolling:** follow-up screenshots show the table shifted from leading fields (Iface/Hostname/MAC/IPv4) to intermediate traffic fields (MAC/IPv4/IPv6/Upload Rate, then Upload Rate/Download Rate/Upload bytes), and finally to the far-right **Actions** column. The far-right capture visibly shows **Settings** and **Delete** buttons on the device rows. This confirms that the Device List table's horizontal scroll can reach its Actions controls at the tested mobile viewport. No row action was activated.
 
-**Guest rules:** the mobile capture shows a horizontal scrollbar in the Guest rules table. The far-right Guest rules columns have not yet been inspected by a horizontal-scroll gesture.
+**Guest rules horizontal scrolling:** a follow-up mobile screenshot supplied on 2026-12-29 shows the table scrolled to its far-right headers **Whitelist**, **Enabled** and **Actions**. This confirms that the rightmost Guest rules columns can be reached at the tested mobile viewport. The table is empty in the screenshot, so no per-row Guest action or populated-row behavior was tested.
 
 **Evidence limits:** the desktop screenshot footer identifies No0bMaterial3 `v0.1.1` on OpenWrt `24.10.8`, but does not expose the package revision. These screenshots therefore do not prove runtime acceptance of the r16 candidate artifacts. They are visual evidence only, not proof that form saves, Query/Reset, Add rule, device Settings or Delete actions work. Detailed observations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 
 **Remaining Gate G acceptance:**
 - [ ] Recheck Bandix Plus at 1440 px on the exact post-fix candidate; verify the Actions controls stay within or are reachable through the table wrapper.
 - [x] Confirm Device List horizontal scroll reaches the Settings and Delete controls at the tested mobile width.
-- [ ] Check Guest rules horizontal scrolling through its far-right columns.
+- [x] Confirm Guest rules horizontal scrolling reaches its far-right Whitelist, Enabled and Actions headers at the tested mobile width (empty table; row-level controls remain untested).
 - [ ] Complete mobile viewport matrix: 360×800, 375×812, 390×844, 430×932 and 768×1024.
 - [ ] Complete desktop/tablet viewport matrix: 1024×768, 1280×800, 1440×900, 1920×1080 and widths immediately below/at/above each responsive breakpoint.
 - [ ] Review Light, Dark and System appearance; Adaptive, Comfortable and Compact density.
