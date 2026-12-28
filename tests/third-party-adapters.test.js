@@ -64,3 +64,12 @@ test('Bandix Plus device actions stay visible inside the horizontally scrollable
     /\.bplus-page \.table-wrapper\s*\{[^}]*max-width:\s*100%;[^}]*overflow-x:\s*auto;/s
   );
 });
+
+
+test('Bandix Plus table layout honors intrinsic action column width', () => {
+  const bandix = fs.readFileSync(path.join(root, 'less/pages/bandix-plus.less'), 'utf8');
+  assert.match(
+    bandix,
+    /\\.bplus-page \\.bplus-table--devices\\s*\\{[^}]*table-layout:\\s*auto;/s
+  );
+});
