@@ -4815,6 +4815,19 @@ body[data-page^="admin-network-bandix_plus"] .bplus-page textarea {
   max-width: 100%;
   box-sizing: border-box;
 }
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table--devices {
+  table-layout: auto;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table--devices td.bplus-device-actions {
+  min-width: 12rem;
+  overflow: visible;
+  white-space: nowrap;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
 body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-overlay,
 body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-panel {
   max-width: 72rem;
