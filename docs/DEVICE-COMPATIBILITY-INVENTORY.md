@@ -316,3 +316,17 @@ No Save, Query, Reset, Add rule, Device Settings or row-menu action was activate
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
+
+### Bandix Plus Device List desktop horizontal-scroll preview — 2026-12-29
+
+A follow-up in-memory DevTools preview used the same route-scoped table layout rules present in the candidate stylesheet, at a CSS viewport of **1440 × 877**. The wrapper geometry and all eight populated Device List rows were measured after explicitly scrolling the Device List wrapper to its rightmost position.
+
+Observed result:
+- Device List wrapper: 1116 px client width, 1440 px scroll width, 324 px maximum horizontal scroll; final `scrollLeft` reached 324 px.
+- Document: 1440 px client width and 1440 px scroll width; no document-level horizontal overflow.
+- All eight rows exposed both **Settings** and **Delete** buttons fully inside the table wrapper and the viewport after the horizontal scroll.
+- At the final scroll position the Settings buttons occupied x = 1221–1299 px and Delete buttons x = 1304–1371 px.
+
+This passes the **desktop horizontal-scroll reachability check in the temporary CSS preview**. The initial left-edge position naturally left the Actions column outside the visible wrapper; after scrolling to the end, all action controls were visible. No Settings or Delete action was activated.
+
+**Evidence limit:** this was an in-memory DevTools preview, not a test of the exact staged r16 package loaded without injected CSS, and not proof of installed-router runtime acceptance. Keep the exact candidate/package runtime retest as a separate pending item.
