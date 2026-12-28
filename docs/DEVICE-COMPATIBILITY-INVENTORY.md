@@ -242,6 +242,21 @@ The accompanying mobile screenshot shows Interface Overview and Trend samples us
 
 **Evidence boundary:** this was an injected DevTools preview on the existing runtime, not an installed package or a complete retest of every Bandix Plus section. It proves the intended CSS mapping works for the inspected root variables and visible panels, but does not yet constitute r16 package runtime acceptance. The temporary preview style should be removed before continuing unrelated browser QA; refresh also removes it.
 
+
+#### Bandix Plus Light semantic-token bridge — full-page mobile preview, 2026-12-29
+
+A further five-image sequence was supplied with the temporary DevTools bridge still active, covering the lower Bandix Plus Status page at the mobile viewport. The images show:
+
+- **Trend samples:** the panel, toolbar and graph surface use the Light semantic surface; axis labels and upload/download traces remain distinguishable.
+- **Device List:** the panel and table headers/rows use light surfaces with readable dark text. The multi-column table remains internally scrollable rather than being compressed into unreadable columns.
+- **Device Usage Ranking:** filters, dates, preset-range controls and ranking rows use light surfaces; the ranking badges and upload/download totals remain distinguishable.
+- **Traffic Timeline:** the date/filter controls, aggregation/device selectors, chart container and usage summary cards use light surfaces. The orange/cyan series remain visible against the chart background.
+- **Guest control:** the guest rules panel and table use Light surfaces; its empty-state row remains readable, with the internal horizontal-scroll affordance still present.
+
+The preview therefore visually covers all six major Status sections across the earlier upper-page screenshot and this lower-page sequence. The previously observed mixed dark-panel/light-shell appearance is absent in the previewed sections. No form, query, reset, add-rule, device-settings or delete action was activated.
+
+**Acceptance boundary:** this is still a temporary in-memory stylesheet preview, not an installed r16 package or proof of backend/action behavior. It validates the candidate semantic bridge visually across the captured mobile Status page, but Gate G still requires retesting the exact candidate revision after packaging/staging, desktop 1440 px action reachability, other viewport sizes, Dark/System appearance, and keyboard/accessibility checks.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
