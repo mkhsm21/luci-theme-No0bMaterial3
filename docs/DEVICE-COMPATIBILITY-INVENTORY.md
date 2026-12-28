@@ -372,3 +372,8 @@ A second read-only snapshot after the user attempted the visible **Close** actio
 #### Close control DOM inspection — Schedule rules dialog, 2026-12-29
 
 A read-only inspection of the three dialog buttons found **Save**, **Add rule** and **Close**. All three are enabled `type="button"` controls. The Close control has class `.btn.cbi-button.cbi-button-reset`, with no `aria-label`, `title` or inline `onclick` attribute. The absence of an inline handler does not prove that no JavaScript listener is attached; framework/delegated event handling remains possible. This DOM snapshot alone does not explain why the dialog stayed visible after the user's Close attempts. Do not activate Save or Add rule while investigating.
+
+
+#### Close click-listener inspection — Schedule rules dialog, 2026-12-29
+
+Chrome DevTools `getEventListeners()` reports one non-capturing, non-passive, non-once `click` listener directly on the Close button. The dialog element and its immediate parent report no listeners in this inspection. The button's `onclick` property remains null, which is consistent with an `addEventListener`-registered handler. This narrows the investigation: a click listener is attached to Close, so the earlier null inline `onclick` attribute was not evidence of a missing handler. The listener's behavior and whether it executes successfully are not yet known. No handler was invoked programmatically; Save/Add rule were not activated.
