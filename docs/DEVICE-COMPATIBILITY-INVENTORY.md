@@ -215,6 +215,18 @@ A read-only browser diagnostic on `admin-network-bandix_plus-index` while No0bMa
 
 The candidate branch source and generated `htdocs/luci-static/no0bmaterial3/css/admin.css` both contain the route-scoped rule that maps the Bandix variables to the active Material 3 semantic tokens, including for both `.theme-light` and `.theme-dark` add-on classes. The generated candidate CSS therefore contains the intended bridge. Since the browser screenshot does not identify the installed package revision, this diagnostic cannot yet distinguish an older installed stylesheet from a candidate cascade/runtime defect. Do not change the source based only on this snapshot. Next, identify the actual loaded No0bMaterial3 stylesheet URL/revision and verify whether its CSSOM contains the route-scoped Bandix bridge rule. Then compare computed values on the exact candidate runtime before changing selectors or tokens.
 
+
+#### Bandix Light mode stylesheet/CSSOM confirmation — 2026-12-29
+
+A follow-up read-only CSSOM inspection identified the cascade/runtime boundary:
+- The page loaded No0bMaterial3 `base.css`, `admin.css` and `material3-tokens.css`, plus add-on stylesheet `/luci-static/resources/bandix_plus/status.css?v=51`.
+- The CSSOM scan returned the Bandix variable definitions from the add-on stylesheet, including `.bplus-page.theme-dark` setting `--bplus-bg: #131720`, `--bplus-card: #1d2431` and `--bplus-text: #e5e7eb`.
+- The effective variables remained those dark values while `data-argon-mode="light"`.
+- Crucially, the CSSOM result contained **no route-scoped No0bMaterial3 Bandix bridge rule** from the runtime-loaded `admin.css`.
+- The current audit branch's generated candidate `admin.css` was separately inspected and **does contain** the route-scoped bridge that maps the Bandix variables and panel surfaces to the active semantic Material 3 tokens.
+
+This distinguishes the observed runtime defect from the candidate source: the browser's loaded No0bMaterial3 stylesheet does not include the bridge already present in the current branch CSS. The screenshot/URL does not expose the package revision, so do not infer or state the exact installed revision from this CSSOM alone. The next safe check is a temporary, in-memory DevTools style preview of the existing candidate bridge; do not install packages or alter router configuration merely to perform this visual confirmation.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
