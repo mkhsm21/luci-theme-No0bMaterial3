@@ -258,6 +258,8 @@ The preview therefore visually covers all six major Status sections across the e
 **Acceptance boundary:** this is still a temporary in-memory stylesheet preview, not an installed r16 package or proof of backend/action behavior. It validates the candidate semantic bridge visually across the captured mobile Status page, but Gate G still requires retesting the exact candidate revision after packaging/staging, desktop 1440 px action reachability, other viewport sizes, Dark/System appearance, and keyboard/accessibility checks.
 
 #### Bandix Plus Dark appearance — full-page mobile preview, 2026-12-29
+A follow-up read-only computed-style check in Dark mode returned `data-argon-mode="dark"`, `--bplus-bg: #030403`, `--bplus-card: #060807`, `--bplus-text: #e3e5e4` and panel background `rgb(6, 8, 7)`. These values match the active No0bMaterial3 Dark semantic palette rather than the add-on's original hard-coded dark values (`#131720`, `#1d2431`, `#e5e7eb`). This provides computed-value confirmation that the same bridge follows the Dark tokens as well as the earlier Light values.
+
 
 After changing No0bMaterial3 to Dark while keeping the same temporary semantic-token bridge active, a six-image mobile screenshot sequence was supplied. The captured Status sections include Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control.
 
