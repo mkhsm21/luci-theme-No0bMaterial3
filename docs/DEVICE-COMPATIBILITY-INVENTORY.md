@@ -407,3 +407,8 @@ After stepping through `closeScheduleHubAll()` and `hideScheduleHubModal()`, the
 #### Bandix Plus Schedule dialog opener inspected — 2026-12-29
 
 The DevTools search results show `showScheduleHubModal()` is called from `openScheduleHub(dev)`. The visible body of `openScheduleHub(dev)` sets `scheduleHubDevice`, hides the nested Schedule Rule modal, resets the form, fills the form from the selected device, renders the rules list, sets the dialog title to `Schedule rules`, and calls `showScheduleHubModal()`. No save of the previously focused trigger element and no explicit focus transfer into the dialog are visible in this function body. This is consistent with the observed initial focus remaining outside the dialog and the post-dismissal focus landing on BODY. The exact Settings-button listener that invokes `openScheduleHub(dev)` has not yet been inspected, so this is a strong source-level lead rather than a complete caller-path audit.
+
+
+#### Bandix Plus Schedule opener wrapper traced — 2026-12-29
+
+The second `openScheduleHub` search result identifies `openScheduleModalForDevice(dev)`, whose body simply delegates to `this.openScheduleHub(dev)`. This is an intermediate wrapper, not yet the actual Device List row Settings button event binding. The visible wrapper does not capture the active trigger or manage focus. The immediate caller / Settings button registration still needs to be located before completing the caller-path audit.
