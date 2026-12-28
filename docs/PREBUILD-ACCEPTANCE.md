@@ -231,3 +231,7 @@ Only after Gates A–G are closed:
 A source/CI pass closes only the source-validation item it actually tested. Gates A–G require explicit evidence. Package build is the final pre-release gate, while package-content audit and live-router acceptance necessarily occur after a package exists. The candidate is not stable or install-approved until those post-build checks also pass.
 
 - [x] Located the `openScheduleModalForDevice(dev)` wrapper; it delegates directly to `openScheduleHub(dev)` and contains no visible trigger capture/focus handling. The actual Device List Settings-button caller remains to be located.
+
+- [x] Complete source caller path confirmed from the supplied `view/bandix_plus/index.js`: delegated Device List Settings click → `openScheduleModalForDevice(dev)` → `openScheduleHub(dev)` → `showScheduleHubModal()`; no trigger reference capture or initial focus assignment appears in this path.
+- [x] Source confirms Schedule Hub panel markup lacks `role="dialog"`, `aria-modal` and `aria-labelledby`; the Hostname input has no `id`, and its visible label has no `for` association.
+- [x] In-file reference pattern confirmed: device-delete confirmation stores its invoking button, moves focus into the confirmation, and restores focus to that button when dismissed. Apply an equivalent independent focus-management implementation to Schedule Hub in Bandix Plus source; theme adapter remains CSS-only.
