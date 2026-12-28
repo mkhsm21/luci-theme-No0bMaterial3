@@ -160,6 +160,17 @@ The generated `admin.css` and cascade fingerprint were synchronized with the CI-
 
 **Browser recheck remains pending.** The current screenshots and DOM measurements are pre-fix evidence from the installed r11 theme, not runtime proof of this source correction. Recheck the Device List at desktop width and in the mobile viewport matrix only on a safe preview or staged candidate. Confirm that the action controls remain inside the wrapper or are reachable through its horizontal scroll area, and that no document-level horizontal overflow is introduced.
 
+
+### Bandix Plus Settings route — live visual capture
+
+A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
+
+The desktop screenshot shows the General settings surface with traffic collection, interface selection, log level, TC backend, persistence storage, host, port and data-directory controls. The visible form controls and helper text appear aligned, and no horizontal clipping is apparent in the captured region. The bottom action area shows Save & Apply, Save and Reset; **none of these actions was activated** during the capture.
+
+This capture is visual evidence only. It does not prove that saving, validation, backend selection, persistence or service restart works, and it is not evidence for mobile layout, keyboard navigation or accessible-name acceptance. The screenshot does not expose the package revision, so it must not be treated as an r16 runtime retest. No configuration values from the screenshot are reproduced here.
+
+The Settings tab does not show a Delete action. The earlier request to locate a Delete button on the Status/Interface Overview screenshot was incorrect; the visible gear button there is the interface Settings control. Do not use the Settings screenshot to infer device-row actions or the Dashboard table's reachability.
+
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
