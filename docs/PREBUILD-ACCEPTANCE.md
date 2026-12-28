@@ -157,36 +157,32 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Adapter regressions now include Bandix Plus device-action sizing and wrapper overflow; the complete JS/Python regression suites passed in source-check run #233.
 
 ### Gate G — Live-browser visual QA (baseline captured; post-fix candidate retest still pending)
+
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
 
+#### Bandix Plus live visual evidence — 2026-12-29
 
+**Desktop Status page:** a full-page screenshot sequence records Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control. A separate screenshot records the General Settings panel. The visible settings controls are aligned in the captured area; no Save/Save & Apply, Query, Reset, Add rule or row action was activated.
 
+**Mobile Status page:** a screenshot sequence at approximately 390 CSS pixels wide shows Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control reflowing into narrow panels. The two data tables retain multi-column layouts and use internal horizontal scrolling rather than squeezing all columns into the viewport.
 
-A responsive mobile screenshot sequence at approximately 390 CSS pixels wide was also captured on 2026-12-29.
+**Device List horizontal scrolling:** follow-up screenshots show the table shifted from leading fields (Iface/Hostname/MAC/IPv4) to intermediate traffic fields (MAC/IPv4/IPv6/Upload Rate, then Upload Rate/Download Rate/Upload bytes), and finally to the far-right **Actions** column. The far-right capture visibly shows **Settings** and **Delete** buttons on the device rows. This confirms that the Device List table's horizontal scroll can reach its Actions controls at the tested mobile viewport. No row action was activated.
 
-A further two-image follow-up confirms that horizontal swiping within the Device List table reveals additional columns (MAC/IPv4/IPv6/Upload Rate, then Upload Rate/Download Rate/Upload bytes). The table's internal horizontal scrolling therefore works for intermediate columns. Far-right reachability of the final byte/limit fields and Actions controls remains unverified; retain this as a partially completed check.
- Interface Overview, Trend samples, Device Usage Ranking and Traffic Timeline reflow into a narrow single-column layout; Device List and Guest control preserve multi-column tables, with only a portion of the columns visible in the initial viewport. Guest control shows an internal horizontal scrollbar. The Device List's rightmost columns and both tables' horizontal-scroll reachability still require a gesture test. Record this as partial mobile visual evidence, not a Gate G pass. The images do not establish the installed package revision or r16 runtime acceptance.
-Bandix Plus desktop evidence was expanded on 2026-12-29 with a full-page screenshot sequence of the Status tab (Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control) and a separate General Settings screenshot. The visible Device List row actions are Settings and a three-dot menu; the menu contents were not opened. The settings form's visible controls appear aligned, but no Save/Save & Apply, Query, Reset, Add rule or row action was activated. The screenshot footer identifies No0bMaterial3 v0.1.1 on OpenWrt 24.10.8 but does not expose the package revision; this is not proof of r16 runtime acceptance. Details and evidence limitations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`. These desktop screenshots improve baseline coverage but do not close Gate G: post-fix 1440 px action reachability, mobile widths, keyboard/accessibility, light/system appearance and final-candidate retesting remain pending.
+**Guest rules:** the mobile capture shows a horizontal scrollbar in the Guest rules table. The far-right Guest rules columns have not yet been inspected by a horizontal-scroll gesture.
 
-Viewport matrix:
-- [ ] 360×800
-- [ ] 375×812
-- [ ] 390×844
-- [ ] 430×932
-- [ ] 768×1024
-- [ ] 1024×768
-- [ ] 1280×800
-- [ ] 1440×900
-- [ ] 1920×1080
-- [ ] Exact widths immediately below, at and above every responsive breakpoint
+**Evidence limits:** the desktop screenshot footer identifies No0bMaterial3 `v0.1.1` on OpenWrt `24.10.8`, but does not expose the package revision. These screenshots therefore do not prove runtime acceptance of the r16 candidate artifacts. They are visual evidence only, not proof that form saves, Query/Reset, Add rule, device Settings or Delete actions work. Detailed observations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 
-For representative LuCI pages, record:
-- [ ] Light, dark and system appearance.
-- [ ] Adaptive, comfortable and compact density.
-- [ ] Sidebar/rail/drawer, content bounds, table behavior and form alignment.
-- [ ] Long text, validation, dropdown/dialog overflow and loading/empty/error states.
-- [ ] Keyboard focus, reduced motion, forced colors and browser console errors.
-- [ ] Screenshots captured from a real running No0bMaterial3 instance; never describe synthetic previews as device screenshots.
+**Remaining Gate G acceptance:**
+- [ ] Recheck Bandix Plus at 1440 px on the exact post-fix candidate; verify the Actions controls stay within or are reachable through the table wrapper.
+- [x] Confirm Device List horizontal scroll reaches the Settings and Delete controls at the tested mobile width.
+- [ ] Check Guest rules horizontal scrolling through its far-right columns.
+- [ ] Complete mobile viewport matrix: 360×800, 375×812, 390×844, 430×932 and 768×1024.
+- [ ] Complete desktop/tablet viewport matrix: 1024×768, 1280×800, 1440×900, 1920×1080 and widths immediately below/at/above each responsive breakpoint.
+- [ ] Review Light, Dark and System appearance; Adaptive, Comfortable and Compact density.
+- [ ] Review sidebar/rail/drawer, content bounds, tables, forms, long text, validation, dropdown/dialog overflow and loading/empty/error states.
+- [ ] Review keyboard focus, reduced motion, forced colors and browser console errors.
+- [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r16 acceptance.
+
 
 ## 5. Final build and post-build gates (intentionally deferred)
 
