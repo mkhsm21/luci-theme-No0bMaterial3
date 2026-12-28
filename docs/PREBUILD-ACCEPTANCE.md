@@ -227,3 +227,5 @@ Only after Gates A–G are closed:
 ## 6. Completion rule
 
 A source/CI pass closes only the source-validation item it actually tested. Gates A–G require explicit evidence. Package build is the final pre-release gate, while package-content audit and live-router acceptance necessarily occur after a package exists. The candidate is not stable or install-approved until those post-build checks also pass.
+
+- [x] Located the `openScheduleModalForDevice(dev)` wrapper; it delegates directly to `openScheduleHub(dev)` and contains no visible trigger capture/focus handling. The actual Device List Settings-button caller remains to be located.
