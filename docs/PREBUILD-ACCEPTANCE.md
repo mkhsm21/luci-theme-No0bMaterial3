@@ -17,7 +17,7 @@ This document separates checks that can be completed before packaging from check
 
 ## 2. Current verified baseline
 
-> **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`$\u007bIPKG_INSTROOT\u007d`) and adds a regression assertion plus a package-content check for the IPK guard.
+> **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`${IPKG_INSTROOT}`) and adds a regression assertion plus a package-content check for the IPK guard.
 
 
 | Area | Evidence | State |
