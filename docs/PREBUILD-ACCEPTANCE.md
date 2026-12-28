@@ -19,6 +19,8 @@ This document separates checks that can be completed before packaging from check
 
 > **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`${IPKG_INSTROOT}`) and adds a regression assertion plus a package-content check for the IPK guard.
 
+> **r16 artifact acceptance:** Latest build run [#52228697899](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899) completed successfully for both OpenWrt targets. The IPK artifact [#18023447296](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023447296) and APK artifact [#18023751717](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023751717) each contain the theme package plus 16 translation packages; all 17 SHA256SUMS entries in each ZIP were independently verified. Direct IPK inspection confirms package version `0.1.1-r16`, executable UCI defaults, unchanged active-theme selection, standard `default_postinst`, preserved `IPKG_INSTROOT` guard, and no bundled font binaries. The APK workflow additionally inspects the APK v3 `scripts.post-install` metadata and passes only when the same staging guard is present and non-empty. These are build-acceptance artifacts only; browser QA, router installation and rollback are still pending.
+
 
 | Area | Evidence | State |
 |---|---|---|
@@ -36,7 +38,7 @@ This document separates checks that can be completed before packaging from check
 | Immediate theme registration | Custom package postinst runs the shared idempotent registration script only for runtime installs/upgrades; root/image staging skips it and keeps the first-boot `uci-defaults` fallback. Runtime/staging shell test passed in run #208 (`52150001401`) | Passed |
 | Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
 | Login background fallback | `background-default.svg` is project-created; `bg1.webp` removed; login local/online fallback and Bing tests passed in CI run #200 | Passed |
-| Package-build gate | Run #208 (`52150001401`): `package-build` job | Skipped as intended |
+| Package-build gate and acceptance | Run #52228697899: both IPK 24.10.8 and APK 25.12.7 jobs, including package payload checks and translation validation | Passed; artifacts independently checksum-verified |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
