@@ -188,6 +188,22 @@ Two additional mobile screenshots were supplied after a horizontal swipe within 
 
 A subsequent far-right mobile screenshot supplied on 2026-12-29 reached the Actions column and visibly shows separate **Settings** and **Delete** buttons on the rows. This closes the Device List horizontal-scroll reachability check for the visible Actions controls: the user successfully scrolled from the leading columns through intermediate traffic columns to the far-right Actions area. No row action was activated. The screenshot does not separately establish that every final download-byte/limit field was inspected.
 
+
+### Bandix Plus Light appearance — desktop and mobile visual capture, 2026-12-29
+
+Four screenshots were supplied after switching No0bMaterial3 to Light appearance. The set includes the upper Status page on desktop, the mobile upper Status page, the mobile Device List and the lower mobile chart/Guest control region.
+
+**Observed mismatch:**
+- The shared No0bMaterial3 shell responds to Light appearance: sidebar/navigation, page background, tabs and form controls use light surfaces.
+- Bandix Plus content panels (including Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control) remain visibly dark navy.
+- Section-title chips switch to very pale surfaces while their title text remains very pale/low-contrast, making headings difficult to read.
+- Several controls are light while the surrounding Bandix panels remain dark, producing mixed light/dark surfaces within a single page.
+- The Delete action remains visually distinguishable as a red button with white text in the captured Device List area.
+
+This is a confirmed **Light appearance visual-consistency and heading-contrast defect** in the captured Bandix Plus page. It appears in both desktop and mobile captures. The evidence does not yet identify whether the responsible rule is an add-on style loaded after the theme adapter, a selector/class mismatch, or an incorrect semantic-token value at the affected element. No CSS source change is made on the basis of the screenshots alone.
+
+No Save, Save & Apply, Query, Reset, Add rule, Settings or Delete action was activated. The screenshots do not expose a package revision; they must not be represented as r16 runtime acceptance. Follow-up must inspect computed background/color values and the winning stylesheet rule for the root .bplus-page, panel/card/section containers, and section-title elements while Light mode is active, then compare the same values in Dark mode. The repair should keep Bandix Plus surfaces and title text bound to the active Material 3 semantic roles rather than hard-coding light/dark hex values.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
