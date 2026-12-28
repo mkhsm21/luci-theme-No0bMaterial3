@@ -330,3 +330,15 @@ Observed result:
 This passes the **desktop horizontal-scroll reachability check in the temporary CSS preview**. The initial left-edge position naturally left the Actions column outside the visible wrapper; after scrolling to the end, all action controls were visible. No Settings or Delete action was activated.
 
 **Evidence limit:** this was an in-memory DevTools preview, not a test of the exact staged r16 package loaded without injected CSS, and not proof of installed-router runtime acceptance. Keep the exact candidate/package runtime retest as a separate pending item.
+
+### Bandix Plus Schedule rules dialog — initial accessibility audit, 2026-12-29
+
+A read-only DOM inspection was performed while the Device List **Schedule rules** dialog was open. The visible dialog container was `.bplus-modal-panel.bplus-modal-panel--hub` (a DIV) with `tabindex="-1"`, but no `role`, `aria-modal`, `aria-label` or `aria-labelledby` attribute was present. The panel therefore did not expose an accessible dialog role or accessible name in the inspected DOM.
+
+The active element remained the invoking **Settings** button outside the dialog (`insideDialog: false`), rather than moving focus into the newly opened panel. Four visible focusable descendants were found in this order: Hostname input, Save, Add rule and Close.
+
+The Hostname text input has no id/name, no associated `<label>`, no `aria-label` and no `aria-labelledby`; its placeholder is **Device hostname**. A placeholder alone does not provide the persistent programmatic label expected for a form field. The input was therefore confirmed to have no accessible name in the inspected DOM.
+
+**Confirmed initial findings:** missing dialog semantics/name; focus not moved into the dialog on open; Hostname input has no accessible name. These are browser-observed accessibility defects for the inspected live dialog. Keyboard Tab/Shift+Tab containment and focus restoration after closing have not yet been tested. No Save, Add rule or Close action was activated during the DOM inspection.
+
+**Ownership boundary:** the Bandix Plus theme adapter in `less/pages/bandix-plus.less` is presentation-only CSS. It can style the panel but cannot assign dialog semantics, provide a programmatic input label, or implement focus management. These behaviors belong to the Bandix Plus dialog implementation. Do not attempt to mask the defect with CSS or claim that a visual adapter fixes it. Any behavioral repair needs the add-on's actual source and a separate, route-scoped implementation with keyboard regression tests; do not change its save, rule, RPC or configuration behavior as part of this visual adapter.
