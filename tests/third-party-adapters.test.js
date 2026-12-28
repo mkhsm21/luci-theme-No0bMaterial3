@@ -70,6 +70,6 @@ test('Bandix Plus table layout honors intrinsic action column width', () => {
   const bandix = fs.readFileSync(path.join(root, 'less/pages/bandix-plus.less'), 'utf8');
   assert.match(
     bandix,
-    /\\.bplus-page \\.bplus-table--devices\\s*\\{[^}]*table-layout:\\s*auto;/s
+    /\.bplus-page \.bplus-table--devices\s*\{[^}]*table-layout:\s*auto;/s
   );
 });
