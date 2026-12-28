@@ -392,3 +392,8 @@ Using a DevTools function breakpoint on the button's registered click listener, 
 #### Close-all method body inspected — 2026-12-29
 
 Stepping into the native `closeScheduleHubAll()` method shows this ordered sequence: `hideScheduleDeleteConfirm()`, `hideScheduleRuleModal()`, `hideScheduleHubModal()`, set `scheduleHubDevice = null`, then `resetScheduleForm()`. The method therefore explicitly attempts to hide both the Schedule rules dialog and its Schedule hub parent. The screenshot shows execution paused at the first statement; it does not yet establish that the method completed or that `hideScheduleHubModal()` successfully changed the visible DOM state. The implementation of that hide method and the post-execution result remain to be checked. No Save or Add rule action was activated.
+
+
+#### Bandix Plus hub hide implementation inspected — 2026-12-29
+
+Stepping into `hideScheduleHubModal()` shows that it checks `this.el.scheduleHubOverlay` and, when present, removes the CSS class `show` from that overlay via `classList.remove('show')`. The overlay element is expected to remain in the DOM; therefore `dialogStillExists: true` alone is not evidence of failed dismissal. The decisive post-close checks are whether the overlay loses `show` and whether it becomes visually hidden, followed by whether focus returns to the originating Settings control. The screenshot shows the debugger paused at the method's condition before confirming that the class removal executed. No Save or Add rule action was activated.
