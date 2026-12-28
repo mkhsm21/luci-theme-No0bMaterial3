@@ -276,6 +276,15 @@ With No0bMaterial3 mode set to `normal` (Auto), the browser reported `prefers-co
 
 This confirms Auto/System Dark propagation through the temporary semantic-token bridge. The complementary System Light preference check is still pending. This remains browser-preview evidence, not installed r16 package acceptance.
 
+
+#### Bandix Plus Auto/System — Light preference check, 2026-12-29
+
+With No0bMaterial3 mode left at `normal` (Auto), DevTools Rendering emulated `prefers-color-scheme: light`. The browser reported `dark=false` and `light=true`. Material 3 tokens were `surface #f8fbf9`, `surface-container #e9ecea` and `on-surface #101211`; Bandix variables matched exactly: background `#f8fbf9`, card `#e9ecea`, text `#101211`.
+
+Together with the earlier Auto/System Dark check (`dark=true`, `light=false`, Bandix values matching `#030403`, `#060807`, `#e3e5e4`), this confirms both media-preference branches propagate through the same temporary semantic-token bridge while the theme mode remains Auto. The Light test used DevTools media emulation; it does not represent a change to the Windows system-wide appearance setting.
+
+**Acceptance boundary:** these are browser-preview checks using the in-memory bridge, not runtime tests of an installed r16 package. Restore DevTools Rendering to **No emulation** and remove the temporary preview style after completing the capture. Exact staged-candidate acceptance remains pending.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
