@@ -199,7 +199,8 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [ ] Fix and retest Bandix Plus Light appearance: content panels must follow active semantic surface tokens and section-title text must meet contrast expectations.
 - [ ] Review System appearance and Adaptive, Comfortable and Compact density; repeat Dark/Light checks on the exact candidate revision.
 - [ ] Review sidebar/rail/drawer, content bounds, tables, forms, long text, validation, dropdown/dialog overflow and loading/empty/error states.
-- [ ] Review keyboard focus, reduced motion, forced colors and browser console errors.
+- [ ] Bandix Plus Schedule rules dialog: provide dialog semantics and an accessible name; move focus into the dialog on open; give Hostname a programmatic label; verify Tab/Shift+Tab containment and focus restoration.
+- [ ] Review keyboard focus across other routes, reduced motion, forced colors and browser console errors.
 - [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r16 acceptance.
 
 
