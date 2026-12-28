@@ -170,6 +170,8 @@ Run against a safe preview or an already-installed candidate only when one is av
 
 **Guest rules horizontal scrolling:** a follow-up mobile screenshot supplied on 2026-12-29 shows the table scrolled to its far-right headers **Whitelist**, **Enabled** and **Actions**. This confirms that the rightmost Guest rules columns can be reached at the tested mobile viewport. The table is empty in the screenshot, so no per-row Guest action or populated-row behavior was tested.
 
+**Light appearance review:** desktop and mobile screenshots supplied on 2026-12-29 show the shared shell/navigation and form controls in Light appearance, but the Bandix Plus content panels remain dark navy and several pale section-title chips have pale, low-contrast title text. This is a confirmed visual-consistency/contrast defect; the winning CSS rule and computed semantic-token values have not yet been isolated. Do not close the Light/System appearance item until the adapter's computed styles and cascade are inspected and a corrected candidate is visually retested in both Light and Dark modes.
+
 **Evidence limits:** the desktop screenshot footer identifies No0bMaterial3 `v0.1.1` on OpenWrt `24.10.8`, but does not expose the package revision. These screenshots therefore do not prove runtime acceptance of the r16 candidate artifacts. They are visual evidence only, not proof that form saves, Query/Reset, Add rule, device Settings or Delete actions work. Detailed observations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 
 **Remaining Gate G acceptance:**
@@ -178,7 +180,8 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [x] Confirm Guest rules horizontal scrolling reaches its far-right Whitelist, Enabled and Actions headers at the tested mobile width (empty table; row-level controls remain untested).
 - [ ] Complete mobile viewport matrix: 360×800, 375×812, 390×844, 430×932 and 768×1024.
 - [ ] Complete desktop/tablet viewport matrix: 1024×768, 1280×800, 1440×900, 1920×1080 and widths immediately below/at/above each responsive breakpoint.
-- [ ] Review Light, Dark and System appearance; Adaptive, Comfortable and Compact density.
+- [ ] Fix and retest Bandix Plus Light appearance: content panels must follow active semantic surface tokens and section-title text must meet contrast expectations.
+- [ ] Review System appearance and Adaptive, Comfortable and Compact density; repeat Dark/Light checks on the exact candidate revision.
 - [ ] Review sidebar/rail/drawer, content bounds, tables, forms, long text, validation, dropdown/dialog overflow and loading/empty/error states.
 - [ ] Review keyboard focus, reduced motion, forced colors and browser console errors.
 - [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r16 acceptance.
