@@ -132,6 +132,19 @@ The visible tooltip at approximately x = -10000 px is an off-canvas helper eleme
 
 **Evidence boundary:** the footer showed theme version `v0.1.1`; it did not expose the package revision. The separately recorded installed router package baseline is `0.1.1-r11`. These browser results therefore must not be represented as runtime acceptance of the r16 candidate artifacts. Mobile, light/system appearance, keyboard-only operation, dialog layout and final-candidate retesting remain pending.
 
+### Bandix Plus device-settings modal
+
+A follow-up read-only capture opened the **Schedule rules** dialog from a Device List row at the same 1440 × 877 desktop viewport. The screenshot shows the dialog centered over a dimmed page, with its heading, device details, hostname field, scheduled-rate-limit section, empty state and Close action all visible. No dialog edge or content clipping is apparent in this desktop capture. Device IP/MAC values from the screenshot are intentionally not reproduced in this inventory.
+
+The accompanying browser snapshot reported:
+- Route `admin-network-bandix_plus-index`; dark appearance, Antique Celadon palette and adaptive density.
+- 84 visible focusable controls and one unnamed focusable input (`.cbi-input-text`).
+- The reported active element remained the invoking `.bplus-device-settings-btn`, not an element inside the dialog.
+- Document horizontal overflow remained 0 px.
+- The dashboard's eight off-boundary `.bplus-device-delete-btn` candidates remained present in the snapshot.
+
+The focus result raises an accessibility concern: the dialog may not move keyboard focus into itself when opened. The unnamed input is likely associated with the visible Hostname control, but its accessible name must be verified from the actual label/ARIA relationship before marking it as a defect. These are **investigation items**, not yet confirmed implementation failures. A DOM-only check of dialog semantics, focusable descendants, label association and panel geometry is the next step; do not save or activate any dialog action during that inspection.
+
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
