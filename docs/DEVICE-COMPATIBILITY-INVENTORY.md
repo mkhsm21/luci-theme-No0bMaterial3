@@ -204,6 +204,17 @@ This is a confirmed **Light appearance visual-consistency and heading-contrast d
 
 No Save, Save & Apply, Query, Reset, Add rule, Settings or Delete action was activated. The screenshots do not expose a package revision; they must not be represented as r16 runtime acceptance. Follow-up must inspect computed background/color values and the winning stylesheet rule for the root .bplus-page, panel/card/section containers, and section-title elements while Light mode is active, then compare the same values in Dark mode. The repair should keep Bandix Plus surfaces and title text bound to the active Material 3 semantic roles rather than hard-coding light/dark hex values.
 
+
+#### Light-mode computed-style diagnostic — 2026-12-29
+
+A read-only browser diagnostic on `admin-network-bandix_plus-index` while No0bMaterial3 was set to Light reported:
+- `documentElement[data-argon-mode]`: `light`; legacy `data-darkmode`: absent.
+- `.bplus-page` class: `bplus-page theme-dark`.
+- Material 3 tokens were Light (`--md-sys-color-surface: #f8fbf9`, `--md-sys-color-surface-container: #e9ecea`, `--md-sys-color-on-surface: #101211`).
+- The effective Bandix variables remained dark (`--bplus-bg: #131720`, `--bplus-card: #1d2431`, `--bplus-text: #e5e7eb`); the visible panel computed background was rgb(19, 23, 32), with light-on-dark text.
+
+The candidate branch source and generated `htdocs/luci-static/no0bmaterial3/css/admin.css` both contain the route-scoped rule that maps the Bandix variables to the active Material 3 semantic tokens, including for both `.theme-light` and `.theme-dark` add-on classes. The generated candidate CSS therefore contains the intended bridge. Since the browser screenshot does not identify the installed package revision, this diagnostic cannot yet distinguish an older installed stylesheet from a candidate cascade/runtime defect. Do not change the source based only on this snapshot. Next, identify the actual loaded No0bMaterial3 stylesheet URL/revision and verify whether its CSSOM contains the route-scoped Bandix bridge rule. Then compare computed values on the exact candidate runtime before changing selectors or tokens.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
