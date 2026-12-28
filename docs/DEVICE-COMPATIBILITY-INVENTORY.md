@@ -377,3 +377,8 @@ A read-only inspection of the three dialog buttons found **Save**, **Add rule** 
 #### Close click-listener inspection — Schedule rules dialog, 2026-12-29
 
 Chrome DevTools `getEventListeners()` reports one non-capturing, non-passive, non-once `click` listener directly on the Close button. The dialog element and its immediate parent report no listeners in this inspection. The button's `onclick` property remains null, which is consistent with an `addEventListener`-registered handler. This narrows the investigation: a click listener is attached to Close, so the earlier null inline `onclick` attribute was not evidence of a missing handler. The listener's behavior and whether it executes successfully are not yet known. No handler was invoked programmatically; Save/Add rule were not activated.
+
+
+#### Close click-event capture — Schedule rules dialog, 2026-12-29
+
+A temporary capture-phase listener was attached to the Close button and the user then clicked Close once through the normal UI. The recorder captured exactly one `click` event with both `target` and `currentTarget` equal to the Close button (`button.cbi-button-reset`); `defaultPrevented` was `false`. The subsequent DOM check still reported the dialog present and visible. This confirms that the click event reached the Close button and that it was not observed as default-prevented by the capture-phase recorder. It does not prove whether the add-on's registered listener ran to completion, whether it attempted a state update, or whether another rendering/state mechanism kept the dialog mounted. The cause remains unresolved; no Save or Add rule action was used.
