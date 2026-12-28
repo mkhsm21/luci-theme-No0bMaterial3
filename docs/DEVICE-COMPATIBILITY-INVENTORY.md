@@ -145,6 +145,21 @@ The accompanying browser snapshot reported:
 
 The focus result raises an accessibility concern: the dialog may not move keyboard focus into itself when opened. The unnamed input is likely associated with the visible Hostname control, but its accessible name must be verified from the actual label/ARIA relationship before marking it as a defect. These are **investigation items**, not yet confirmed implementation failures. A DOM-only check of dialog semantics, focusable descendants, label association and panel geometry is the next step; do not save or activate any dialog action during that inspection.
 
+
+### Bandix Plus actions-column diagnosis and source remediation — 2026-12-28
+
+A read-only DOM/ancestor inspection at 1440 × 877 CSS pixels confirmed the cause of the eight off-boundary Delete buttons:
+
+- The Device List table and wrapper were each 1116 px wide. The Actions cell occupied x = 1291.5–1393 px (101.5 px wide), but reported a 191 px scroll width and `overflow-x: hidden`.
+- Its Settings and Delete buttons together required approximately 191 px. The Delete button's right edge reached x = 1462.2 px, beyond the Actions cell and the `#view` right edge at x = 1410 px.
+- The document itself still reported 0 px horizontal overflow. This was therefore a cell-level clipping/column-sizing problem, not evidence that the page was horizontally overflowing.
+
+The route-scoped adapter now gives `.bplus-table--devices` intrinsic table layout, assigns the `.bplus-device-actions` cell a 12rem minimum width with visible overflow and no wrapping, and keeps `.table-wrapper` constrained to its parent with horizontal scrolling available. The fix does not alter Bandix Plus JavaScript, RPC behavior or device settings.
+
+The generated `admin.css` and cascade fingerprint were synchronized with the CI-generated stylesheet. Their Git blob hashes match the run #231 generated-asset artifact exactly. The Bandix Plus layout regression tests and both OpenWrt source-check jobs then passed in [workflow run #233](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52241110541); package-build was skipped.
+
+**Browser recheck remains pending.** The current screenshots and DOM measurements are pre-fix evidence from the installed r11 theme, not runtime proof of this source correction. Recheck the Device List at desktop width and in the mobile viewport matrix only on a safe preview or staged candidate. Confirm that the action controls remain inside the wrapper or are reachable through its horizontal scroll area, and that no document-level horizontal overflow is introduced.
+
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
