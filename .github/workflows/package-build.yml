@@ -301,9 +301,17 @@ jobs:
 
           with tarfile.open(fileobj=io.BytesIO(control_bytes), mode="r:*") as control:
               postinst = control.extractfile("./postinst").read().decode("utf-8")
+              postinst_pkg_member = control.extractfile("./postinst-pkg")
+              if postinst_pkg_member is None:
+                  raise SystemExit("::error::IPK is missing the package-specific postinst payload.")
+              postinst_pkg = postinst_pkg_member.read().decode("utf-8")
           if "default_postinst" not in postinst:
               raise SystemExit("::error::IPK does not use OpenWrt's standard post-install hook.")
-          print("Verified IPK UCI defaults, executable mode, standard postinst and active-theme preservation.")
+          if '[ -n "${IPKG_INSTROOT}" ] || {' not in postinst_pkg:
+              raise SystemExit("::error::IPK package postinst lost the IPKG_INSTROOT image-staging guard.")
+          if '[ -n "" ] || {' in postinst_pkg:
+              raise SystemExit("::error::IPK package postinst has an empty IPKG_INSTROOT guard.")
+          print("Verified IPK UCI defaults, executable mode, standard postinst, preserved staging guard and active-theme preservation.")
           PY
           fi
 
