@@ -62,7 +62,7 @@ exit 0
     def test_runtime_postinst_registers_theme_immediately_but_skips_root_staging(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
         self.assertIn("define Package/luci-theme-no0bmaterial3/postinst", makefile)
-        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', makefile)
+        self.assertIn('[ -n "$${IPKG_INSTROOT}" ] || {', makefile)
         self.assertIn("/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile)
         self.assertIn("rm -f /tmp/luci-indexcache.*", makefile)
         self.assertIn("/etc/init.d/rpcd reload", makefile)
@@ -75,7 +75,7 @@ exit 0
         newline = chr(10)
         start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
         macro = makefile[start:].split(newline, 1)[1].split(newline + "endef", 1)[0]
-        script = macro.replace("$", "$")
+        script = macro.replace("$$", "$")
         self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', script)
         self.assertNotIn('[ -n "" ] || {', script)
 
