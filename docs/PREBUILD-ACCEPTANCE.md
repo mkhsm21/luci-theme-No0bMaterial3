@@ -247,3 +247,7 @@ A source/CI pass closes only the source-validation item it actually tested. Gate
 - [x] Generated a runtime-format patcher pinned to the installed `index.js` SHA-256; all 10 exact anchors applied once; `node --check` passed.
 - [x] Runtime candidate static validation passed 26/26, including unchanged RPC declaration prefix and unchanged Schedule/hostname/Add/Delete/device-lookup methods; every non-index runtime package file hash remains unchanged.
 - [ ] Full Bandix Plus/LuCI runtime integration and real RPC regression remain pending; nested Schedule Rule editor keyboard/focus behavior and screen-reader/forced-colors QA remain pending. No router installation is authorized by this source audit.
+
+- [x] Runtime CSS/JS integration contract audit: 15/15 static checks passed against the exact installed `status.css` and patched runtime `index.js`.
+- [ ] Browser-rendered CSS integration remains pending: Playwright Chromium navigation was blocked by the execution environment (`net::ERR_BLOCKED_BY_ADMINISTRATOR`); local fixture runner is included in the QA ZIP.
+- [ ] Full LuCI module loading, real RPC regression, nested Schedule Rule overlay keyboard/focus behavior, screen-reader and forced-colors acceptance remain pending.
