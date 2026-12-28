@@ -237,3 +237,7 @@ A source/CI pass closes only the source-validation item it actually tested. Gate
 - [x] In-file reference pattern confirmed: device-delete confirmation stores its invoking button, moves focus into the confirmation, and restores focus to that button when dismissed. Apply an equivalent independent focus-management implementation to Schedule Hub in Bandix Plus source; theme adapter remains CSS-only.
 
 - [x] Prepared a separate review patch from the user-supplied Bandix Plus `view/bandix_plus/index.js`; `node --check`, patch dry-run against the exact source and 11 static assertions passed. The patch is not installed or committed as third-party add-on source. Live browser acceptance is pending; nested Schedule Rule editor focus management is outside this patch scope.
+
+- [x] Isolated Chromium fixture QA of the proposed Bandix Plus Schedule Hub patch: 19/19 keyboard/focus/ARIA/close cases passed using the exact extracted patched methods.
+- [x] Static patch validation: 13/13 passed, including exact-baseline dry-run, Node syntax, byte-for-byte unchanged RPC declaration block and unchanged Schedule/hostname/Add/Delete operation methods.
+- [ ] Full Bandix Plus/LuCI runtime integration remains pending; fixture tests do not execute router RPC. Nested Schedule Rule overlay focus management and screen-reader/forced-colors acceptance remain outside this patch's completed scope.
