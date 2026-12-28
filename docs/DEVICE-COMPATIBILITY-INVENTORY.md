@@ -357,3 +357,8 @@ No `focusin` event targeted a descendant of `.bplus-modal-panel--hub`. The modal
 The recorder's initial active element differed from the earlier DOM snapshot (Settings button outside the dialog); the stop snapshot reported BODY. Despite that initial-focus discrepancy, the actual event stream consistently shows that all recorded focus destinations were outside the dialog. This is sufficient evidence of failed focus containment, but this sequence does not verify the expected first/last focus wrapping behavior from a correctly initialized modal focus state.
 
 **Next check:** use the visible Close button once, without activating Save or Add rule, then inspect whether focus returns to the originating Device Settings button. Focus restoration remains untested.
+
+
+#### Close-button follow-up — Schedule rules dialog, 2026-12-29
+
+After the user attempted to dismiss the dialog using its visible **Close** button, the read-only snapshot returned `activeTag: BODY`, `isSettingsButton: false` and `dialogStillExists: true`. The dialog container was therefore still present at the time of inspection, and focus was not on the invoking Device Settings button. This result does **not** demonstrate successful dialog dismissal or focus restoration. It is not yet possible to distinguish whether the Close activation was not received, the dialog intentionally remained mounted, or dismissal failed; a follow-up should verify the visible dialog state after a deliberate Close-button click before testing restoration. No Save or Add rule action was activated.
