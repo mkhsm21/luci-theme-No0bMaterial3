@@ -159,6 +159,9 @@ All items below must be reviewed before allowing IPK/APK compilation.
 ### Gate G — Live-browser visual QA (baseline captured; post-fix candidate retest still pending)
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
 
+
+Bandix Plus desktop evidence was expanded on 2026-12-29 with a full-page screenshot sequence of the Status tab (Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control) and a separate General Settings screenshot. The visible Device List row actions are Settings and a three-dot menu; the menu contents were not opened. The settings form's visible controls appear aligned, but no Save/Save & Apply, Query, Reset, Add rule or row action was activated. The screenshot footer identifies No0bMaterial3 v0.1.1 on OpenWrt 24.10.8 but does not expose the package revision; this is not proof of r16 runtime acceptance. Details and evidence limitations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`. These desktop screenshots improve baseline coverage but do not close Gate G: post-fix 1440 px action reachability, mobile widths, keyboard/accessibility, light/system appearance and final-candidate retesting remain pending.
+
 Viewport matrix:
 - [ ] 360×800
 - [ ] 375×812
