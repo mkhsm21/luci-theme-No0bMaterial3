@@ -58,7 +58,7 @@ endef
 # Image/root staging skips postinst; the uci-defaults script registers it at first boot.
 define Package/luci-theme-no0bmaterial3/postinst
 #!/bin/sh
-[ -n "${IPKG_INSTROOT}" ] || {
+[ -n "$${IPKG_INSTROOT}" ] || {
 	/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1
 	rm -f /tmp/luci-indexcache.*
 	rm -rf /tmp/luci-modulecache/
