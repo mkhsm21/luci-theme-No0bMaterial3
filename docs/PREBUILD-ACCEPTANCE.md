@@ -241,3 +241,9 @@ A source/CI pass closes only the source-validation item it actually tested. Gate
 - [x] Isolated Chromium fixture QA of the proposed Bandix Plus Schedule Hub patch: 19/19 keyboard/focus/ARIA/close cases passed using the exact extracted patched methods.
 - [x] Static patch validation: 13/13 passed, including exact-baseline dry-run, Node syntax, byte-for-byte unchanged RPC declaration block and unchanged Schedule/hostname/Add/Delete operation methods.
 - [ ] Full Bandix Plus/LuCI runtime integration remains pending; fixture tests do not execute router RPC. Nested Schedule Rule overlay focus management and screen-reader/forced-colors acceptance remain outside this patch's completed scope.
+
+- [x] Captured and verified the installed Bandix Plus `0.1.3-r1` runtime package export; archive SHA-256 recorded in `DEVICE-COMPATIBILITY-INVENTORY.md`.
+- [x] Confirmed installed runtime `index.js` and supplied wrapped source have identical 44,063-token streams after wrapper/whitespace normalization; adapted patched candidate also matches the validated patched source (44,538 tokens).
+- [x] Generated a runtime-format patcher pinned to the installed `index.js` SHA-256; all 10 exact anchors applied once; `node --check` passed.
+- [x] Runtime candidate static validation passed 26/26, including unchanged RPC declaration prefix and unchanged Schedule/hostname/Add/Delete/device-lookup methods; every non-index runtime package file hash remains unchanged.
+- [ ] Full Bandix Plus/LuCI runtime integration and real RPC regression remain pending; nested Schedule Rule editor keyboard/focus behavior and screen-reader/forced-colors QA remain pending. No router installation is authorized by this source audit.
