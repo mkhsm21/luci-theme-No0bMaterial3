@@ -75,7 +75,9 @@ exit 0
         newline = chr(10)
         start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
         macro = makefile[start:].split(newline, 1)[1].split(newline + "endef", 1)[0]
-        script = macro.replace("$$", "$")
+        script = macro.replace("$", "$")
+        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', script)
+        self.assertNotIn('[ -n "" ] || {', script)
 
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
