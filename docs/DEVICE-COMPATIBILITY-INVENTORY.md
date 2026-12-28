@@ -257,6 +257,16 @@ The preview therefore visually covers all six major Status sections across the e
 
 **Acceptance boundary:** this is still a temporary in-memory stylesheet preview, not an installed r16 package or proof of backend/action behavior. It validates the candidate semantic bridge visually across the captured mobile Status page, but Gate G still requires retesting the exact candidate revision after packaging/staging, desktop 1440 px action reachability, other viewport sizes, Dark/System appearance, and keyboard/accessibility checks.
 
+#### Bandix Plus Dark appearance — full-page mobile preview, 2026-12-29
+
+After changing No0bMaterial3 to Dark while keeping the same temporary semantic-token bridge active, a six-image mobile screenshot sequence was supplied. The captured Status sections include Interface Overview, Trend samples, Device List, Device Usage Ranking, Traffic Timeline and Guest control.
+
+All six sections render with dark surfaces and legible light text. The line and bar charts remain visible against their dark chart backgrounds; table headers, rows, filters, date fields, ranking summaries and action controls remain readable. The multi-column Device List and Guest rules areas retain their internal horizontal table layout.
+
+Together with the Light preview sequence, this visually demonstrates that the same semantic-token bridge follows both Light and Dark root palettes without a hard-coded palette switch. No device Settings/Delete, Query, Reset, Add rule, Save or Save & Apply action was activated.
+
+**Acceptance boundary:** both mode checks were performed using an in-memory DevTools style injection against the existing router runtime. They validate the candidate CSS behavior visually, but do not prove the same CSS is installed as part of the r16 package. Exact candidate runtime retesting, 1440 px desktop checks, System appearance, remaining viewport matrix and keyboard/accessibility checks remain pending.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
