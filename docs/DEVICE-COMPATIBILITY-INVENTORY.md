@@ -227,6 +227,21 @@ A follow-up read-only CSSOM inspection identified the cascade/runtime boundary:
 
 This distinguishes the observed runtime defect from the candidate source: the browser's loaded No0bMaterial3 stylesheet does not include the bridge already present in the current branch CSS. The screenshot/URL does not expose the package revision, so do not infer or state the exact installed revision from this CSSOM alone. The next safe check is a temporary, in-memory DevTools style preview of the existing candidate bridge; do not install packages or alter router configuration merely to perform this visual confirmation.
 
+
+#### Bandix Plus Light semantic-token bridge — temporary browser preview, 2026-12-29
+
+A temporary in-memory DevTools style preview applied the same route-scoped semantic mapping already present in the audit branch's Bandix adapter, plus the existing panel/card/section surface treatment. This preview did not modify router files, package contents, configuration or Git-tracked CSS.
+
+The preview returned:
+- `--bplus-bg: #f8fbf9`
+- `--bplus-card: #e9ecea`
+- `--bplus-text: #101211`
+- First visible `.bplus-panel` computed background: `rgb(233, 236, 234)`
+
+The accompanying mobile screenshot shows Interface Overview and Trend samples using light panels, with their headings now visibly readable and the previous dark-panel/light-shell mismatch removed in the previewed area. This confirms that applying the candidate semantic-token bridge overrides the add-on's persistent `.theme-dark` custom-property values while the root No0bMaterial3 mode is Light.
+
+**Evidence boundary:** this was an injected DevTools preview on the existing runtime, not an installed package or a complete retest of every Bandix Plus section. It proves the intended CSS mapping works for the inspected root variables and visible panels, but does not yet constitute r16 package runtime acceptance. The temporary preview style should be removed before continuing unrelated browser QA; refresh also removes it.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
