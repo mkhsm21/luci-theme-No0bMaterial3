@@ -150,13 +150,13 @@ All items below must be reviewed before allowing IPK/APK compilation.
 ### Gate F — Source integrity, tests and documentation
 - [x] Bundled fonts, icons, images and third-party asset provenance are recorded in `docs/ASSET-PROVENANCE.md`; the unverified inherited login photo was removed and replaced with a project-created SVG fallback. The remaining upstream-matched icons/images are traced to the Argon Apache-2.0 repository; no font binaries are bundled.
 - [x] Theme typography uses local system fallbacks; Google Sans and TypoGraphica WOFF2 files and their font-face declarations were removed; a regression test prevents their return.
-- [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in CI run #170.
-- [x] Latest source run #208 (`52150001401`, commit `c217498721116cb028fdcc3407b0b45297a8b7a3`) passed both OpenWrt 24.10.8 and 25.12.7 source/runtime jobs, including runtime postinst/staging tests; package-build was skipped by design.
+- [x] LESS-generated base/admin/cascade/token CSS and JavaScript fingerprints matched the committed output in source-check run #233 for both OpenWrt 24.10.8 and 25.12.7.
+- [x] Latest source-check run #233 (`52241110541`, commit `35d48b5e898c2f2af6d5e5f53ae7364fd8387d9e`) passed on both OpenWrt 24.10.8 and 25.12.7; package-build was skipped by design.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
-- [x] Adapter, palette contrast, font fallback, SMS style-isolation, browser helper, responsive breakpoint, login fallback and registration postinst regressions passed in the latest successful source workflow (#200); package build remained skipped.
+- [x] Adapter regressions now include Bandix Plus device-action sizing and wrapper overflow; the complete JS/Python regression suites passed in source-check run #233.
 
-### Gate G — Live-browser visual QA (requires a staged candidate; not yet executable on the r11 router)
+### Gate G — Live-browser visual QA (baseline captured; post-fix candidate retest still pending)
 Run against a safe preview or an already-installed candidate only when one is available; do not install or modify the router as part of this gate without backup and explicit approval. Use `docs/BROWSER-QA-GUIDE.md` and `tools/browser-qa-snapshot.js` to capture repeatable evidence.
 
 Viewport matrix:
