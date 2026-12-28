@@ -124,13 +124,33 @@ A read-only browser session captured the installed device's Bandix Plus pages at
 | `admin-network-bandix_plus-index` | 80 | 0 | 0 px | 0 | 9 |
 | `admin-network-bandix_plus-settings` | 33 | 2 | 0 px | 0 | 1 |
 
-Dashboard inspection found eight `.bplus-device-delete-btn` controls whose bounding boxes extend beyond the content boundary: their right edge was approximately 1462 px in a 1440 px viewport. The page's document `scrollWidth` remained 1440 px, so the absence of document-level horizontal scrolling does **not** prove that these controls are fully reachable. This is a confirmed desktop layout issue requiring DOM/ancestor inspection before choosing a narrowly scoped CSS correction.
+Dashboard DOM inspection identified eight controls matching `.bplus-device-delete-btn` whose bounding boxes extended beyond the content boundary in the 1440 px baseline capture (right edge approximately 1462 px). The full-page screenshot series supplied on 2026-12-29 shows the Actions column visually as a **Settings** button followed by a three-dot (`…`) control; it does not show a button visibly labelled Delete. The menu contents were not opened, so its actions are not yet confirmed. The earlier measured edge overflow is a control-reachability concern at 1440 px, even though the document `scrollWidth` remained 1440 px.
 
 The Settings route reported two focusable inputs without an accessible name according to the read-only helper. Their labels and intended accessible names must be inspected in the rendered DOM before classifying them as application defects or helper limitations.
 
 The visible tooltip at approximately x = -10000 px is an off-canvas helper element also seen on other LuCI pages; it is not counted as document horizontal overflow. The supplied DevTools screenshots showed no console errors or warnings on the captured Bandix Plus views. No modal/dialog state was captured, and no controls were activated.
 
 **Evidence boundary:** the footer showed theme version `v0.1.1`; it did not expose the package revision. The separately recorded installed router package baseline is `0.1.1-r11`. These browser results therefore must not be represented as runtime acceptance of the r16 candidate artifacts. Mobile, light/system appearance, keyboard-only operation, dialog layout and final-candidate retesting remain pending.
+
+
+### Bandix Plus Status — full-page desktop capture, 2026-12-29
+
+A five-image screenshot sequence supplied on 2026-12-29 documents the Bandix Plus **Status** tab from top to bottom. The visible section order is:
+
+1. **Interface Overview** — interface card, inbound/outbound counters, IPv4/IPv6 summaries and the interface gear/settings control.
+2. **Trend samples** — interface, device and traffic-type filters plus upload/download line chart.
+3. **Device List** — interface, period and display-mode filters; an eight-row device table; an online-device indicator; and an Actions column displaying **Settings** plus a three-dot (`…`) control on each visible row.
+4. **Device Usage Ranking** — interface/traffic filters, start/end date fields, quick-range controls, Query/Reset controls and ranked usage bars.
+5. **Traffic Timeline** — date filters, aggregation/device selectors, upload/download chart and total-usage summaries.
+6. **Guest control** — Guest rules table in its empty state and an Add rule control.
+
+The supplied captures show the charts, table rows, ranking bars and empty Guest rules state rendered. The Device List Actions column is present and its visible controls are Settings and an ellipsis menu; **there is no directly visible Delete-labelled button in these screenshots**. The ellipsis menu was not opened, and no row action, Query, Reset, Add rule, Save or Save & Apply control was activated.
+
+At the supplied screenshot width, the Device List's Settings and ellipsis controls are visible at the right side of each row. This wider screenshot evidence does not by itself close the earlier 1440 px reachability finding; the exact candidate must still be rechecked at 1440 px and at mobile widths after the CSS remediation.
+
+The footer identifies the theme as No0bMaterial3 `v0.1.1` and the platform as OpenWrt `24.10.8`. The screenshot does not expose the package revision, so this evidence must not be represented as proof that the r16 package candidate is installed. The capture is visual evidence only; it does not prove the data queries, chart filtering, ranking date controls, row menus or Guest rule actions operate correctly.
+
+**Correction to the QA instructions:** the earlier request to look for a Delete button directly in the Interface Overview was incorrect. The gear beside the interface card is its settings control. The Device List is a separate section farther down the Status page; its visible row actions are Settings and an ellipsis menu.
 
 ### Bandix Plus device-settings modal
 
