@@ -342,3 +342,13 @@ The Hostname text input has no id/name, no associated `<label>`, no `aria-label`
 **Confirmed initial findings:** missing dialog semantics/name; focus not moved into the dialog on open; Hostname input has no accessible name. These are browser-observed accessibility defects for the inspected live dialog. Keyboard Tab/Shift+Tab containment and focus restoration after closing have not yet been tested. No Save, Add rule or Close action was activated during the DOM inspection.
 
 **Ownership boundary:** the Bandix Plus theme adapter in `less/pages/bandix-plus.less` is presentation-only CSS. It can style the panel but cannot assign dialog semantics, provide a programmatic input label, or implement focus management. These behaviors belong to the Bandix Plus dialog implementation. Do not attempt to mask the defect with CSS or claim that a visual adapter fixes it. Any behavioral repair needs the add-on's actual source and a separate, route-scoped implementation with keyboard regression tests; do not change its save, rule, RPC or configuration behavior as part of this visual adapter.
+
+#### Keyboard traversal follow-up — Schedule rules dialog, 2026-12-29
+
+A document-level `keydown` / `focusin` event monitor was used while the Schedule rules dialog remained open. The test sequence was five forward Tab presses followed by two Shift+Tab presses. The recorder's initial active element was the document BODY; the event stream first showed focus on the page's Skip to content link, followed by the No0b WRT brand link, navigation rail toggle, Status/System/Modem/Services/Network navigation buttons and the Interfaces link. Reverse traversal returned through the page navigation to Skip to content.
+
+No `focusin` event targeted a descendant of `.bplus-modal-panel--hub`. The modal's Hostname, Save, Add rule and Close controls did not receive keyboard focus during this sequence. Focus traversed the background page while the dialog was open, confirming that keyboard focus is not trapped or contained by the dialog.
+
+The recorder's initial active element differed from the earlier DOM snapshot (Settings button outside the dialog); the stop snapshot reported BODY. Despite that initial-focus discrepancy, the actual event stream consistently shows that all recorded focus destinations were outside the dialog. This is sufficient evidence of failed focus containment, but this sequence does not verify the expected first/last focus wrapping behavior from a correctly initialized modal focus state.
+
+**Next check:** use the visible Close button once, without activating Save or Add rule, then inspect whether focus returns to the originating Device Settings button. Focus restoration remains untested.
