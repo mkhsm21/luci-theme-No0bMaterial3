@@ -124,7 +124,7 @@ A read-only browser session captured the installed device's Bandix Plus pages at
 | `admin-network-bandix_plus-index` | 80 | 0 | 0 px | 0 | 9 |
 | `admin-network-bandix_plus-settings` | 33 | 2 | 0 px | 0 | 1 |
 
-Dashboard DOM inspection identified eight controls matching `.bplus-device-delete-btn` whose bounding boxes extended beyond the content boundary in the 1440 px baseline capture (right edge approximately 1462 px). The full-page screenshot series supplied on 2026-12-29 shows the Actions column visually as a **Settings** button followed by a three-dot (`…`) control; it does not show a button visibly labelled Delete. The menu contents were not opened, so its actions are not yet confirmed. The earlier measured edge overflow is a control-reachability concern at 1440 px, even though the document `scrollWidth` remained 1440 px.
+Dashboard DOM inspection identified eight controls matching `.bplus-device-delete-btn` whose bounding boxes extended beyond the content boundary in the 1440 px baseline capture (right edge approximately 1462 px). The initial full-page desktop screenshot series supplied on 2026-12-29 showed a **Settings** control followed by an ellipsis-like mark at the narrow right edge. A later far-right mobile table capture clearly shows separate **Settings** and **Delete** buttons in the Actions column. The mobile capture is the clearest evidence of the actual row actions. The earlier measured edge overflow is a control-reachability concern at 1440 px, even though the document `scrollWidth` remained 1440 px.
 
 The Settings route reported two focusable inputs without an accessible name according to the read-only helper. Their labels and intended accessible names must be inspected in the rendered DOM before classifying them as application defects or helper limitations.
 
@@ -144,9 +144,9 @@ A five-image screenshot sequence supplied on 2026-12-29 documents the Bandix Plu
 5. **Traffic Timeline** — date filters, aggregation/device selectors, upload/download chart and total-usage summaries.
 6. **Guest control** — Guest rules table in its empty state and an Add rule control.
 
-The supplied captures show the charts, table rows, ranking bars and empty Guest rules state rendered. The Device List Actions column is present and its visible controls are Settings and an ellipsis menu; **there is no directly visible Delete-labelled button in these screenshots**. The ellipsis menu was not opened, and no row action, Query, Reset, Add rule, Save or Save & Apply control was activated.
+The supplied captures show the charts, table rows, ranking bars and empty Guest rules state rendered. In the far-right mobile capture supplied on 2026-12-29, the Device List Actions column visibly contains separate **Settings** and **Delete** buttons. No row action, Query, Reset, Add rule, Save or Save & Apply control was activated.
 
-At the supplied screenshot width, the Device List's Settings and ellipsis controls are visible at the right side of each row. This wider screenshot evidence does not by itself close the earlier 1440 px reachability finding; the exact candidate must still be rechecked at 1440 px and at mobile widths after the CSS remediation.
+The far-right mobile screenshot confirms that Settings and Delete are reachable after horizontally scrolling the Device List table. This closes the mobile horizontal-scroll reachability check for these two visible Actions controls. It does not close the separate 1440 px desktop candidate retest, and it does not prove the package revision running on the router is r16.
 
 The footer identifies the theme as No0bMaterial3 `v0.1.1` and the platform as OpenWrt `24.10.8`. The screenshot does not expose the package revision, so this evidence must not be represented as proof that the r16 package candidate is installed. The capture is visual evidence only; it does not prove the data queries, chart filtering, ranking date controls, row menus or Guest rule actions operate correctly.
 
@@ -186,7 +186,7 @@ The generated `admin.css` and cascade fingerprint were synchronized with the CI-
 
 Two additional mobile screenshots were supplied after a horizontal swipe within the Device List table. The first shifted the visible table window from the leading columns to the MAC, IPv4, IPv6 and Upload Rate columns. A further swipe shifted it again to show Upload Rate, Download Rate and Upload bytes. This confirms that the table's horizontal scrolling is functioning and exposes additional middle/right-side columns without requiring page-level horizontal scrolling.
 
-The screenshots do not yet reach the table's far-right edge. The Actions column (Settings and three-dot menu) and the final download-byte/limit columns have not yet been visually confirmed reachable. Do not mark the Device List action reachability check complete until the far-right end is captured. No row action was activated.
+A subsequent far-right mobile screenshot supplied on 2026-12-29 reached the Actions column and visibly shows separate **Settings** and **Delete** buttons on the rows. This closes the Device List horizontal-scroll reachability check for the visible Actions controls: the user successfully scrolled from the leading columns through intermediate traffic columns to the far-right Actions area. No row action was activated. The screenshot does not separately establish that every final download-byte/limit field was inspected.
 
 ### Bandix Plus Settings route — live visual capture
 
