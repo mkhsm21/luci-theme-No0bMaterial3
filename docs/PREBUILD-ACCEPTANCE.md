@@ -201,7 +201,7 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [ ] Review sidebar/rail/drawer, content bounds, tables, forms, long text, validation, dropdown/dialog overflow and loading/empty/error states.
 - [ ] Bandix Plus Schedule rules dialog: provide dialog semantics and an accessible name; move focus into the dialog on open; give Hostname a programmatic label; verify Tab/Shift+Tab containment and focus restoration.
 - [x] Confirmed Schedule rules keyboard focus escapes into the page navigation while the dialog remains open; no recorded focus event entered the dialog.
-- [x] Close follow-up snapshot reported `activeTag: BODY`, `isSettingsButton: false` and `dialogStillExists: true`; successful dismissal and focus restoration are not demonstrated. Verify dialog disappearance after a deliberate Close activation before testing focus restoration.
+- [x] Two successive post-Close snapshots reported `dialogStillExists: true`, `dialogVisible: true`, `activeTag: BODY` and `isSettingsButton: false`; the dialog remained visible after the attempted Close interaction. The cause is not yet isolated, and focus restoration cannot be tested until dismissal succeeds.
 - [ ] Review keyboard focus across other routes, reduced motion, forced colors and browser console errors.
 - [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r16 acceptance.
 
