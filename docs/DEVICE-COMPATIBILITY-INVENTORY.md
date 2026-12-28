@@ -181,6 +181,13 @@ The generated `admin.css` and cascade fingerprint were synchronized with the CI-
 **Browser recheck remains pending.** The current screenshots and DOM measurements are pre-fix evidence from the installed r11 theme, not runtime proof of this source correction. Recheck the Device List at desktop width and in the mobile viewport matrix only on a safe preview or staged candidate. Confirm that the action controls remain inside the wrapper or are reachable through its horizontal scroll area, and that no document-level horizontal overflow is introduced.
 
 
+
+#### Device List horizontal-scroll gesture follow-up — 2026-12-29
+
+Two additional mobile screenshots were supplied after a horizontal swipe within the Device List table. The first shifted the visible table window from the leading columns to the MAC, IPv4, IPv6 and Upload Rate columns. A further swipe shifted it again to show Upload Rate, Download Rate and Upload bytes. This confirms that the table's horizontal scrolling is functioning and exposes additional middle/right-side columns without requiring page-level horizontal scrolling.
+
+The screenshots do not yet reach the table's far-right edge. The Actions column (Settings and three-dot menu) and the final download-byte/limit columns have not yet been visually confirmed reachable. Do not mark the Device List action reachability check complete until the far-right end is captured. No row action was activated.
+
 ### Bandix Plus Settings route — live visual capture
 
 A subsequent screenshot of the **Settings** tab was supplied during the browser QA follow-up. The selected tab and visible General panel establish the route as `admin-network-bandix_plus-settings`.
