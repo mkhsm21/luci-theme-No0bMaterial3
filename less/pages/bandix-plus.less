@@ -91,6 +91,11 @@ body[data-page^="admin-network-bandix_plus"] {
     box-sizing: border-box;
   }
 
+  // Let content determine column widths so the action column can honor its minimum.
+  .bplus-page .bplus-table--devices {
+    table-layout: auto;
+  }
+
   // The device table's two action buttons need about 191px combined.
   // Keep that column intrinsic-sized instead of clipping its Delete button.
   .bplus-page .bplus-table--devices td.bplus-device-actions {
