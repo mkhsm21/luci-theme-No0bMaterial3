@@ -113,6 +113,25 @@ The new `less/pages/crontab-wizard.less` is scoped to the wizard route, bridges 
 
 Automated coverage is in `tests/crontab-wizard.test.js`. The router snapshot's installed package version is older than the current upstream source; live validation must confirm the exact route and DOM on the installed build.
 
+## Live browser evidence — 2026-12-28
+
+### Bandix Plus desktop baseline
+
+A read-only browser session captured the installed device's Bandix Plus pages at a 1440 × 877 CSS-pixel viewport, device-pixel ratio 2, dark appearance, Antique Celadon palette and adaptive density.
+
+| Route | Visible focusable controls | Unnamed focusable controls | Document horizontal overflow | Broken images | Visible overflow candidates |
+|---|---:|---:|---:|---:|---:|
+| `admin-network-bandix_plus-index` | 80 | 0 | 0 px | 0 | 9 |
+| `admin-network-bandix_plus-settings` | 33 | 2 | 0 px | 0 | 1 |
+
+Dashboard inspection found eight `.bplus-device-delete-btn` controls whose bounding boxes extend beyond the content boundary: their right edge was approximately 1462 px in a 1440 px viewport. The page's document `scrollWidth` remained 1440 px, so the absence of document-level horizontal scrolling does **not** prove that these controls are fully reachable. This is a confirmed desktop layout issue requiring DOM/ancestor inspection before choosing a narrowly scoped CSS correction.
+
+The Settings route reported two focusable inputs without an accessible name according to the read-only helper. Their labels and intended accessible names must be inspected in the rendered DOM before classifying them as application defects or helper limitations.
+
+The visible tooltip at approximately x = -10000 px is an off-canvas helper element also seen on other LuCI pages; it is not counted as document horizontal overflow. The supplied DevTools screenshots showed no console errors or warnings on the captured Bandix Plus views. No modal/dialog state was captured, and no controls were activated.
+
+**Evidence boundary:** the footer showed theme version `v0.1.1`; it did not expose the package revision. The separately recorded installed router package baseline is `0.1.1-r11`. These browser results therefore must not be represented as runtime acceptance of the r16 candidate artifacts. Mobile, light/system appearance, keyboard-only operation, dialog layout and final-candidate retesting remain pending.
+
 ## Evidence limitations
 
 This inventory is derived from the 2026-12-24 package snapshot and the current candidate Git tree. It does not prove the router's packages or routes are unchanged today. Live QA requires a browser session on the router and must be performed without changing network, modem, firewall or system-service settings.
