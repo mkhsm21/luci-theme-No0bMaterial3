@@ -51,10 +51,23 @@ test('Bandix Plus overrides both add-on theme states using active No0bMaterial3 
     '--md-sys-color-surface',
     '--md-sys-color-surface-container',
     '--md-sys-color-on-surface',
+    '--md-sys-color-on-surface-variant',
     '--md-sys-color-primary',
     '--md-sys-color-tertiary',
     '--md-sys-color-outline-variant'
   ])
     assert.ok(bandix.includes(token), token);
+
+  // Keep the add-on's custom theme variables tied to the active Material 3 palette.
+  assert.match(bandix, /--bplus-bg:\s*var\(--md-sys-color-surface\)/);
+  assert.match(bandix, /--bplus-card:\s*var\(--md-sys-color-surface-container\)/);
+  assert.match(bandix, /--bplus-text:\s*var\(--md-sys-color-on-surface\)/);
+  assert.match(bandix, /--bplus-sub:\s*var\(--md-sys-color-on-surface-variant\)/);
+  assert.match(
+    bandix,
+    /\.bplus-page \.bplus-card,[\s\S]*?\.bplus-page \.bplus-panel,[\s\S]*?\.bplus-page \.bplus-section\s*\{[\s\S]*?background:\s*var\(--md-sys-color-surface-container\);[\s\S]*?color:\s*var\(--md-sys-color-on-surface\);/
+  );
+
+  // The adapter remains presentation-only and must not take over add-on behavior.
   assert.doesNotMatch(bandix, /setInterval|setTimeout|rpc\.declare|uci\.set/);
 });
