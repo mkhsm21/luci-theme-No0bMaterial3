@@ -387,3 +387,8 @@ A temporary capture-phase listener was attached to the Close button and the user
 #### Bandix Plus native Close handler identified — 2026-12-29
 
 Using a DevTools function breakpoint on the button's registered click listener, the debugger stopped in the installed Bandix Plus view source (`view/bandix_plus/index.js`). The visible handler is registered on `this.el.scheduleHubCloseBtn` and executes `ev.preventDefault()` followed by `this.closeScheduleHubAll()`. This confirms the correct add-on Close handler was reached; earlier pauses on `document.click` belonged to the theme appearance controller and were unrelated. The screenshot shows execution paused at `ev.preventDefault()`; the close method body and its resulting DOM/focus behavior have not yet been inspected. Do not infer a defect in `closeScheduleHubAll()` until its implementation is examined and the call is allowed to complete. No Save or Add rule action was activated.
+
+
+#### Close-all method body inspected — 2026-12-29
+
+Stepping into the native `closeScheduleHubAll()` method shows this ordered sequence: `hideScheduleDeleteConfirm()`, `hideScheduleRuleModal()`, `hideScheduleHubModal()`, set `scheduleHubDevice = null`, then `resetScheduleForm()`. The method therefore explicitly attempts to hide both the Schedule rules dialog and its Schedule hub parent. The screenshot shows execution paused at the first statement; it does not yet establish that the method completed or that `hideScheduleHubModal()` successfully changed the visible DOM state. The implementation of that hide method and the post-execution result remain to be checked. No Save or Add rule action was activated.
