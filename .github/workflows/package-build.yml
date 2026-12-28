@@ -315,6 +315,42 @@ jobs:
           PY
           fi
 
+      - name: Verify APK post-install staging guard
+        if: matrix.package_format == 'apk'
+        run: |
+          sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-no0bmaterial3-*.apk > "$RUNNER_TEMP/no0bmaterial3-apk-metadata.json"
+          python3 - "$RUNNER_TEMP/no0bmaterial3-apk-metadata.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          metadata = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          candidates = []
+
+          def walk(node, path=()):
+              if isinstance(node, dict):
+                  for key, value in node.items():
+                      yield from walk(value, path + (str(key),))
+              elif isinstance(node, list):
+                  for index, value in enumerate(node):
+                      yield from walk(value, path + (str(index),))
+              elif isinstance(node, str):
+                  yield path, node
+
+          for path, value in walk(metadata):
+              normalized = tuple(part.lower().replace("_", "-") for part in path)
+              if "scripts" in normalized and "post-install" in normalized:
+                  candidates.append(value)
+
+          if not candidates:
+              raise SystemExit("::error::APK metadata is missing its post-install script.")
+          if not any('[ -n "${IPKG_INSTROOT}" ] || {' in script for script in candidates):
+              raise SystemExit("::error::APK post-install lost the IPKG_INSTROOT image-staging guard.")
+          if any('[ -n "" ] || {' in script for script in candidates):
+              raise SystemExit("::error::APK post-install contains an empty IPKG_INSTROOT guard.")
+          print("Verified APK post-install script preserves the IPKG_INSTROOT image-staging guard.")
+          PY
+
       - name: Verify translation package versions
         env:
           PACKAGE_FORMAT: ${{ matrix.package_format }}
