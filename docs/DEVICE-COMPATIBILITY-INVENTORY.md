@@ -362,3 +362,8 @@ The recorder's initial active element differed from the earlier DOM snapshot (Se
 #### Close-button follow-up — Schedule rules dialog, 2026-12-29
 
 After the user attempted to dismiss the dialog using its visible **Close** button, the read-only snapshot returned `activeTag: BODY`, `isSettingsButton: false` and `dialogStillExists: true`. The dialog container was therefore still present at the time of inspection, and focus was not on the invoking Device Settings button. This result does **not** demonstrate successful dialog dismissal or focus restoration. It is not yet possible to distinguish whether the Close activation was not received, the dialog intentionally remained mounted, or dismissal failed; a follow-up should verify the visible dialog state after a deliberate Close-button click before testing restoration. No Save or Add rule action was activated.
+
+
+#### Close retry confirmation — Schedule rules dialog, 2026-12-29
+
+A second read-only snapshot after the user attempted the visible **Close** action again returned `dialogStillExists: true`, `dialogVisible: true`, `activeTag: BODY` and `isSettingsButton: false`. The Schedule rules panel therefore remained visibly present in the DOM after the retry, and focus was still on BODY rather than the invoking Settings button. This confirms that the attempted Close interaction did not result in an observed dismissal. The evidence does not establish why the click was ineffective (for example, whether the button event was received or the add-on's close handler failed). Focus restoration cannot be tested until dismissal succeeds. No Save or Add rule action was activated.
