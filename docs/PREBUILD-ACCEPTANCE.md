@@ -1,6 +1,6 @@
 # No0bMaterial3 — Pre-build Acceptance Matrix
 
-**Candidate:** `0.1.1-r15`  
+**Candidate:** `0.1.1-r16`  
 **Working branch:** `phase-2.4-prebuild-acceptance-audit`  
 **Parent candidate:** `phase-2.3.13-r14-progressbar-responsive` (baseline)  
 **Purpose:** complete source, design, compatibility, accessibility, documentation and pre-install QA before intentionally building release IPK/APK packages.
@@ -17,9 +17,12 @@ This document separates checks that can be completed before packaging from check
 
 ## 2. Current verified baseline
 
+> **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`$\u007bIPKG_INSTROOT\u007d`) and adds a regression assertion plus a package-content check for the IPK guard.
+
+
 | Area | Evidence | State |
 |---|---|---|
-| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r15`, architecture metadata remains package-managed | Verified in source |
+| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r16`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
 | Generated asset parity | LESS source and generated base/admin/cascade/token CSS plus JS resource fingerprints matched in final source CI run #200 (`52148303276`) | Passed |
 | OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
