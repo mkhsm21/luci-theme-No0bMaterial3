@@ -333,6 +333,11 @@ This passes the **desktop horizontal-scroll reachability check in the temporary 
 
 ### Bandix Plus Schedule rules dialog — initial accessibility audit, 2026-12-29
 
+**Keyboard follow-up:** a document-level `keydown`/`focusin` trace recorded Tab and Shift+Tab navigation while the Schedule rules dialog remained open. Focus traversed the page's navigation and dashboard controls before entering the dialog (Hostname, Save, Add rule, Close), then continued to footer links outside the dialog. Shift+Tab from the footer returned to Close, then traversed Add rule, Save and Hostname; from Hostname it could move to the page-level Add rule control outside the dialog. Further Tab/Shift+Tab traces continued to cross the dialog boundary. This confirms that the dialog does **not** contain keyboard focus (no focus trap), and that focus can escape to background content while the dialog remains open.
+
+The final recorded active element was Close inside the dialog. This is the focus state at the time the audit was stopped, not proof of initial focus placement or focus restoration after close. The earlier DOM snapshot independently showed focus remained on the invoking Settings button immediately after the dialog was found. The audit listener was read-only; no Save or Add rule action was activated. Focus restoration after activating Close remains untested.
+
+
 A read-only DOM inspection was performed while the Device List **Schedule rules** dialog was open. The visible dialog container was `.bplus-modal-panel.bplus-modal-panel--hub` (a DIV) with `tabindex="-1"`, but no `role`, `aria-modal`, `aria-label` or `aria-labelledby` attribute was present. The panel therefore did not expose an accessible dialog role or accessible name in the inspected DOM.
 
 The active element remained the invoking **Settings** button outside the dialog (`insideDialog: false`), rather than moving focus into the newly opened panel. Four visible focusable descendants were found in this order: Hostname input, Save, Add rule and Close.
