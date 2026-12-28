@@ -50,3 +50,17 @@ test('Internet Detector status uses scoped Material 3 semantic roles without cha
   assert.match(internet, /--md-sys-color-on-error-container/);
   assert.doesNotMatch(internet, /setInterval|setTimeout|fs\\.exec|rpc\\.declare|uci\\.set/);
 });
+
+test('Bandix Plus device actions stay visible inside the horizontally scrollable table', () => {
+  const bandix = fs.readFileSync(path.join(root, 'less/pages/bandix-plus.less'), 'utf8');
+
+  assert.match(bandix, /body\[data-page\^="admin-network-bandix_plus"\]/);
+  assert.match(
+    bandix,
+    /\.bplus-page \.bplus-table--devices td\.bplus-device-actions\s*\{[^}]*min-width:\s*12rem;[^}]*overflow:\s*visible;[^}]*white-space:\s*nowrap;/s
+  );
+  assert.match(
+    bandix,
+    /\.bplus-page \.table-wrapper\s*\{[^}]*max-width:\s*100%;[^}]*overflow-x:\s*auto;/s
+  );
+});
