@@ -6486,6 +6486,365 @@ body[data-page^="admin-services-nikki"] .cbi-modal {
     margin-inline: 0.5rem;
   }
 }
+body[data-page="admin-services-remote"] #remote-root {
+  --r-bg: var(--md-sys-color-surface);
+  --r-card-bg: var(--md-sys-color-surface-container);
+  --r-border: var(--md-sys-color-outline-variant);
+  --r-text: var(--md-sys-color-on-surface);
+  --r-text-muted: var(--md-sys-color-on-surface-variant);
+  --r-tab-text: var(--md-sys-color-on-surface-variant);
+  --r-tab-hover: var(--md-sys-color-surface-container-high);
+  --r-input-bg: var(--md-sys-color-surface-container-low);
+  --r-input-border: var(--md-sys-color-outline);
+  --r-input-text: var(--md-sys-color-on-surface);
+  --r-log-bg: var(--md-sys-color-surface-container-high);
+  --r-log-text: var(--md-sys-color-on-surface);
+  --r-accent: var(--md-sys-color-primary);
+  --r-accent-soft: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  --r-shadow: 0 1px 3px color-mix(in srgb, var(--md-sys-color-on-surface) 9%, transparent);
+  --inf-grad: var(--md-sys-color-primary);
+  --inf-grad-ui: var(--md-sys-color-primary-container);
+  --inf-glow: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-hero {
+  background: var(--md-sys-color-primary-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: none;
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page="admin-services-remote"] #remote-root .r-hero-title,
+body[data-page="admin-services-remote"] #remote-root .r-hero-sub {
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page="admin-services-remote"] #remote-root .r-pill {
+  background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 22%, transparent);
+  color: var(--md-sys-color-on-primary-container);
+  backdrop-filter: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-dot-on {
+  background: var(--md-sys-color-success);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-dot-off {
+  background: var(--md-sys-color-error);
+}
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini {
+  min-width: 2.5rem;
+  min-height: 2.5rem !important;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: 1px solid transparent;
+}
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini:hover {
+  background: var(--md-sys-color-primary);
+  filter: brightness(0.94);
+}
+body[data-page="admin-services-remote"] #remote-root .r-tabs-bar {
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-full, 999px);
+  font-family: inherit;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab:hover {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab.active > span {
+  background: color-mix(in srgb, var(--md-sys-color-on-primary) 16%, transparent) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: color-mix(in srgb, var(--md-sys-color-on-primary) 28%, transparent) !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--r-shadow);
+}
+body[data-page="admin-services-remote"] #remote-root .r-card-head {
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-card-title {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-grid,
+body[data-page="admin-services-remote"] #remote-root .r-meta-grid {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+body[data-page="admin-services-remote"] #remote-root .r-field {
+  min-width: 0;
+}
+body[data-page="admin-services-remote"] #remote-root .r-field label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-field input:not([type="checkbox"]):not([type="radio"]),
+body[data-page="admin-services-remote"] #remote-root .r-field select,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+}
+body[data-page="admin-services-remote"] #remote-root .r-field input:focus,
+body[data-page="admin-services-remote"] #remote-root .r-field select:focus,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+  outline: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-switch {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-switch input:checked,
+body[data-page="admin-services-remote"] #remote-root .r-switch input[type="checkbox"]:checked {
+  background: var(--md-sys-color-primary) !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-pass-eye {
+  right: auto;
+  left: auto;
+  inset-inline-end: 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-meta-box,
+body[data-page="admin-services-remote"] #remote-root .r-list-item {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow-wrap: anywhere;
+}
+body[data-page="admin-services-remote"] #remote-root .r-meta-lbl {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-log-box,
+body[data-page="admin-services-remote"] #remote-root #ts-update-logs {
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-family: var(--md-sys-typescale-technical-font-family);
+  overflow-wrap: anywhere;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field input:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field select:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop {
+  --m-bg: var(--md-sys-color-surface-container-low);
+  --m-card: var(--md-sys-color-surface-container);
+  --m-sub: var(--md-sys-color-surface-container-low);
+  --m-sky: var(--md-sys-color-primary-container);
+  --m-sky-bd: var(--md-sys-color-outline-variant);
+  --m-track: var(--md-sys-color-surface-container-high);
+  --m-border: var(--md-sys-color-outline-variant);
+  --m-input-bd: var(--md-sys-color-outline);
+  --m-text: var(--md-sys-color-on-surface);
+  --m-muted: var(--md-sys-color-on-surface-variant);
+  --m-btn-sec-bg: var(--md-sys-color-surface-container-high);
+  --m-btn-sec-tx: var(--md-sys-color-on-surface);
+  --m-btn-sec-bd: var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  box-shadow: var(--r-shadow);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="text"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="password"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="number"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop select {
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline) !important;
+  border-radius: var(--md-sys-shape-corner-small) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop input:focus,
+body[data-page="admin-services-remote"] .ra-modal-backdrop select:focus {
+  border-color: var(--md-sys-color-primary) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sec,
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sub {
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sec-sky {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-outline);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-title {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-desc {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-ok {
+  background: var(--md-sys-color-success-container);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-success-container);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-info {
+  background: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-warn {
+  background: var(--md-sys-color-warning-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-err {
+  background: var(--md-sys-color-error-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-pri,
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-tg {
+  background: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-out {
+  background: var(--md-sys-color-surface) !important;
+  color: var(--md-sys-color-primary) !important;
+  border-color: var(--md-sys-color-outline) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-sec {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-del {
+  background: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+  border-color: var(--md-sys-color-error) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-switch:checked {
+  background: var(--md-sys-color-primary) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-close {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page="admin-services-remote"] .ra-foot-pills a {
+  transition: filter 0.15s, transform 0.15s;
+}
+@media (max-width: 48rem) {
+  body[data-page="admin-services-remote"] #remote-root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-hero {
+    align-items: stretch;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-hero-pills {
+    width: 100%;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tabs-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tab {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-grid,
+  body[data-page="admin-services-remote"] #remote-root .r-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[data-page="admin-services-remote"] .ra-modal-backdrop {
+    padding: 0.5rem !important;
+    align-items: flex-start !important;
+  }
+  body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 1rem);
+    padding: 1rem !important;
+    border-radius: var(--md-sys-shape-corner-large) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="admin-services-remote"] #remote-root *,
+  body[data-page="admin-services-remote"] #remote-root *::before,
+  body[data-page="admin-services-remote"] #remote-root *::after,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *::before,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  body[data-page="admin-services-remote"] #remote-root .r-card,
+  body[data-page="admin-services-remote"] #remote-root .r-tabs-bar,
+  body[data-page="admin-services-remote"] #remote-root .r-meta-box,
+  body[data-page="admin-services-remote"] #remote-root .r-list-item,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+    border: 1px solid CanvasText;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tab.active {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  body[data-page="admin-services-remote"] #remote-root :focus-visible,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
 #cbi-docker .cbi-section .cbi-section-node {
   box-sizing: border-box;
   padding: 16px;

@@ -15,7 +15,7 @@ A separate read-only check dated 2026-12-27 records:
 
 The application-version table below comes from the earlier 2026-12-24 package inventory; do not conflate its package versions with a live current-state check.
 
-Remote Pro source availability was broadened on 2026-12-28 by checking four public repository mirrors. Their default-branch trees contain no `.js` view, CSS, LESS, menu or template files beyond repository metadata and, in one mirror, a prebuilt IPK. A theme adapter cannot be written responsibly without the installed page route and DOM contract; obtain those from the router/browser QA phase instead of guessing.
+Remote Pro source availability was broadened by checking four public repository mirrors. Their default-branch trees contain no `.js` view, CSS, LESS, menu or template files beyond repository metadata and, in one mirror, a prebuilt IPK. A subsequent read-only inspection of the installed package and live route supplied the missing runtime contract; the adapter is now implemented from that device evidence rather than guessed upstream markup.
 
 ## Status definitions
 
@@ -40,7 +40,7 @@ The versions below are those captured in the read-only audit snapshot, not a cla
 | `luci-app-nikki` | `1.26.2-r1` | `less/pages/nikki.less`; scoped to `admin/services/nikki/*`, styles native CBI text editor/log views with a responsive monospace control | Dedicated source adapter present; live browser QA pending |
 | `luci-app-openclash` | `0.48.002` | `less/pages/openclash.less` | Dedicated adapter present; live QA pending |
 | `luci-app-ramfree` | `1.0-r3` | Upstream `view/ramfree.js` runs `sync` and `sysctl -w vm.drop_caches=3` in `load()`, then redirects to LuCI root; no rendered theme-owned UI | No page adapter applicable; do not add theme styling or change the add-on's memory-clearing behavior |
-| `luci-app-remote-pro` | `2.0.0` | Four public mirrors checked (`lutfiwidianto`, `tempikanget`, `simin-ben`, `regarstore`) expose only README/version metadata (one also hosts a prebuilt IPK); none contains LuCI view/CSS source in its default branch | Adapter deferred until exact installed route and rendered DOM/source are available |
+| `luci-app-remote-pro` | `2.0.0` | `less/pages/remote-pro.less`; scoped to `admin/services/remote` / `body[data-page="admin-services-remote"]`; adapts the installed page's hero, tabs, cards, forms, metadata, logs and modal UI using Material 3 semantic tokens | Dedicated CSS-only source adapter present; live browser QA pending |
 | `luci-app-sms-tool-js` | `2.0.41` | `less/pages/sms-tool-js.less`; scoped to six modem messaging routes, adapts SMS table, command output, progress and narrow-screen layout | Dedicated source adapter present; live browser QA pending |
 | `luci-app-tailscale` | `1.2.6-r1` | `less/pages/tailscale.less` | Dedicated adapter present; live QA pending |
 | `luci-app-tomato-tunnel` | `1.8.2-r1` | `less/pages/tomato-tunnel.less`; scoped to `admin/services/tomato-tunnel`, maps its own cards, tiles, charts, status and logs to Material 3 tokens | Dedicated source adapter present; live browser QA pending |
@@ -65,8 +65,21 @@ Their presence is not evidence that those packages are installed on this router 
 
 1. **3ginfo-lite, modemdata, AdGuard Home, Nikki and Internet Detector:** live-check each adapter separately. These pages use different DOM and styling contracts; do not assume one adapter covers another.
 2. **AdGuard Home and Nikki:** live-check the new route-scoped status/editor adapters, especially service-state refresh, tab behavior and log/editor usability.
-3. **Remote Pro:** capture exact installed route and rendered DOM because its public repository exposes no view/CSS source. RAMFree has no rendered UI to theme.
+3. **Remote Pro:** live-check the new adapter against the installed `admin/services/remote` page in desktop/mobile, including tabs, forms, dialogs, logs and native actions. RAMFree has no rendered UI to theme.
 4. **Existing adapters:** live-check Diskman, OpenClash, Tailscale, ttyd, Package Manager and the probable Bandix/Crontab mappings.
+
+## Remote Pro installed route/DOM audit
+
+Read-only inspection of the installed `luci-app-remote-pro` package identified:
+
+- Controller: `/usr/lib/lua/luci/controller/remote.lua`.
+- Page route: `admin/services/remote`.
+- The controller's `view_page()` invokes `/usr/bin/remote-access-core view remote` and renders the returned HTML with `luci.template.render_string()`.
+- Sanitized rendered markup exposed the `.r-hero`, `.r-pill`, `.r-tabs-bar`, `.r-tab`, `.r-card`, `.r-field`, `.r-switch`, `.r-meta-grid`, `.r-log-box` and `.ra-modal-*` / `.ra-m-*` component families.
+- `less/pages/remote-pro.less` adapts those confirmed elements using the active Material 3 semantic color and shape tokens. It includes narrow-screen layout, focus-visible, reduced-motion and forced-colors rules.
+- `tests/remote-pro-adapter.test.js` verifies route scoping, import registration, semantic token mapping, component coverage, accessibility/responsive rules and that application behavior is not taken over by the theme.
+
+The adapter is presentation-only. The Lua controller, generated HTML, helper binary, tabs/actions, authentication, JavaScript and API behavior remain owned by Remote Pro. This is source-level integration evidence, not live visual or functional acceptance.
 
 ## Modem add-on source audit
 

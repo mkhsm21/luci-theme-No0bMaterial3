@@ -19,6 +19,8 @@ This document separates checks that can be completed before packaging from check
 
 > **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`${IPKG_INSTROOT}`) and adds a regression assertion plus a package-content check for the IPK guard.
 
+> **Working-tree delta after r16:** the Remote Pro adapter, its regression test, regenerated `admin.css` and updated `cascade.css` were added after the previously accepted r16 artifacts were built. Those existing IPK/APK artifacts do not contain this delta. The 175/175 local source-test pass does not replace a new source CI run or a later package build.
+
 > **r16 artifact acceptance:** Latest build run [#52228697899](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899) completed successfully for both OpenWrt targets. The IPK artifact [#18023447296](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023447296) and APK artifact [#18023751717](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023751717) each contain the theme package plus 16 translation packages; all 17 SHA256SUMS entries in each ZIP were independently verified. Direct IPK inspection confirms package version `0.1.1-r16`, executable UCI defaults, unchanged active-theme selection, standard `default_postinst`, preserved `IPKG_INSTROOT` guard, and no bundled font binaries. The APK workflow additionally inspects the APK v3 `scripts.post-install` metadata and passes only when the same staging guard is present and non-empty. These are build-acceptance artifacts only; browser QA, router installation and rollback are still pending.
 
 
@@ -31,7 +33,7 @@ This document separates checks that can be completed before packaging from check
 | OpenWrt 25.12.7 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (25.12.7, b885dd0fe1e974551fb1233ca5f3aa74d80b74d9)` | Passed |
 | Palette contrast regression | Light/dark Material 3 semantic foreground pairs across 35 seeds; text pairs ≥4.5:1 and outline ≥3:1; CI run #106 | Passed |
 | Font redistribution policy | Removed Google Sans and TypoGraphica WOFF2 assets (67,588 bytes); system font stack and local monospace fallbacks; regression coverage in `tests/design-tokens.test.js` | Verified in source; live-browser typography QA pending |
-| Source adapter import integrity | 68 files in `less/pages/`, 68 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified |
+| Source adapter import integrity | 69 files in `less/pages/`, 69 corresponding imports in `less/page-fix.less`, zero missing or orphan imports | Verified in current working tree; full source regression passed |
 | SMS global style isolation | Non-SMS native table and checkbox overrides cover the unscoped rules injected by `readsms.js`; tested in run #170 | Passed |
 | Browser QA procedure | Read-only diagnostics helper, regression test and route/viewport acceptance guide added | Tooling present; actual browser evidence remains pending |
 | Safe-area responsive regression | `tests/safe-area-layout.test.js`; CSS compile and both OpenWrt source targets in run #188 (`52145809158`) | Passed |
@@ -87,7 +89,7 @@ The repository already contains automated coverage for the following areas. The 
 | Phase 1 — Source analysis | Package, templates, styles, JS/Ucode, RPC/ACL, dependencies and source history inspected | Per-page browser/DOM inspection |
 | Phase 2 — Design system | Semantic Material 3 tokens, palette generation and contrast regression implemented | Visual review of light/dark palettes and all density modes |
 | Phase 3 — Core components | Broad component implementation and automated tests present | Browser interaction/focus and responsive component checks |
-| Phase 4 — LuCI integration | Shared LuCI styles and page-adapter inventory documented | Add-on pages without dedicated mapping; live compatibility |
+| Phase 4 — LuCI integration | Shared LuCI styles and 69 page adapters documented; installed-app mapping and RAMFree exception recorded | Live compatibility of mapped pages |
 | Phase 5 — Desktop refinement | Source consistency and regression checks pass | Desktop browser review of Dashboard/System Overview and all core LuCI pages |
 | Phase 6 — Mobile adaptation | Responsive styles/navigation/touch adaptation present | Mobile browser review at Master Prompt breakpoints and page set |
 | Phase 7 — Release | Documentation and gated source CI in place | Final package build, package audit, installation/rollback acceptance |
@@ -122,20 +124,22 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Add a route-scoped Internet Detector overview status adapter and regression coverage in `tests/third-party-adapters.test.js`.
 - [x] Add route-scoped SMS Tool JS, Tomato Tunnel and Bandix Plus adapters; regression coverage is in `tests/remaining-addons.test.js`.
 - [x] Add the Crontab Wizard adapter for `admin/system/crontab/wizard`; regression coverage is in `tests/crontab-wizard.test.js`.
+- [x] Add the installed-route Remote Pro CSS adapter for `admin/services/remote`; regression coverage is in `tests/remote-pro-adapter.test.js`.
 - [ ] Live-test the wizard's five multi-select fields, preview, command field and Add/Reset actions at desktop/mobile widths; verify native crontab writes remain owned by the add-on.
+- [ ] Live-test Remote Pro hero/tabs/cards/forms/modals/logs on desktop and mobile; verify native actions, authentication, API and helper behavior remain unchanged.
 - [ ] Live-test six SMS Tool JS routes including route changes after its own global style injection; verify modem command/forms retain native behavior.
 - [ ] Live-test Tomato Tunnel status, cards, charts, logs and service actions in Light/Dark/System without changing its dynamic app loader.
 - [ ] Live-test Bandix Plus dashboard, traffic charts, device tables and modals while switching Light/Dark/System; verify its traffic polling remains unchanged.
-- [x] Source inventory contains 68 page-specific LESS adapters; 68/68 are imported by `less/page-fix.less` with zero missing/orphan imports. Installed-app mapping and exceptions are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
+- [x] Source inventory contains 69 page-specific LESS adapters; 69/69 are imported by `less/page-fix.less` with zero missing/orphan imports. Installed-app mapping and exceptions are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 - [x] Generated base/admin/cascade/token CSS consistency and JavaScript resource fingerprint checks passed in run #170; the optional asset-sync step was skipped because generated output already matched the committed files.
 - [ ] Live-test the Overview status indicator while Internet Detector reports connected, disconnected and indeterminate states; do not alter probe cadence or hosts.
 - [ ] Live-test AdGuard Home service-status refresh and configuration tabs; live-test Nikki app/profile/mixin/proxy/editor/log pages and verify long logs remain operable without disrupting its native polling or save/restart actions.
 - [ ] Live-test 3ginfo-lite detail/config/diagnostics and modemdata preview/config/diagnostics at desktop and mobile widths; source adapters do not constitute live acceptance.
 - [ ] Verify modemdata's optional external Leaflet/BTS map fails safely or explains the missing external dependency when the router is offline.
-- [x] Installed add-on inventory is documented: 14 of 16 apps have dedicated adapters; RAMFree has no rendered UI and Remote Pro has no publicly available view/CSS source in the mirrors inspected.
+- [x] Installed add-on inventory is documented: 15 of 16 apps have dedicated adapters; RAMFree has no rendered UI and therefore no page adapter is applicable. Remote Pro's adapter is based on the installed route and sanitized rendered DOM because public view/CSS source is unavailable.
 - [x] Source inventory covers shared buttons, cards, fields, selects/dropdowns, check/radio/switch controls, dialogs, menus, tabs, lists, tables, notifications and progress widgets across `less/components/` and the semantic design-token tests; real-page visual acceptance remains in Gate G.
 - [x] Source review confirms the theme styles native LuCI DOM and leaves event ownership, validation, UCI form operations and Save & Apply to LuCI/add-on code; each new adapter is CSS-only and guarded by tests. Functional browser acceptance remains in Gate G.
-- [x] All 68 page adapters have exactly one import in `less/page-fix.less`; the nine new adapters were individually matched against upstream menu routes and component selectors. Live DOM QA for all 68 remains pending.
+- [x] All 69 page adapters have exactly one import in `less/page-fix.less`; the ten new adapters were matched against installed route/DOM or upstream menu/source evidence. Live DOM QA remains pending.
 - [x] Untested and unavailable add-on evidence is separated in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`; no universal compatibility claim is made.
 
 ### Gate E — Accessibility and interaction runtime
@@ -154,7 +158,8 @@ All items below must be reviewed before allowing IPK/APK compilation.
 - [x] Latest source-check run #233 (`52241110541`, commit `35d48b5e898c2f2af6d5e5f53ae7364fd8387d9e`) passed on both OpenWrt 24.10.8 and 25.12.7; package-build was skipped by design.
 - [x] Translation validation tests are part of the successful source regression workflow for both OpenWrt targets.
 - [x] README/development/release/package identity sources and audit documents describe the No0bMaterial3 package/theme namespace; the browser screenshot evidence policy is recorded in `docs/BROWSER-QA-GUIDE.md`.
-- [x] Adapter regressions now include Bandix Plus device-action sizing and wrapper overflow; the complete JS/Python regression suites passed in source-check run #233.
+- [x] Adapter regressions include Bandix Plus device-action sizing and wrapper overflow; source-check run #233 passed the JS/Python suites.
+- [x] Current post-Remote-Pro working tree: all 175 Node source tests passed locally (175/175); all 26 Material 3 tokens referenced by the Remote Pro adapter are defined; LESS output reproducibility and `cascade.css` SHA-256 fingerprint checks passed. This is local source validation, not a new GitHub CI or package-build result.
 
 ### Gate G — Live-browser visual QA (baseline captured; post-fix candidate retest still pending)
 
