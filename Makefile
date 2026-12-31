@@ -34,7 +34,7 @@ LUCI_DEPENDS:=\
 	+coreutils-timeout
 
 PKG_VERSION:=0.1.1
-PKG_RELEASE:=17
+PKG_RELEASE:=18
 PKG_LICENSE:=Apache-2.0 MIT
 
 # Keep translation package versions deterministic.
@@ -54,12 +54,13 @@ define Package/luci-theme-no0bmaterial3/conffiles
 /etc/config/no0bmaterial3
 endef
 
-# Register the theme immediately for runtime opkg/apk installs and upgrades.
-# Image/root staging skips postinst; the uci-defaults script registers it at first boot.
+# The package manager's default_postinst applies package /etc/uci-defaults
+# scripts on runtime installs and removes them after successful execution.
+# Image/root staging leaves the script for the normal first-boot boot flow.
+# Do not invoke the one-shot UCI defaults script a second time here.
 define Package/luci-theme-no0bmaterial3/postinst
 #!/bin/sh
-[ -n "$${IPKG_INSTROOT}" ] || {
-	/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1
+[ -n "${IPKG_INSTROOT}" ] || {
 	rm -f /tmp/luci-indexcache.*
 	rm -rf /tmp/luci-modulecache/
 	/etc/init.d/rpcd reload 2>/dev/null
