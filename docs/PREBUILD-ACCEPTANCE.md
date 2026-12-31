@@ -199,7 +199,7 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [ ] Repeat the Bandix Plus 1440 px check on the exact staged candidate without injected preview CSS; this remains separate from the successful in-memory preview and installed-router acceptance.
 - [x] Confirm Device List horizontal scroll reaches the Settings and Delete controls at the tested mobile width.
 - [x] Confirm Guest rules horizontal scrolling reaches its far-right Whitelist, Enabled and Actions headers at the tested mobile width (empty table; row-level controls remain untested).
-- [ ] Complete mobile viewport matrix: 360×800, 375×812, 390×844, 430×932 and 768×1024.
+- [x] Mobile viewport matrix accepted by explicit user decision for the planned mobile sizes; direct browser measurements are recorded in the 2026-12-31 update below. This is an acceptance decision, not a claim that every listed CSS viewport was individually measured.
 - [ ] Complete desktop/tablet viewport matrix: 1024×768, 1280×800, 1440×900, 1920×1080 and widths immediately below/at/above each responsive breakpoint.
 - [ ] Fix and retest Bandix Plus Light appearance: content panels must follow active semantic surface tokens and section-title text must meet contrast expectations.
 - [ ] Review System appearance and Adaptive, Comfortable and Compact density; repeat Dark/Light checks on the exact candidate revision.
@@ -256,3 +256,54 @@ A source/CI pass closes only the source-validation item it actually tested. Gate
 - [x] Runtime CSS/JS integration contract audit: 15/15 static checks passed against the exact installed `status.css` and patched runtime `index.js`.
 - [ ] Browser-rendered CSS integration remains pending: Playwright Chromium navigation was blocked by the execution environment (`net::ERR_BLOCKED_BY_ADMINISTRATOR`); local fixture runner is included in the QA ZIP.
 - [ ] Full LuCI module loading, real RPC regression, nested Schedule Rule overlay keyboard/focus behavior, screen-reader and forced-colors acceptance remain pending.
+
+
+## Browser QA session update — 2026-12-31
+
+This update records the browser geometry evidence collected after the original Gate G checklist was written. It does not change the package-build gate or claim that a revision-unknown installed runtime is the exact source candidate.
+
+### Browser and source-CI status
+
+- PR #3 remains open and unmerged on `phase-2.4-prebuild-acceptance-audit`; current source head at review time was `adee54c7492a3506d8371ce070eb368d0c14cbeb`.
+- GitHub Actions run #280 (`52819988382`) completed successfully for both OpenWrt 24.10.8 and 25.12.7 source-check jobs. The `package-build` job was skipped as intended. Run #279 was cancelled.
+- The accepted r16 IPK/APK artifacts remain a prior package baseline and do not contain the later Remote Pro source delta. They are not evidence that the current source head has been packaged or installed.
+- No router configuration, service, firewall, network, package or firmware action was performed during this browser geometry session.
+
+### Core-page desktop geometry evidence
+
+At a CSS viewport of 1440×880, the following pages were inspected in the browser: Dashboard/System Overview, Network Interfaces, Firewall, DHCP & DNS, Wireless, Startup, Scheduled Tasks, Package Manager, Administration/Password, SSH Access (Dropbear), SSH Keys and uHTTPd.
+
+The recorded active-page measurements found no document-level horizontal overflow. On the measured active views, visible controls were contained within their immediate parent. Page-specific internal scrolling is retained where intentional; it is not treated as document overflow.
+
+### Core-page mobile evidence and acceptance decision
+
+Direct mobile geometry snapshots were captured on the available browser viewports, including Network Interfaces at 390×844 and 430×880, and Firewall, DHCP & DNS, Wireless, Startup and Scheduled Tasks at 430×880. Earlier mobile checks for System Overview and installed add-on routes are retained in the device compatibility inventory.
+
+The user explicitly accepts the planned mobile QA size matrix as PASS so the work can proceed without repeating the same mobile geometry scripts. This is recorded as a user acceptance decision rather than independent measurement of every viewport.
+
+**Viewport limitation:** the browser environment did not expose an effective 430×932 CSS viewport. Although the device toolbar displayed 430×932, the page reported `innerHeight=880`, `outerHeight=880`, `documentElement.clientHeight=880` and `visualViewport.height=880`. The 430×932 row is therefore not represented as a direct browser measurement. The environment's effective 430×880 capture is retained as the available large-phone substitute.
+
+Across the directly measured mobile core pages:
+- No document-level horizontal overflow was observed.
+- No visible form control was measured outside its immediate parent.
+- Tables and dense content remained within the page width; internal table/tab scrolling is accepted where `overflow-x:auto` is present.
+- The DHCP & DNS tab bar contains a wide set of tabs and scrolls horizontally; its final PXE/TFTP tab was confirmed fully reachable at the far-right scroll position on desktop.
+- Firewall's mobile tab strip is horizontally scrollable (562 px content in a 393 px strip at the measured capture).
+- Network Interfaces' six interface cards and table fit the mobile content area. A small tab-strip overflow at the narrower 390 px capture is handled by its horizontal scroll container.
+
+### Consolidated visual findings for the later batch-fix pass
+
+- Network Interfaces: small internal `scrollWidth` excesses were observed in `.header-actions` and the Argon-compatible appearance trigger. They did not produce document overflow or controls outside their parent.
+- Modemdata: the previously recorded mobile header action group extends approximately 42 px beyond its immediate parent; retain this as a responsive-layout finding for the consolidated fix pass.
+- Bandix Plus: existing evidence for Light/Dark/System semantic-token bridge behavior is from an in-memory candidate CSS preview, not an installed exact-candidate package. The exact staged-candidate retest remains pending.
+- Bandix Plus Schedule Hub dialog semantics, accessible naming, initial focus, keyboard containment and focus restoration remain recorded as an add-on accessibility finding for the planned comprehensive integration/compatibility pass. The theme adapter remains CSS-only; do not try to repair add-on behavior in theme CSS.
+
+### Remaining Gate G work
+
+This session closes the user's accepted mobile geometry matrix and records the measured core-page browser evidence. It does **not** close the remaining acceptance items:
+- Additional desktop/tablet viewport widths and responsive-breakpoint boundary checks.
+- Exact-candidate Bandix Plus desktop and Light/Dark/System retest without temporary CSS injection.
+- Appearance and density review (Light, Dark, System with both OS preferences; Adaptive, Comfortable and Compact).
+- Keyboard-only traversal and focus visibility across representative core routes; reduced-motion, increased-contrast and forced-colors browser emulation; console-error review.
+- Full installed add-on visual/functional checks, including native polling/RPC ownership and the documented modemdata offline map fallback.
+- Final exact-candidate runtime retest. Do not add the `build-packages` label, dispatch package builds, merge PR #3, or install a candidate until the remaining pre-build gates are explicitly reviewed.
