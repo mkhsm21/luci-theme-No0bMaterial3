@@ -1,6 +1,6 @@
 # No0bMaterial3 — Pre-build Acceptance Matrix
 
-**Candidate:** `0.1.1-r16`  
+**Candidate:** `0.1.1-r17`  
 **Working branch:** `phase-2.4-prebuild-acceptance-audit`  
 **Parent candidate:** `phase-2.3.13-r14-progressbar-responsive` (baseline)  
 **Purpose:** complete source, design, compatibility, accessibility, documentation and pre-install QA before intentionally building release IPK/APK packages.
@@ -19,14 +19,14 @@ This document separates checks that can be completed before packaging from check
 
 > **r15 artifact disposition:** Run #52225223201 produced IPK/APK artifacts and all workflow package checks passed. A subsequent direct inspection of the IPK's generated `postinst-pkg` found that Make had expanded `IPKG_INSTROOT` to an empty string, removing the root/image-staging guard. Treat both r15 artifacts as superseded and **not approved for installation**. Candidate r16 preserves the shell variable with Make escaping (`${IPKG_INSTROOT}`) and adds a regression assertion plus a package-content check for the IPK guard.
 
-> **Working-tree delta after r16:** the Remote Pro adapter, its regression test, regenerated `admin.css` and updated `cascade.css` were added after the previously accepted r16 artifacts were built. Those existing IPK/APK artifacts do not contain this delta. The 175/175 local source-test pass does not replace a new source CI run or a later package build.
+> **Working-tree delta after r16:** the Remote Pro adapter, its regression test, regenerated `admin.css` and updated `cascade.css` were added after the previously accepted r16 artifacts were built. Those existing IPK/APK artifacts do not contain this delta. The 175/175 local source-test pass does not replace a new source CI run or a later package build.\n\n> **Candidate revision:** `PKG_RELEASE` is advanced from 16 to 17 before rebuilding. This avoids publishing changed package contents under the already-built `0.1.1-r16` version; the prior r16 artifacts remain historical verification evidence only.
 
 > **r16 artifact acceptance:** Latest build run [#52228697899](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899) completed successfully for both OpenWrt targets. The IPK artifact [#18023447296](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023447296) and APK artifact [#18023751717](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023751717) each contain the theme package plus 16 translation packages; all 17 SHA256SUMS entries in each ZIP were independently verified. Direct IPK inspection confirms package version `0.1.1-r16`, executable UCI defaults, unchanged active-theme selection, standard `default_postinst`, preserved `IPKG_INSTROOT` guard, and no bundled font binaries. The APK workflow additionally inspects the APK v3 `scripts.post-install` metadata and passes only when the same staging guard is present and non-empty. These are build-acceptance artifacts only; browser QA, router installation and rollback are still pending.
 
 
 | Area | Evidence | State |
 |---|---|---|
-| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r16`, architecture metadata remains package-managed | Verified in source |
+| Package identity | `Makefile`: `luci-theme-no0bmaterial3`, `0.1.1-r17`, architecture metadata remains package-managed | Verified in source |
 | Progress-bar sizing fix | Source and packaged token stylesheet use `min-width: 0`; no remaining `min-width: 10rem` in the token stylesheet | Verified |
 | Generated asset parity | LESS source and generated base/admin/cascade/token CSS plus JS resource fingerprints matched in final source CI run #200 (`52148303276`) | Passed |
 | OpenWrt 24.10.8 source/runtime checks | GitHub Actions run `52148303276` (#200), job `check (24.10.8, 3f64c8089bf3ea4847c96b91df09fbfcaec19e1d)` | Passed |
@@ -223,7 +223,7 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [x] Confirmed Schedule rules keyboard focus escapes into the page navigation while the dialog remains open; no recorded focus event entered the dialog.
 - [x] Initial post-click snapshots were taken before the native close method completed; they showed the dialog visible at that point. After stepping through `closeScheduleHubAll()` / `hideScheduleHubModal()`, the overlay had no `show` class, `visibility: hidden` and `opacity: 0`, confirming successful dismissal. The overlay intentionally remains in the DOM.
 - [ ] Review keyboard focus across other routes, reduced motion, forced colors and browser console errors.
-- [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r16 acceptance.
+- [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r17 acceptance.
 
 
 ## 5. Final build and post-build gates (intentionally deferred)
