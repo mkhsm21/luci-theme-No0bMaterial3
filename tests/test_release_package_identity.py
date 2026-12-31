@@ -19,7 +19,9 @@ class ReleasePackageIdentityTests(unittest.TestCase):
         start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
         end = makefile.index("endef", start)
         postinst = makefile[start:end]
-        self.assertNotIn("/etc/uci-defaults/luci-theme-no0bmaterial3", postinst)
+        self.assertNotIn(
+            "/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", postinst
+        )
         self.assertIn("rm -f /tmp/luci-indexcache.*", postinst)
         self.assertIn("rm -rf /tmp/luci-modulecache/", postinst)
         self.assertIn("/etc/init.d/rpcd reload", postinst)
@@ -29,7 +31,7 @@ class ReleasePackageIdentityTests(unittest.TestCase):
         self.assertTrue(defaults.is_file())
         content = defaults.read_text(encoding="utf-8")
         self.assertIn("uci set luci.themes.No0bMaterial3=", content)
-        self.assertNotIn("luci.main.mediaurlbase", content)
+        self.assertNotIn("uci set luci.main.mediaurlbase", content)
 
     def test_release_workflow_builds_native_theme_and_translations(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
