@@ -131,7 +131,7 @@ exit 0
 
     def test_package_and_registration_files_are_installed_executable(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-        self.assertRegex(makefile, r"(?m)^PKG_RELEASE:=\\d+$")
+        self.assertRegex(makefile, r"(?m)^PKG_RELEASE:=\d+$")
         self.assertTrue(DEFAULTS.is_file())
         self.assertTrue(os.access(DEFAULTS, os.X_OK))
 
