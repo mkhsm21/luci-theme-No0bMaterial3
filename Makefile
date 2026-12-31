@@ -60,7 +60,7 @@ endef
 # Do not invoke the one-shot UCI defaults script a second time here.
 define Package/luci-theme-no0bmaterial3/postinst
 #!/bin/sh
-[ -n "${IPKG_INSTROOT}" ] || {
+[ -n "$${IPKG_INSTROOT}" ] || {
 	rm -f /tmp/luci-indexcache.*
 	rm -rf /tmp/luci-modulecache/
 	/etc/init.d/rpcd reload 2>/dev/null
