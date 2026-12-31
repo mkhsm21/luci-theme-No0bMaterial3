@@ -62,7 +62,7 @@ exit 0
     def test_runtime_postinst_relies_on_standard_defaults_and_refreshes_luci(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
         self.assertIn("define Package/luci-theme-no0bmaterial3/postinst", makefile)
-        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', makefile)
+        self.assertIn('[ -n "$${IPKG_INSTROOT}" ] || {', makefile)
         self.assertNotIn(
             "/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile
         )
