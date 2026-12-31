@@ -322,3 +322,23 @@ This session closes the user's accepted mobile geometry matrix and records the m
 - Keyboard-only traversal and focus visibility across representative core routes; reduced-motion, increased-contrast and forced-colors browser emulation; console-error review.
 - Full installed add-on visual/functional checks, including native polling/RPC ownership and the documented modemdata offline map fallback.
 - Final exact-candidate runtime retest. Do not add the `build-packages` label, dispatch package builds, merge PR #3, or install a candidate until the remaining pre-build gates are explicitly reviewed.
+
+
+## Runtime install finding and corrective package — 2027-01-01
+
+### r17 router installation result
+
+- The OpenWrt 24.10.8 x86_64 router received `luci-theme-no0bmaterial3_0.1.1-r17_all.ipk`; its SHA256 matched the independently inspected r17 artifact.
+- `opkg` unpacked the package, but `opkg configure luci-theme-no0bmaterial3` returned 255. Package status remained `install user unpacked`.
+- The reported failure was `/etc/uci-defaults/luci-theme-no0bmaterial3: not found` from the package-specific `postinst-pkg`.
+- The r17 package payload and opkg file manifest both contain `/etc/uci-defaults/luci-theme-no0bmaterial3`, but the live file is absent. The active theme and registered theme UCI value both remain `/luci-static/no0bmaterial3`; root filesystem had 116.1 MB available after unpacking.
+- Root cause: OpenWrt's standard `default_postinst` processes package-provided `/etc/uci-defaults` scripts during runtime installation and removes a script after it succeeds. The custom package `postinst-pkg` then incorrectly attempted to execute the same one-shot script a second time. This behavior is consistent with the OpenWrt UCI-defaults documentation and the base-files implementation.
+- r17 is therefore superseded for installation and must not be treated as successfully configured. No manual recovery edits, forced opkg options, reboot, or configuration changes were performed during diagnosis. The pre-install sysupgrade backup remains the recovery point.
+
+### r18 corrective source change
+
+- Increment the main package candidate to `0.1.1-r18`.
+- Keep the package's UCI registration script at `root/etc/uci-defaults/luci-theme-no0bmaterial3`; it remains the mechanism for first-boot image installs and is processed by OpenWrt's standard `default_postinst` for runtime package installs.
+- Remove the duplicate call to `/etc/uci-defaults/luci-theme-no0bmaterial3` from the custom package post-install hook. The hook retains LuCI cache invalidation and rpcd reload for runtime installs.
+- Add regression coverage that ensures the runtime post-install hook does not re-execute the one-shot UCI-defaults script and that theme registration remains shipped without changing `luci.main.mediaurlbase`.
+- r18 package build and artifact verification are required before another router package operation. The comprehensive post-install integration/compatibility audit remains deferred until the final Master Prompt implementation is installed, in accordance with the user's stated acceptance sequence.
