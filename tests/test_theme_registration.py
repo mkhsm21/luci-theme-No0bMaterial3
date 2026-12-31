@@ -1,4 +1,4 @@
-"""The theme is registered on install without changing LuCI's active theme."""
+"""The theme registration default is safe and the runtime postinst refreshes LuCI."""
 
 from pathlib import Path
 import os
@@ -59,46 +59,46 @@ exit 0
         calls = self.run_registration("/luci-static/no0bmaterial3")
         self.assertEqual(calls, ["-q get luci.themes.No0bMaterial3"])
 
-    def test_runtime_postinst_registers_theme_immediately_but_skips_root_staging(self):
+    def test_runtime_postinst_relies_on_standard_defaults_and_refreshes_luci(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
         self.assertIn("define Package/luci-theme-no0bmaterial3/postinst", makefile)
-        self.assertIn('[ -n "$${IPKG_INSTROOT}" ] || {', makefile)
-        self.assertIn("/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile)
+        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', makefile)
+        self.assertNotIn(
+            "/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile
+        )
+        self.assertIn("default_postinst", makefile)
         self.assertIn("rm -f /tmp/luci-indexcache.*", makefile)
         self.assertIn("/etc/init.d/rpcd reload", makefile)
         self.assertIn("include $(TOPDIR)/feeds/luci/luci.mk", makefile)
-        self.assertLess(makefile.index("define Package/luci-theme-no0bmaterial3/postinst"), makefile.index("include $(TOPDIR)/feeds/luci/luci.mk"))
+        self.assertLess(
+            makefile.index("define Package/luci-theme-no0bmaterial3/postinst"),
+            makefile.index("include $(TOPDIR)/feeds/luci/luci.mk"),
+        )
         self.assertFalse((ROOT / "ipkg/postinst").exists())
 
-    def test_postinst_runs_registration_immediately_only_outside_root_staging(self):
+    def test_postinst_runs_cache_refresh_only_outside_root_staging(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
         newline = chr(10)
         start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
         macro = makefile[start:].split(newline, 1)[1].split(newline + "endef", 1)[0]
         script = macro.replace("$$", "$")
         self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', script)
-        self.assertNotIn('[ -n "" ] || {', script)
+        self.assertNotIn("/etc/uci-defaults/luci-theme-no0bmaterial3", script)
 
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             log = directory / "postinst.log"
-            register = directory / "register-theme"
-            register.write_text(
-                "#!/bin/sh" + newline + 'echo theme-registered >> "$POSTINST_LOG"' + newline,
-                encoding="utf-8",
-            )
-            register.chmod(0o755)
             script = script.replace(
-                "/etc/uci-defaults/luci-theme-no0bmaterial3", str(register)
+                "rm -f /tmp/luci-indexcache.*",
+                'echo index-cache-cleared >> "$POSTINST_LOG"',
             )
             script = script.replace(
-                "rm -f /tmp/luci-indexcache.*", 'echo index-cache-cleared >> "$POSTINST_LOG"'
+                "rm -rf /tmp/luci-modulecache/",
+                'echo module-cache-cleared >> "$POSTINST_LOG"',
             )
             script = script.replace(
-                "rm -rf /tmp/luci-modulecache/", 'echo module-cache-cleared >> "$POSTINST_LOG"'
-            )
-            script = script.replace(
-                "/etc/init.d/rpcd reload 2>/dev/null", 'echo rpcd-reloaded >> "$POSTINST_LOG"'
+                "/etc/init.d/rpcd reload 2>/dev/null",
+                'echo rpcd-reloaded >> "$POSTINST_LOG"',
             )
 
             staging_env = os.environ.copy()
@@ -122,15 +122,16 @@ exit 0
             self.assertEqual(runtime.returncode, 0, runtime.stderr)
             self.assertEqual(
                 log.read_text(encoding="utf-8").splitlines(),
-                ["theme-registered", "index-cache-cleared", "module-cache-cleared", "rpcd-reloaded"],
+                ["index-cache-cleared", "module-cache-cleared", "rpcd-reloaded"],
             )
+
     def test_registration_defaults_remain_available_for_first_boot_images(self):
         self.assertTrue(DEFAULTS.is_file())
         self.assertTrue(os.access(DEFAULTS, os.X_OK))
 
     def test_package_and_registration_files_are_installed_executable(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-        self.assertRegex(makefile, r"(?m)^PKG_RELEASE:=\d+$")
+        self.assertRegex(makefile, r"(?m)^PKG_RELEASE:=\\d+$")
         self.assertTrue(DEFAULTS.is_file())
         self.assertTrue(os.access(DEFAULTS, os.X_OK))
 
