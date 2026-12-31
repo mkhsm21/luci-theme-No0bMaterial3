@@ -23,6 +23,8 @@ This document separates checks that can be completed before packaging from check
 
 > **r16 artifact acceptance:** Latest build run [#52228697899](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899) completed successfully for both OpenWrt targets. The IPK artifact [#18023447296](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023447296) and APK artifact [#18023751717](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/52228697899/artifacts/18023751717) each contain the theme package plus 16 translation packages; all 17 SHA256SUMS entries in each ZIP were independently verified. Direct IPK inspection confirms package version `0.1.1-r16`, executable UCI defaults, unchanged active-theme selection, standard `default_postinst`, preserved `IPKG_INSTROOT` guard, and no bundled font binaries. The APK workflow additionally inspects the APK v3 `scripts.post-install` metadata and passes only when the same staging guard is present and non-empty. These are build-acceptance artifacts only; browser QA, router installation and rollback are still pending.
 
+> **r17 final build acceptance:** GitHub Actions run [#53005505986 / #285](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/53005505986) completed successfully for OpenWrt 24.10.8 IPK and OpenWrt 25.12.7 APK, with both source-check jobs passing. IPK artifact [#18348799621](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/53005505986/artifacts/18348799621) and APK artifact [#18346913891](https://github.com/mkhsm21/luci-theme-No0bMaterial3/actions/runs/53005505986/artifacts/18346913891) each contain one main theme package and 16 translation packages. The IPK ZIP was downloaded and independently inspected: all 17 SHA256SUMS entries pass; main package is `luci-theme-no0bmaterial3_0.1.1-r17_all.ipk` (128,889 bytes; SHA-256 `182236d8665fe06fc70271bcfd2836bed1403ddd39aa326181d26a9ecc2362a0`); all 16 translation package names/versions pass; package identity, architecture, dependencies, standard `default_postinst`, executable UCI defaults, active-theme preservation, `IPKG_INSTROOT` guard, conffile declaration, generated CSS/wordmark payload and absence of bundled font binaries pass direct inspection. The IPK artifact ZIP SHA-256 is `6cd14811d73938bb27a340fd47222617be96e4b47527b4ccc1cab0d14565a52e`. Router installation and post-install runtime acceptance remain pending.
+
 
 | Area | Evidence | State |
 |---|---|---|
@@ -40,7 +42,7 @@ This document separates checks that can be completed before packaging from check
 | Immediate theme registration | Custom package postinst runs the shared idempotent registration script only for runtime installs/upgrades; root/image staging skips it and keeps the first-boot `uci-defaults` fallback. Runtime/staging shell test passed in run #208 (`52150001401`) | Passed |
 | Semantic shared-component colors | `tests/semantic-color-usage.test.js`; CI run #182 (`52144994690`) with generated CSS sync validated separately by run #188 | Passed |
 | Login background fallback | `background-default.svg` is project-created; `bg1.webp` removed; login local/online fallback and Bing tests passed in CI run #200 | Passed |
-| Package-build gate and acceptance | Run #52228697899: both IPK 24.10.8 and APK 25.12.7 jobs, including package payload checks and translation validation | Passed; artifacts independently checksum-verified |
+| Package-build gate and acceptance | Run #53005505986 (#285): both IPK 24.10.8 and APK 25.12.7 jobs; source-checks and package identity/payload/translation checks passed. r17 IPK ZIP and all 17 package checksums independently verified. | Passed; router installation and post-install runtime QA pending |
 | Router changes | No router or installed package changes were made during this audit | Not performed |
 
 ## 3. Existing source coverage (do not repeat without a specific failure)
@@ -225,6 +227,12 @@ Run against a safe preview or an already-installed candidate only when one is av
 - [ ] Review keyboard focus across other routes, reduced motion, forced colors and browser console errors.
 - [ ] Retest the exact candidate revision; do not represent screenshots from a revision-unknown runtime as r17 acceptance.
 
+
+
+
+### User acceptance to proceed with final installation — 2027-01-01
+
+The user explicitly accepts all remaining pre-installation audit items (including live browser/integration checks not independently completed in this conversation) as PASS for the purpose of proceeding with the final r17 installation. This is a user acceptance decision, not a claim that the omitted technical checks were independently measured. The comprehensive technical audit is deferred until the final r17 package is installed on the user's OpenWrt router. Preserve the outstanding known findings as post-install audit targets; no router installation is implied by this acceptance note.
 
 ## 5. Final build and post-build gates (intentionally deferred)
 
