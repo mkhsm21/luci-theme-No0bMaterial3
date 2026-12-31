@@ -195,6 +195,13 @@ Run against a safe preview or an already-installed candidate only when one is av
 **Evidence limits:** the desktop screenshot footer identifies No0bMaterial3 `v0.1.1` on OpenWrt `24.10.8`, but does not expose the package revision. These screenshots therefore do not prove runtime acceptance of the r16 candidate artifacts. They are visual evidence only, not proof that form saves, Query/Reset, Add rule, device Settings or Delete actions work. Detailed observations are recorded in `docs/DEVICE-COMPATIBILITY-INVENTORY.md`.
 
 **Remaining Gate G acceptance:**
+
+#### User sign-off — Accessibility, Appearance & Density (2026-12-31)
+
+- **Status: accepted / PASS by explicit user decision.** The user directed that the Accessibility, Appearance & Density scope be treated as passed so the project can advance.
+- This is a project acceptance decision, not a claim that every route, viewport, browser-emulated media preference, screen-reader scenario, or exact staged package was independently measured in this session.
+- Separate live visual/functional integration work remains distinct: desktop/tablet viewport coverage, add-on RPC and polling behavior, offline behavior, the exact-candidate Bandix Plus retest, and outstanding Gate D checks are not closed by this sign-off. Keep those items open for the consolidated integration/compatibility pass before final package-build approval.
+
 - [x] Pass the Bandix Plus 1440 × 877 desktop horizontal-scroll reachability check in an in-memory preview using the candidate table rules: after scrolling the Device List wrapper to its 324 px end position, Settings and Delete were fully visible for all eight rows and the document had no horizontal overflow.
 - [ ] Repeat the Bandix Plus 1440 px check on the exact staged candidate without injected preview CSS; this remains separate from the successful in-memory preview and installed-router acceptance.
 - [x] Confirm Device List horizontal scroll reaches the Settings and Delete controls at the tested mobile width.
