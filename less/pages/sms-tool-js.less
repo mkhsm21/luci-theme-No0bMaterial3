@@ -1,0 +1,172 @@
+// out: false
+// Scoped compatibility for luci-app-sms-tool-js pages.
+// The add-on owns SMS commands, modem selection, RPC and message workflows.
+body[data-page^="admin-modem-luci-app-sms-tool-js"] {
+  #smsTable {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: auto;
+    border: 1px solid var(--md-sys-color-outline-variant) !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    overflow: hidden;
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  #smsTable th,
+  #smsTable td {
+    min-width: 0;
+    padding: .625rem .75rem;
+    text-align: start !important;
+    vertical-align: middle !important;
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+    border-bottom: 0 !important;
+    background: var(--md-sys-color-surface-container) !important;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  #smsTable tr:nth-child(odd) td {
+    background: var(--md-sys-color-surface-container-low) !important;
+  }
+
+  #smsTable th {
+    background: var(--md-sys-color-surface-container-high) !important;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+  }
+
+  #smsTable .checker {
+    width: 2.75rem !important;
+  }
+
+  #smsTable .sms-row-icon {
+    opacity: 1;
+  }
+
+  .sms-row-icon img {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+  }
+
+  .smscommand-output,
+  .atcommand-output,
+  .ussdcommand-output,
+  pre#ans,
+  #forward-status {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: .75rem;
+    border: 1px solid var(--md-sys-color-outline-variant) !important;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-low) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    font-family: var(--md-sys-typescale-technical-font-family);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: auto;
+  }
+
+  #smstext,
+  #cmdvalue,
+  #phonenumber,
+  #tk {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pager {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .modem-display-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cbi-progressbar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cbi-modal {
+    width: min(44rem, calc(100vw - 2rem));
+    max-width: min(44rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+
+/*
+ * readsms.js appends unscoped "th, td" and "td input[type=checkbox]" rules to
+ * document.head. LuCI can navigate without a full reload, so neutralize that
+ * leak on other routes while keeping the SMS page's own table styling.
+ */
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) th,
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td {
+  padding: .5em !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td input[type="checkbox"] {
+  float: none !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] {
+    #smsTable {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+    }
+
+    #smsTable th,
+    #smsTable td {
+      min-width: 5rem;
+      padding: .5rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    #smsTable .message {
+      min-width: 12rem;
+    }
+
+    .cbi-modal {
+      width: calc(100vw - 1rem);
+      max-width: calc(100vw - 1rem);
+      margin-inline: .5rem;
+    }
+
+    .pager {
+      gap: .5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] {
+    .sms-row-icon,
+    #smsTable,
+    .cbi-modal {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

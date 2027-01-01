@@ -210,8 +210,8 @@
   --dark: var(--code-text);
   --default: var(--overlay-text);
   --darker: var(--media-bg);
-  --font-family-sans-serif: "Google Sans", "Microsoft Yahei", "WenQuanYi Micro Hei", "sans-serif", "Helvetica Neue", "Helvetica", "Hiragino Sans GB";
-  --font-family-brand: "TypoGraphica", var(--font-family-sans-serif);
+  --font-family-sans-serif: "Roboto", "Noto Sans", "Microsoft Yahei", "WenQuanYi Micro Hei", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, "Hiragino Sans GB", sans-serif;
+  --font-family-brand: var(--font-family-sans-serif);
   --chevron-down-icon: url("../icon/chevron-down.svg");
   --chevron-right-icon: url("../icon/chevron-right.svg");
   --dropdown-arrow-icon: var(--chevron-down-icon);
@@ -558,22 +558,6 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-@font-face {
-  font-family: 'Google Sans';
-  src: local('Google Sans'), local('GoogleSans-Regular'), url('../fonts/GoogleSans-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-/*  Logo Font */
-@font-face {
-  font-family: 'TypoGraphica';
-  src: local('TypoGraphica'), url('../fonts/TypoGraphica.woff2') format('woff2');
-  unicode-range: U+0000-002C, U+002E-10FFFF;
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
 }
 * {
   margin: 0;

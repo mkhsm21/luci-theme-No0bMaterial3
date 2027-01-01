@@ -1,0 +1,186 @@
+// out: false
+// Scoped compatibility for luci-app-crontab-wizard.
+// Preserve the native cron expression builder, preview, file write and add-on events.
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] {
+  --tile-free: var(--md-sys-color-surface-container);
+  --tile-text: var(--md-sys-color-on-surface);
+  --tile-text-on-active: var(--md-sys-color-on-primary);
+  --iface-head-bg: var(--md-sys-color-surface-container-high);
+  --border-color-low: var(--md-sys-color-surface-container-low);
+  --border-color-soft: var(--md-sys-color-outline-variant);
+  --border-color-medium: var(--md-sys-color-outline-variant);
+  --border-color-strong: var(--md-sys-color-outline);
+  --tile-border: var(--md-sys-color-outline-variant);
+  --badge-text: var(--md-sys-color-on-surface);
+  --badge-border: var(--md-sys-color-outline-variant);
+  --badge-shadow: transparent;
+  --multiselect-bg: var(--md-sys-color-surface-container-low);
+  --multiselect-text: var(--md-sys-color-on-surface);
+  --multiselect-border: var(--md-sys-color-outline);
+  --multiselect-selected-bg: var(--md-sys-color-primary-container);
+  --multiselect-selected-text: var(--md-sys-color-on-primary-container);
+  --multiselect-hover-bg: var(--md-sys-color-surface-container-high);
+
+  --cron-minute: var(--md-sys-color-primary-container);
+  --cron-hour: var(--md-sys-color-secondary-container);
+  --cron-day: var(--md-sys-color-tertiary-container);
+  --cron-month: var(--md-sys-color-surface-container-high);
+  --cron-weekday: var(--md-sys-color-error-container);
+
+  min-width: 0;
+
+  #view .cbi-map {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ifacebox {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    box-sizing: border-box;
+  }
+
+  .ifacebox-head {
+    border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+    font-weight: 600;
+  }
+
+  .cron-minute-head {
+    background: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+  }
+
+  .cron-hour-head {
+    background: var(--md-sys-color-secondary-container) !important;
+    color: var(--md-sys-color-on-secondary-container) !important;
+  }
+
+  .cron-day-head {
+    background: var(--md-sys-color-tertiary-container) !important;
+    color: var(--md-sys-color-on-tertiary-container) !important;
+  }
+
+  .cron-month-head {
+    background: var(--md-sys-color-surface-container-high) !important;
+    color: var(--md-sys-color-on-surface) !important;
+  }
+
+  .cron-weekday-head {
+    background: var(--md-sys-color-error-container) !important;
+    color: var(--md-sys-color-on-error-container) !important;
+  }
+
+  .cron-multiselect {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: .5rem;
+    border: 1px solid var(--md-sys-color-outline) !important;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container-low) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    font: inherit;
+  }
+
+  .cron-multiselect:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+    border-color: var(--md-sys-color-primary) !important;
+    box-shadow: none !important;
+  }
+
+  .cron-multiselect option,
+  .cron-multiselect option:checked,
+  .cron-multiselect option:hover {
+    background: var(--md-sys-color-surface-container-low) !important;
+    color: var(--md-sys-color-on-surface) !important;
+  }
+
+  .cron-badge {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: none !important;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+  }
+
+  #cron_preview {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 2.5rem !important;
+    max-height: none !important;
+    padding: .5rem .75rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-low) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #cron_preview_text,
+  #cron_command_input,
+  #cron_human_text {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+
+  #cron_preview_text {
+    font-family: var(--md-sys-typescale-technical-font-family);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #cron_human_text {
+    min-height: 4rem;
+    resize: vertical;
+  }
+
+  .cron-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .75rem;
+  }
+
+  .cron-actions .cbi-button {
+    min-width: min(100%, 10rem);
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+}
+
+@media (max-width: 48rem) {
+  html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] {
+    .cron-actions {
+      justify-content: stretch;
+    }
+
+    .cron-actions .cbi-button {
+      flex: 1 1 100%;
+    }
+
+    .cron-multiselect {
+      min-height: 8rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-system-crontab-wizard"] {
+    .cron-multiselect,
+    .cron-badge,
+    .ifacebox {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

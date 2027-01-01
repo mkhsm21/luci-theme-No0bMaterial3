@@ -12,6 +12,31 @@ class ReleasePackageIdentityTests(unittest.TestCase):
         self.assertIn("LUCI_NAME:=luci-theme-no0bmaterial3", makefile)
         self.assertIn("LUCI_BASENAME:=no0bmaterial3", makefile)
         self.assertIn("PKG_NAME:=luci-theme-no0bmaterial3", makefile)
+        self.assertIn("PKG_RELEASE:=19", makefile)
+
+    def test_flock_uses_busybox_applet_without_extra_package_dependency(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("BusyBox flock applet", makefile)
+        self.assertNotIn("\t+flock \\", makefile)
+
+    def test_runtime_postinst_does_not_reexecute_one_shot_uci_defaults(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
+        end = makefile.index("endef", start)
+        postinst = makefile[start:end]
+        self.assertNotIn(
+            "/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", postinst
+        )
+        self.assertIn("rm -f /tmp/luci-indexcache.*", postinst)
+        self.assertIn("rm -rf /tmp/luci-modulecache/", postinst)
+        self.assertIn("/etc/init.d/rpcd reload", postinst)
+
+    def test_runtime_theme_registration_is_still_shipped_as_uci_defaults(self):
+        defaults = ROOT / "root/etc/uci-defaults/luci-theme-no0bmaterial3"
+        self.assertTrue(defaults.is_file())
+        content = defaults.read_text(encoding="utf-8")
+        self.assertIn("uci set luci.themes.No0bMaterial3=", content)
+        self.assertNotIn("uci set luci.main.mediaurlbase", content)
 
     def test_release_workflow_builds_native_theme_and_translations(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
@@ -36,7 +61,6 @@ class ReleasePackageIdentityTests(unittest.TestCase):
         ):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("compat/luci-app-argon-config", text)
-
 
     def test_release_package_fixture_uses_native_translation_identity(self):
         fixture = (ROOT / "tests/test_release_packages.py").read_text(encoding="utf-8")

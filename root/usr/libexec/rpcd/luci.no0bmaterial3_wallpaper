@@ -7,15 +7,38 @@
 # Default to Bing for the legacy bing_background configuration.
 WEB_PIC_SRC="$(uci -q get no0bmaterial3.@global[0].online_wallpaper || echo 'bing')"
 
-# EXACT_RESO is used for exact resolution by default, if not use 'atleast' instead of 'resolutions'
+# Constrain source-derived cache/lock paths and API query values to known-safe IDs.
+API_KEY=''
+case "$WEB_PIC_SRC" in
+	bing_background) WEB_PIC_SRC=bing ;;
+	none|bing|unsplash|wallhaven) ;;
+	unsplash_*)
+		collection_id="${WEB_PIC_SRC#unsplash_}"
+		case "$collection_id" in ""|*[!A-Za-z0-9_-]*) WEB_PIC_SRC=none ;; esac
+		;;
+	wallhaven_*)
+		tag_id="${WEB_PIC_SRC#wallhaven_}"
+		case "$tag_id" in ""|*[!A-Za-z0-9_-]*) WEB_PIC_SRC=none ;; esac
+		;;
+	*) WEB_PIC_SRC=none ;;
+esac
+
+# API keys are query parameters, not arbitrary URL fragments.
 case "$WEB_PIC_SRC" in
 	unsplash|unsplash_*) API_KEY="$(uci -q get 'no0bmaterial3.@global[0].unsplash_api_key')" ;;
 	wallhaven_*) API_KEY="$(uci -q get 'no0bmaterial3.@global[0].wallhaven_api_key')" ;;
 esac
+case "$API_KEY" in
+	""|*[!A-Za-z0-9_-]*) API_KEY='' ;;
+esac
+[ "${#API_KEY}" -le 128 ] || API_KEY=''
+
+# EXACT_RESO is used for exact resolution by default, if not use 'atleast' instead of 'resolutions'
 EXACT_RESO="$(uci -q get no0bmaterial3.@global[0].use_exact_resolution || echo '1')"
+[ "$EXACT_RESO" = "1" ] || EXACT_RESO=0
 
 CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"
-WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"
+WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"
 
 # Older releases give wget-ssl and wget-nossl the same alternative priority.
 # Use the TLS binary directly even when /usr/bin/wget still selects wget-nossl.
@@ -30,6 +53,15 @@ fetch_url() {
 	timeout -k 1 "${2:-6}" "$WGET" -T 5 -qO- "$1"
 }
 
+valid_image_url() {
+	case "$1" in
+		https://www.bing.com/th\?id=*|https://cn.bing.com/th\?id=*) return 0 ;;
+		https://images.unsplash.com/*) return 0 ;;
+		https://w.wallhaven.cc/full/*) return 0 ;;
+	esac
+	return 1
+}
+
 fetch_pic_url() {
 	case "$WEB_PIC_SRC" in
 	bing)
@@ -40,39 +72,40 @@ fetch_pic_url() {
 				jsonfilter -qe '@.images[0].url')"
 			case "$picpath" in
 				/th\?id=*)
-					printf 'https://%s%s\n' "$host" "$picpath"
-					return
+					local candidate="https://${host}${picpath}"
+					if valid_image_url "$candidate"; then
+						printf '%s\n' "$candidate"
+						return 0
+					fi
 					;;
 			esac
 		done
 		;;
-	unsplash)
-		if [ -n "$API_KEY" ]; then
-			fetch_url "https://api.unsplash.com/photos/random?client_id=${API_KEY}" |
-				jsonfilter -qe '@["urls"]["regular"]'
+	unsplash|unsplash_*)
+		[ -n "$API_KEY" ] || return 1
+		local api_url="https://api.unsplash.com/photos/random?client_id=${API_KEY}"
+		case "$WEB_PIC_SRC" in
+			unsplash_*) api_url="${api_url}&collections=${WEB_PIC_SRC#unsplash_}" ;;
+		esac
+		local picurl
+		picurl="$(fetch_url "$api_url" | jsonfilter -qe '@["urls"]["regular"]')" || return 1
+		valid_image_url "$picurl" || return 1
+		printf '%s\n' "$picurl"
+		;;
+	wallhaven|wallhaven_*)
+		local api_url="https://wallhaven.cc/api/v1/search?resolutions=1920x1080&sorting=random"
+		if [ "$WEB_PIC_SRC" != wallhaven ]; then
+			local tag_id="${WEB_PIC_SRC#wallhaven_}"
+			local use_reso=resolutions
+			[ "$EXACT_RESO" = "1" ] || use_reso=atleast
+			local api_key_param=''
+			[ -z "$API_KEY" ] || api_key_param="apikey=$API_KEY&"
+			api_url="https://wallhaven.cc/api/v1/search?${api_key_param}q=id%3A${tag_id}&${use_reso}=1920x1080&sorting=random"
 		fi
-		;;
-	unsplash_*)
-		local collection_id="${WEB_PIC_SRC#unsplash_}"
-		if [ -n "$API_KEY" ]; then
-			fetch_url \
-				"https://api.unsplash.com/photos/random?client_id=${API_KEY}&collections=${collection_id}" |
-				jsonfilter -qe '@["urls"]["regular"]'
-		fi
-		;;
-	wallhaven)
-		fetch_url \
-			"https://wallhaven.cc/api/v1/search?resolutions=1920x1080&sorting=random" |
-			jsonfilter -qe "@.data[0].path"
-		;;
-	wallhaven_*)
-		local tag_id="${WEB_PIC_SRC#wallhaven_}"
-		local use_reso="resolutions"
-		[ "$EXACT_RESO" -eq "1" ] || use_reso="atleast"
-		[ -z "$API_KEY" ] || API_KEY="apikey=$API_KEY&"
-		fetch_url \
-			"https://wallhaven.cc/api/v1/search?${API_KEY}q=id%3A${tag_id}&${use_reso}=1920x1080&sorting=random" |
-			jsonfilter -qe '@.data[0].path'
+		local picurl
+		picurl="$(fetch_url "$api_url" | jsonfilter -qe '@.data[0].path')" || return 1
+		valid_image_url "$picurl" || return 1
+		printf '%s\n' "$picurl"
 		;;
 	esac
 }

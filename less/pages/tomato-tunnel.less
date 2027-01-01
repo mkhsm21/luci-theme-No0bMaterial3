@@ -1,0 +1,250 @@
+// out: false
+// Scoped Material 3 compatibility for luci-app-tomato-tunnel.
+// Preserve its dynamically loaded app.js, service/RPC lifecycle and log behavior.
+body[data-page^="admin-services-tomato-tunnel"] {
+  .tt-wrap {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .tt-banner:not(.plain) {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .tt-banner .tt-name {
+    color: var(--md-sys-color-primary);
+  }
+
+  .tt-banner .tt-sub {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .tt-banner a,
+  .tt-banner a:hover {
+    color: var(--md-sys-color-primary) !important;
+  }
+
+  .tt-box,
+  .tt-stat,
+  .tt-chart,
+  .tt-ubox,
+  .tt-logbox,
+  .tt-plist,
+  .tt-found {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    opacity: 1;
+    box-sizing: border-box;
+  }
+
+  .tt-tile {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .tt-tile:hover:not(.dis):not(.cur) {
+    border-color: var(--md-sys-color-primary);
+  }
+
+  .tt-tile:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  .tt-tile.cur {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .tt-tile.sw {
+    border-color: var(--md-sys-color-secondary);
+  }
+
+  .tt-ok,
+  .tt-l.ok,
+  .tt-lat.good {
+    color: var(--md-sys-color-success);
+  }
+
+  .tt-busy,
+  .tt-l.warn,
+  .tt-lat.mid,
+  .tt-exp.warn {
+    color: var(--md-sys-color-warning);
+  }
+
+  .tt-bad,
+  .tt-l.err,
+  .tt-lat.bad,
+  .tt-exp.bad {
+    color: var(--md-sys-color-error);
+  }
+
+  .tt-l.msg,
+  .tt-dl {
+    color: var(--md-sys-color-primary);
+  }
+
+  .tt-ul {
+    color: var(--md-sys-color-tertiary);
+  }
+
+  .tt-okc {
+    color: var(--md-sys-color-success);
+  }
+
+  .tt-log,
+  .tt-logbox,
+  .tt-mono,
+  .tt-baxis,
+  .tt-lat {
+    font-family: var(--md-sys-typescale-technical-font-family) !important;
+  }
+
+  .tt-log,
+  .tt-logbox {
+    border-radius: var(--md-sys-shape-corner-medium) !important;
+    background: var(--md-sys-color-surface-container-low) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .tt-log {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tt-chartbox .tt-cd,
+  .tt-chartbox path.tt-cd,
+  .tt-chartbox path.tt-cda {
+    stroke: var(--md-sys-color-primary);
+  }
+
+  .tt-chartbox .tt-cu,
+  .tt-chartbox path.tt-cu,
+  .tt-chartbox path.tt-cua {
+    stroke: var(--md-sys-color-tertiary);
+  }
+
+  .tt-chartbox path.tt-cda {
+    fill: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  }
+
+  .tt-chartbox path.tt-cua {
+    fill: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent);
+  }
+
+  .tt-chartbox .tt-cg line {
+    stroke: var(--md-sys-color-outline-variant);
+  }
+
+  .tt-bars {
+    border-color: var(--md-sys-color-outline);
+  }
+
+  .tt-bar i {
+    background: var(--md-sys-color-primary);
+  }
+
+  .tt-bar:hover i,
+  .tt-bar.sel i {
+    background: var(--md-sys-color-primary);
+  }
+
+  .tt-lat,
+  .tt-exp.warn,
+  .tt-exp.bad {
+    border-color: currentColor;
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+
+  .tt-qbar {
+    background: var(--md-sys-color-surface-container-highest);
+    border-radius: var(--md-sys-shape-corner-full);
+    overflow: hidden;
+  }
+
+  .tt-qbar i {
+    background: var(--md-sys-color-primary);
+  }
+
+  .tt-state,
+  .tt-stat .tt-sv {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .tt-table,
+  .tt-wrap table {
+    max-width: 100%;
+  }
+
+  .tt-wrap .cbi-value-field input,
+  .tt-wrap .cbi-value-field select,
+  .tt-wrap textarea.cbi-input-textarea {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tt-wrap .cbi-button {
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-tomato-tunnel"] {
+    .tt-wrap .tt-grid,
+    .tt-wrap .tt-stats,
+    .tt-wrap .tt-ugrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tt-wrap .tt-banner {
+      max-width: 100%;
+    }
+
+    .tt-wrap .tt-log,
+    .tt-wrap .tt-logbox {
+      max-height: 55vh;
+    }
+
+    .tt-wrap .tt-actions {
+      flex-wrap: wrap;
+    }
+
+    .tt-wrap .tt-actions .cbi-button {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-services-tomato-tunnel"] {
+    .tt-wrap *,
+    .tt-wrap *::before,
+    .tt-wrap *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+}

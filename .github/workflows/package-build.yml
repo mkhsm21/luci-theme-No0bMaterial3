@@ -231,7 +231,7 @@ jobs:
           if fields.get("Version") != expected_version:
               raise SystemExit("::error::Unexpected IPK theme version: " + str(fields.get("Version")))
           required = {"luci-base", "jshn", "wget-ssl", "ca-bundle", "jsonfilter",
-                      "ucode-mod-math", "flock", "coreutils", "coreutils-timeout"}
+                      "ucode-mod-math", "coreutils", "coreutils-timeout"}
           actual = set(fields.get("Depends", "").split(", "))
           missing = required - actual
           if missing:
@@ -301,11 +301,55 @@ jobs:
 
           with tarfile.open(fileobj=io.BytesIO(control_bytes), mode="r:*") as control:
               postinst = control.extractfile("./postinst").read().decode("utf-8")
+              postinst_pkg_member = control.extractfile("./postinst-pkg")
+              if postinst_pkg_member is None:
+                  raise SystemExit("::error::IPK is missing the package-specific postinst payload.")
+              postinst_pkg = postinst_pkg_member.read().decode("utf-8")
           if "default_postinst" not in postinst:
               raise SystemExit("::error::IPK does not use OpenWrt's standard post-install hook.")
-          print("Verified IPK UCI defaults, executable mode, standard postinst and active-theme preservation.")
+          if '[ -n "${IPKG_INSTROOT}" ] || {' not in postinst_pkg:
+              raise SystemExit("::error::IPK package postinst lost the IPKG_INSTROOT image-staging guard.")
+          if '[ -n "" ] || {' in postinst_pkg:
+              raise SystemExit("::error::IPK package postinst has an empty IPKG_INSTROOT guard.")
+          print("Verified IPK UCI defaults, executable mode, standard postinst, preserved staging guard and active-theme preservation.")
           PY
           fi
+
+      - name: Verify APK post-install staging guard
+        if: matrix.package_format == 'apk'
+        run: |
+          sdk/staging_dir/host/bin/apk adbdump --format json artifacts/apk/luci-theme-no0bmaterial3-*.apk > "$RUNNER_TEMP/no0bmaterial3-apk-metadata.json"
+          python3 - "$RUNNER_TEMP/no0bmaterial3-apk-metadata.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          metadata = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          candidates = []
+
+          def walk(node, path=()):
+              if isinstance(node, dict):
+                  for key, value in node.items():
+                      yield from walk(value, path + (str(key),))
+              elif isinstance(node, list):
+                  for index, value in enumerate(node):
+                      yield from walk(value, path + (str(index),))
+              elif isinstance(node, str):
+                  yield path, node
+
+          for path, value in walk(metadata):
+              normalized = tuple(part.lower().replace("_", "-") for part in path)
+              if "scripts" in normalized and "post-install" in normalized:
+                  candidates.append(value)
+
+          if not candidates:
+              raise SystemExit("::error::APK metadata is missing its post-install script.")
+          if not any('[ -n "${IPKG_INSTROOT}" ] || {' in script for script in candidates):
+              raise SystemExit("::error::APK post-install lost the IPKG_INSTROOT image-staging guard.")
+          if any('[ -n "" ] || {' in script for script in candidates):
+              raise SystemExit("::error::APK post-install contains an empty IPKG_INSTROOT guard.")
+          print("Verified APK post-install script preserves the IPKG_INSTROOT image-staging guard.")
+          PY
 
       - name: Verify translation package versions
         env:

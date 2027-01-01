@@ -114,3 +114,44 @@ test('palette generation normalizes invalid seeds and preserves distinct preset 
 	assert.notEqual(celadon.primary, material.primary);
 	assert.notEqual(celadon.secondary, celadon.tertiary);
 });
+
+test('Material 3 semantic foreground roles meet WCAG contrast targets across palette seeds', () => {
+	const seeds = ['#6750A4', '#40574B', '#123456', '#FFFFFF', '#000000', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#00FFFF', '#FF00FF'];
+	for (let n = 0; n < 24; n++)
+		seeds.push('#' + ((n * 65537 + 104729) % 0x1000000).toString(16).padStart(6, '0'));
+
+	const schemes = evaluate('map(values, color => [material3_scheme(color, false), material3_scheme(color, true)])', seeds);
+	const textPairs = [
+		['primary', 'on-primary'],
+		['primary-container', 'on-primary-container'],
+		['secondary', 'on-secondary'],
+		['secondary-container', 'on-secondary-container'],
+		['tertiary', 'on-tertiary'],
+		['tertiary-container', 'on-tertiary-container'],
+		['error', 'on-error'],
+		['error-container', 'on-error-container'],
+		['background', 'on-background'],
+		['surface', 'on-surface'],
+		['surface-variant', 'on-surface-variant'],
+		['inverse-surface', 'inverse-on-surface'],
+		['success', 'on-success'],
+		['success-container', 'on-success-container'],
+		['warning', 'on-warning'],
+		['warning-container', 'on-warning-container'],
+		['info', 'on-info'],
+		['info-container', 'on-info-container']
+	];
+
+	for (const [index, pair] of schemes.entries()) {
+		for (const [mode, scheme] of [['light', pair[0]], ['dark', pair[1]]]) {
+			for (const [surfaceRole, textRole] of textPairs) {
+				assert.ok(
+					contrast(scheme[surfaceRole], scheme[textRole]) >= 4.5,
+					mode + ' ' + textRole + ' on ' + surfaceRole + ' from ' + seeds[index]
+				);
+			}
+			assert.ok(contrast(scheme.surface, scheme.outline) >= 3,
+				mode + ' outline on surface from ' + seeds[index]);
+		}
+	}
+});

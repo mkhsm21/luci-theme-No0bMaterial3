@@ -35,7 +35,7 @@
 	function selectLocalBackground(themeDir) {
 		const mediaFiles = fetchMedia("/www" + themeDir, themeDir);
 		if (!length(mediaFiles))
-			return { url: media + '/img/bg1.webp' };
+			return { url: media + '/img/background-default.svg' };
 
 		const file = mediaFiles[randomIndex(length(mediaFiles))];
 		const video = index(videoTypes, " " + file.type + " ") != -1;
@@ -68,7 +68,7 @@
 	{% if (localBackground.mime): %}
 	<!-- Video Player Start -->
 	<div class="video argon-background-media">
-		<video loop muted playsinline id="video" poster="{{ media }}/img/bg1.webp">
+		<video loop muted playsinline id="video" poster="{{ media }}/img/background-default.svg">
 			<source src="{{ entityencode(localBackground.url, true) }}" type="{{ localBackground.mime }}">
 		</video>
 	</div>
@@ -133,7 +133,7 @@
 	{% else %}
 	<!-- Image Background Start -->
 	<div class="main-bg argon-background-media" id="main-bg"><img src="{{ entityencode(localBackground.url, true) }}"
-		data-fallback="{{ media }}/img/bg1.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt=""></div>
+		data-fallback="{{ media }}/img/background-default.svg" onerror="this.onerror=null;this.src=this.dataset.fallback" alt=""></div>
 	<!-- Image Background End -->
 	{% endif %}
 	{% if (online): %}

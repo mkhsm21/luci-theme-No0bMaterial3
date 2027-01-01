@@ -245,7 +245,7 @@ function randomIndex() { return 0; }
 	assert.equal(select({ url: 'https://example.com/image.jpg' }).url, 'https://example.com/image.jpg');
 	for (const url of ['http://example.com/image.jpg', 'https://example.com/a b.jpg', 'javascript:alert(1)', 'https://example.com/"bad'])
 		assert.equal(select({ url }).url, '/luci-static/no0bmaterial3/background/local.jpg');
-	assert.equal(select({ url: '', empty: true }).url, '/luci-static/no0bmaterial3/img/bg1.webp');
+	assert.equal(select({ url: '', empty: true }).url, '/luci-static/no0bmaterial3/img/background-default.svg');
 	assert.deepEqual(select({ url: '', video: true }), {
 		url: '/luci-static/no0bmaterial3/background/local.mp4', mime: 'video/mp4'
 	});
@@ -314,7 +314,7 @@ jsonfilter() { return 1; }
 		writeFileSync(script, source.replace(imports, stub)
 			.replace('WGET=/usr/libexec/wget-ssl', `WGET="${downloader}"`)
 			.replace('CACHE="/var/run/no0bmaterial3_${WEB_PIC_SRC}.url"', 'CACHE="$TEST_CACHE"')
-			.replace('WRLOCK="/var/lock/no0bmaterial3_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
+			.replace('WRLOCK="/var/run/no0bmaterial3_${WEB_PIC_SRC}.lock"', 'WRLOCK="$TEST_LOCK"'));
 		for (const wallpaper of ['unsplash', 'unsplash_123']) {
 			const output = execFileSync('sh', [script, 'call', 'get_url'], {
 				input: '{}\n', encoding: 'utf8',

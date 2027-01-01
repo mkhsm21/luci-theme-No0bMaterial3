@@ -405,6 +405,9 @@ header .showSide {
 }
 footer {
   padding: 1rem;
+  padding-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+  padding-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
   font-size: 0.875rem;
   color: #aaa;
   text-align: right;
@@ -532,7 +535,7 @@ span.spinning {
   border: 0;
   border-radius: var(--radius-panel) !important;
   background-color: var(--surface-raised);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 2px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--section-shadow);
   text-shadow: none;
 }
 .alert.error,
@@ -1557,7 +1560,7 @@ input:is([type="checkbox"], [type="radio"]):disabled {
 }
 .cbi-section-node-tabbed {
   margin-top: 0;
-  border: 0 solid #d4d4d4;
+  border: 0 solid var(--md-sys-color-outline-variant);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
 }
 .cbi-section-node-tabbed > [data-tab-title] {
@@ -2087,7 +2090,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   display: none;
 }
 .cbi-dropdown > ul > li[display]:not([display="0"]) {
-  border-left: thin solid #ccc;
+  border-left: thin solid var(--md-sys-color-outline-variant);
 }
 .cbi-dropdown[empty] > ul {
   max-width: 1px;
@@ -2319,7 +2322,7 @@ body:not(.Interfaces) .cbi-rowstyle-2:first-child {
   overscroll-behavior: contain;
   transition: opacity 0.125s ease-in;
   opacity: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 70%, transparent);
   -webkit-overflow-scrolling: touch;
 }
 .modal {
@@ -2650,7 +2653,7 @@ code {
 }
 #syslog {
   font-size: small;
-  font-family: 'Google Sans';
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   line-height: 1.25;
   overflow-y: hidden;
   width: 100%;
@@ -2814,7 +2817,7 @@ code {
 #iwsvg2,
 #bwsvg {
   background-color: var(--surface-color);
-  border: thin solid #d4d4d4 !important;
+  border: thin solid var(--md-sys-color-outline-variant) !important;
 }
 #iwsvg {
   border-top: 0 !important;
@@ -2885,7 +2888,7 @@ code {
 .zonebadge .ifacebadge {
   margin: 0.1rem 0.2rem;
   padding: 0.2rem 0.3rem;
-  border: thin solid #6c6c6c;
+  border: thin solid var(--md-sys-color-outline-variant);
 }
 .zonebadge > input[type="text"] {
   min-width: 10rem;
@@ -2961,7 +2964,7 @@ td.cbi-value-field var,
 }
 .cbi-optionals {
   padding: 1rem 1rem 0 1rem;
-  border-top: thin solid #ccc;
+  border-top: thin solid var(--md-sys-color-outline-variant);
 }
 .cbi-dropdown-container {
   position: relative;
@@ -2982,7 +2985,7 @@ span[data-tooltip] .label {
   position: absolute;
   z-index: 1000;
   inset-inline-start: -10000px;
-  box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px var(--accent-shadow-color);
+  box-shadow: 3px 4px 8px var(--accent-shadow-color);
   border-radius: var(--radius-panel);
   background: var(--surface-color);
   white-space: pre;
@@ -3058,7 +3061,7 @@ label[data-index][data-depends] {
   height: 100%;
   content: "";
   top: 0;
-  background-color: rgba(0, 0, 0, 0.56);
+  background-color: color-mix(in srgb, var(--md-sys-color-scrim) 56%, transparent);
   transition: opacity 0.15s ease;
 }
 .darkMask.active {
@@ -3076,10 +3079,10 @@ label[data-index][data-depends] {
   width: 100%;
   padding: 8.5px;
   white-space: pre;
-  color: #eee;
-  background-color: #101010;
+  color: var(--md-sys-color-inverse-on-surface);
+  background-color: var(--md-sys-color-inverse-surface);
   border-radius: var(--radius-panel);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 2px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--md-sys-elevation-level1);
 }
 input[name="ping"],
 input[name="traceroute"],
@@ -3853,6 +3856,161 @@ pre.command-output {
   align-items: center;
   gap: 0.5rem;
 }
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] {
+  --tile-free: var(--md-sys-color-surface-container);
+  --tile-text: var(--md-sys-color-on-surface);
+  --tile-text-on-active: var(--md-sys-color-on-primary);
+  --iface-head-bg: var(--md-sys-color-surface-container-high);
+  --border-color-low: var(--md-sys-color-surface-container-low);
+  --border-color-soft: var(--md-sys-color-outline-variant);
+  --border-color-medium: var(--md-sys-color-outline-variant);
+  --border-color-strong: var(--md-sys-color-outline);
+  --tile-border: var(--md-sys-color-outline-variant);
+  --badge-text: var(--md-sys-color-on-surface);
+  --badge-border: var(--md-sys-color-outline-variant);
+  --badge-shadow: transparent;
+  --multiselect-bg: var(--md-sys-color-surface-container-low);
+  --multiselect-text: var(--md-sys-color-on-surface);
+  --multiselect-border: var(--md-sys-color-outline);
+  --multiselect-selected-bg: var(--md-sys-color-primary-container);
+  --multiselect-selected-text: var(--md-sys-color-on-primary-container);
+  --multiselect-hover-bg: var(--md-sys-color-surface-container-high);
+  --cron-minute: var(--md-sys-color-primary-container);
+  --cron-hour: var(--md-sys-color-secondary-container);
+  --cron-day: var(--md-sys-color-tertiary-container);
+  --cron-month: var(--md-sys-color-surface-container-high);
+  --cron-weekday: var(--md-sys-color-error-container);
+  min-width: 0;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #view .cbi-map {
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .ifacebox {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  box-sizing: border-box;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .ifacebox-head {
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+  font-weight: 600;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-minute-head {
+  background: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-hour-head {
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-day-head {
+  background: var(--md-sys-color-tertiary-container) !important;
+  color: var(--md-sys-color-on-tertiary-container) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-month-head {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-weekday-head {
+  background: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  border: 1px solid var(--md-sys-color-outline) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  font: inherit;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-color: var(--md-sys-color-primary) !important;
+  box-shadow: none !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect option,
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect option:checked,
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect option:hover {
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-badge {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: none !important;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_preview {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 2.5rem !important;
+  max-height: none !important;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_preview_text,
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_command_input,
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_human_text {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_preview_text {
+  font-family: var(--md-sys-typescale-technical-font-family);
+  font-variant-numeric: tabular-nums;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] #cron_human_text {
+  min-height: 4rem;
+  resize: vertical;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-actions .cbi-button {
+  min-width: min(100%, 10rem);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+@media (max-width: 48rem) {
+  html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-actions {
+    justify-content: stretch;
+  }
+  html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-actions .cbi-button {
+    flex: 1 1 100%;
+  }
+  html[data-argon-mode] body[data-page^="admin-system-crontab-wizard"] .cron-multiselect {
+    min-height: 8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-system-crontab-wizard"] .cron-multiselect,
+  body[data-page^="admin-system-crontab-wizard"] .cron-badge,
+  body[data-page^="admin-system-crontab-wizard"] .ifacebox {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 [data-page="admin-system-partexp"] .cbi-section,
 [data-page="admin-system-partexp-global"] .cbi-section {
   padding: var(--field-gap) 0;
@@ -4578,6 +4736,143 @@ pre.command-output {
   unicode-bidi: isolate;
   text-align: start;
 }
+body[data-page^="admin-network-bandix_plus"] .bplus-page,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-light,
+body[data-page^="admin-network-bandix_plus"] .bplus-page.theme-dark {
+  --bplus-bg: var(--md-sys-color-surface);
+  --bplus-card: var(--md-sys-color-surface-container);
+  --bplus-text: var(--md-sys-color-on-surface);
+  --bplus-sub: var(--md-sys-color-on-surface-variant);
+  --bplus-border: var(--md-sys-color-outline-variant);
+  --bplus-accent: var(--md-sys-color-primary);
+  --bplus-up: var(--md-sys-color-tertiary);
+  --bplus-down: var(--md-sys-color-primary);
+  --bplus-up-v4: var(--md-sys-color-tertiary);
+  --bplus-up-v6: var(--md-sys-color-tertiary);
+  --bplus-down-v4: var(--md-sys-color-primary);
+  --bplus-down-v6: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-card,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-panel,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-section {
+  min-width: 0;
+  max-width: 100%;
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--md-sys-shape-corner-medium);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table td,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-rules-table td,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table th,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-guest-whitelist-table td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-status-down-notice {
+  border-color: var(--md-sys-color-error);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-badge,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-header-badge {
+  border-radius: var(--md-sys-shape-corner-full);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-overview-head-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-text,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-select,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .cbi-input-textarea,
+body[data-page^="admin-network-bandix_plus"] .bplus-page input,
+body[data-page^="admin-network-bandix_plus"] .bplus-page select,
+body[data-page^="admin-network-bandix_plus"] .bplus-page textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table--devices {
+  table-layout: auto;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table--devices td.bplus-device-actions {
+  min-width: 12rem;
+  overflow: visible;
+  white-space: nowrap;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-overlay,
+body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-panel {
+  max-width: 72rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .table-wrapper {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-table {
+    min-width: 36rem;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-overview-head-tools {
+    flex-wrap: wrap;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar .cbi-input-text,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-trend-toolbar .cbi-input-select,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar .cbi-input-text,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-device-toolbar .cbi-input-select {
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-overlay,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page .bplus-modal-panel {
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *::before,
+  body[data-page^="admin-network-bandix_plus"] .bplus-page *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 [data-page="admin-network-dns"] input[type="text"],
 [data-page="admin-network-dns"] .cbi-section-descr code,
 [data-page="admin-network-dns"] .cbi-value-description code {
@@ -5236,6 +5531,35 @@ pre.command-output {
     max-inline-size: 100%;
   }
 }
+body[data-page^="admin-status-overview"] {
+  --app-id-font-color: var(--md-sys-color-on-surface);
+  --app-id-font-shadow: transparent;
+  --app-id-connected-color: var(--md-sys-color-success-container);
+  --app-id-disconnected-color: var(--md-sys-color-error-container);
+  --app-id-undefined-color: var(--md-sys-color-surface-container-high);
+}
+body[data-page^="admin-status-overview"] .id-label-status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-status-overview"] .id-connected {
+  border-color: var(--md-sys-color-success) !important;
+  background: var(--md-sys-color-success-container) !important;
+  color: var(--md-sys-color-on-success-container) !important;
+}
+body[data-page^="admin-status-overview"] .id-disconnected {
+  border-color: var(--md-sys-color-error) !important;
+  background: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+}
 [data-page="admin-status-realtime"] .cbi-section > div:has(> svg),
 [data-page="admin-status-realtime-load"] .cbi-section > div:has(> svg),
 [data-page="admin-status-realtime-bandwidth"] .cbi-section > div:has(> svg),
@@ -5881,6 +6205,646 @@ pre.command-output {
 #cbi-smartdns .cbi-section-node {
   padding: 16px;
 }
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner:not(.plain) {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner .tt-name {
+  color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner .tt-sub {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner a,
+body[data-page^="admin-services-tomato-tunnel"] .tt-banner a:hover {
+  color: var(--md-sys-color-primary) !important;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-box,
+body[data-page^="admin-services-tomato-tunnel"] .tt-stat,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chart,
+body[data-page^="admin-services-tomato-tunnel"] .tt-ubox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-plist,
+body[data-page^="admin-services-tomato-tunnel"] .tt-found {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  opacity: 1;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile:hover:not(.dis):not(.cur) {
+  border-color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile.cur {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-tile.sw {
+  border-color: var(--md-sys-color-secondary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-ok,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.ok,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.good {
+  color: var(--md-sys-color-success);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-busy,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.warn,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.mid,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.warn {
+  color: var(--md-sys-color-warning);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bad,
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.err,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat.bad,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.bad {
+  color: var(--md-sys-color-error);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-l.msg,
+body[data-page^="admin-services-tomato-tunnel"] .tt-dl {
+  color: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-ul {
+  color: var(--md-sys-color-tertiary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-okc {
+  color: var(--md-sys-color-success);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox,
+body[data-page^="admin-services-tomato-tunnel"] .tt-mono,
+body[data-page^="admin-services-tomato-tunnel"] .tt-baxis,
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat {
+  font-family: var(--md-sys-typescale-technical-font-family) !important;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log,
+body[data-page^="admin-services-tomato-tunnel"] .tt-logbox {
+  border-radius: var(--md-sys-shape-corner-medium) !important;
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-log {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cd,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cd,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cda {
+  stroke: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cu,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cu,
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cua {
+  stroke: var(--md-sys-color-tertiary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cda {
+  fill: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox path.tt-cua {
+  fill: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-chartbox .tt-cg line {
+  stroke: var(--md-sys-color-outline-variant);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bars {
+  border-color: var(--md-sys-color-outline);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar:hover i,
+body[data-page^="admin-services-tomato-tunnel"] .tt-bar.sel i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-lat,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.warn,
+body[data-page^="admin-services-tomato-tunnel"] .tt-exp.bad {
+  border-color: currentColor;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-qbar {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-qbar i {
+  background: var(--md-sys-color-primary);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-state,
+body[data-page^="admin-services-tomato-tunnel"] .tt-stat .tt-sv {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-table,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap table {
+  max-width: 100%;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-value-field input,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-value-field select,
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap textarea.cbi-input-textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .cbi-button {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-grid,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-stats,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-ugrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-banner {
+    max-width: 100%;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-log,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-logbox {
+    max-height: 55vh;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-actions {
+    flex-wrap: wrap;
+  }
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap .tt-actions .cbi-button {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *::before,
+  body[data-page^="admin-services-tomato-tunnel"] .tt-wrap *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span[style*="success-color-high"] {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--md-sys-color-success);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container) !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span[style*="error-color-high"] {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container) !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+body[data-page^="admin-services-adguardhome"] .cbi-value-field output span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-adguardhome"] .cbi-value-field output {
+    flex-wrap: wrap;
+  }
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field textarea,
+body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  font-size: var(--md-sys-typescale-body-small-font-size);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  overflow-wrap: normal;
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field textarea:focus-visible,
+body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-dynlist,
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-dropdown,
+body[data-page^="admin-services-nikki"] .cbi-value-field .cbi-input-select {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-services-nikki"] .cbi-section-table,
+body[data-page^="admin-services-nikki"] .table {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-services-nikki"] .cbi-modal {
+  max-width: 56rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-nikki"] .cbi-value-field textarea,
+  body[data-page^="admin-services-nikki"] textarea.cbi-input-textarea {
+    max-height: 58vh;
+    font-size: 0.75rem;
+  }
+  body[data-page^="admin-services-nikki"] .cbi-modal {
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
+body[data-page="admin-services-remote"] #remote-root {
+  --r-bg: var(--md-sys-color-surface);
+  --r-card-bg: var(--md-sys-color-surface-container);
+  --r-border: var(--md-sys-color-outline-variant);
+  --r-text: var(--md-sys-color-on-surface);
+  --r-text-muted: var(--md-sys-color-on-surface-variant);
+  --r-tab-text: var(--md-sys-color-on-surface-variant);
+  --r-tab-hover: var(--md-sys-color-surface-container-high);
+  --r-input-bg: var(--md-sys-color-surface-container-low);
+  --r-input-border: var(--md-sys-color-outline);
+  --r-input-text: var(--md-sys-color-on-surface);
+  --r-log-bg: var(--md-sys-color-surface-container-high);
+  --r-log-text: var(--md-sys-color-on-surface);
+  --r-accent: var(--md-sys-color-primary);
+  --r-accent-soft: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  --r-shadow: 0 1px 3px color-mix(in srgb, var(--md-sys-color-on-surface) 9%, transparent);
+  --inf-grad: var(--md-sys-color-primary);
+  --inf-grad-ui: var(--md-sys-color-primary-container);
+  --inf-glow: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-hero {
+  background: var(--md-sys-color-primary-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: none;
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page="admin-services-remote"] #remote-root .r-hero-title,
+body[data-page="admin-services-remote"] #remote-root .r-hero-sub {
+  color: var(--md-sys-color-on-primary-container);
+}
+body[data-page="admin-services-remote"] #remote-root .r-pill {
+  background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 22%, transparent);
+  color: var(--md-sys-color-on-primary-container);
+  backdrop-filter: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-dot-on {
+  background: var(--md-sys-color-success);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-dot-off {
+  background: var(--md-sys-color-error);
+}
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini {
+  min-width: 2.5rem;
+  min-height: 2.5rem !important;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: 1px solid transparent;
+}
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini:hover {
+  background: var(--md-sys-color-primary);
+  filter: brightness(0.94);
+}
+body[data-page="admin-services-remote"] #remote-root .r-tabs-bar {
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-full, 999px);
+  font-family: inherit;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab:hover {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab.active > span {
+  background: color-mix(in srgb, var(--md-sys-color-on-primary) 16%, transparent) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: color-mix(in srgb, var(--md-sys-color-on-primary) 28%, transparent) !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--r-shadow);
+}
+body[data-page="admin-services-remote"] #remote-root .r-card-head {
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-card-title {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-grid,
+body[data-page="admin-services-remote"] #remote-root .r-meta-grid {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+body[data-page="admin-services-remote"] #remote-root .r-field {
+  min-width: 0;
+}
+body[data-page="admin-services-remote"] #remote-root .r-field label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-field input:not([type="checkbox"]):not([type="radio"]),
+body[data-page="admin-services-remote"] #remote-root .r-field select,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+}
+body[data-page="admin-services-remote"] #remote-root .r-field input:focus,
+body[data-page="admin-services-remote"] #remote-root .r-field select:focus,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+  outline: none;
+}
+body[data-page="admin-services-remote"] #remote-root .r-switch {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] #remote-root .r-switch input:checked,
+body[data-page="admin-services-remote"] #remote-root .r-switch input[type="checkbox"]:checked {
+  background: var(--md-sys-color-primary) !important;
+}
+body[data-page="admin-services-remote"] #remote-root .r-pass-eye {
+  right: auto;
+  left: auto;
+  inset-inline-end: 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-meta-box,
+body[data-page="admin-services-remote"] #remote-root .r-list-item {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow-wrap: anywhere;
+}
+body[data-page="admin-services-remote"] #remote-root .r-meta-lbl {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] #remote-root .r-log-box,
+body[data-page="admin-services-remote"] #remote-root #ts-update-logs {
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-family: var(--md-sys-typescale-technical-font-family);
+  overflow-wrap: anywhere;
+}
+body[data-page="admin-services-remote"] #remote-root .r-tab:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-copy-mini:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field input:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field select:focus-visible,
+body[data-page="admin-services-remote"] #remote-root .r-field textarea:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop {
+  --m-bg: var(--md-sys-color-surface-container-low);
+  --m-card: var(--md-sys-color-surface-container);
+  --m-sub: var(--md-sys-color-surface-container-low);
+  --m-sky: var(--md-sys-color-primary-container);
+  --m-sky-bd: var(--md-sys-color-outline-variant);
+  --m-track: var(--md-sys-color-surface-container-high);
+  --m-border: var(--md-sys-color-outline-variant);
+  --m-input-bd: var(--md-sys-color-outline);
+  --m-text: var(--md-sys-color-on-surface);
+  --m-muted: var(--md-sys-color-on-surface-variant);
+  --m-btn-sec-bg: var(--md-sys-color-surface-container-high);
+  --m-btn-sec-tx: var(--md-sys-color-on-surface);
+  --m-btn-sec-bd: var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  box-shadow: var(--r-shadow);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="text"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="password"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop input[type="number"],
+body[data-page="admin-services-remote"] .ra-modal-backdrop select {
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline) !important;
+  border-radius: var(--md-sys-shape-corner-small) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop input:focus,
+body[data-page="admin-services-remote"] .ra-modal-backdrop select:focus {
+  border-color: var(--md-sys-color-primary) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sec,
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sub {
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-sec-sky {
+  background: var(--md-sys-color-primary-container);
+  border-color: var(--md-sys-color-outline);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-title {
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-desc {
+  color: var(--md-sys-color-on-surface-variant);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-ok {
+  background: var(--md-sys-color-success-container);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-success-container);
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-info {
+  background: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-warn {
+  background: var(--md-sys-color-warning-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-pill-err {
+  background: var(--md-sys-color-error-container) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-pri,
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-tg {
+  background: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-out {
+  background: var(--md-sys-color-surface) !important;
+  color: var(--md-sys-color-primary) !important;
+  border-color: var(--md-sys-color-outline) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-sec {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-btn-del {
+  background: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+  border-color: var(--md-sys-color-error) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-m-switch:checked {
+  background: var(--md-sys-color-primary) !important;
+}
+body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-close {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: var(--md-sys-color-outline-variant);
+}
+body[data-page="admin-services-remote"] .ra-foot-pills a {
+  transition: filter 0.15s, transform 0.15s;
+}
+@media (max-width: 48rem) {
+  body[data-page="admin-services-remote"] #remote-root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-hero {
+    align-items: stretch;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-hero-pills {
+    width: 100%;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tabs-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tab {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-grid,
+  body[data-page="admin-services-remote"] #remote-root .r-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[data-page="admin-services-remote"] .ra-modal-backdrop {
+    padding: 0.5rem !important;
+    align-items: flex-start !important;
+  }
+  body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 1rem);
+    padding: 1rem !important;
+    border-radius: var(--md-sys-shape-corner-large) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="admin-services-remote"] #remote-root *,
+  body[data-page="admin-services-remote"] #remote-root *::before,
+  body[data-page="admin-services-remote"] #remote-root *::after,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *::before,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  body[data-page="admin-services-remote"] #remote-root .r-card,
+  body[data-page="admin-services-remote"] #remote-root .r-tabs-bar,
+  body[data-page="admin-services-remote"] #remote-root .r-meta-box,
+  body[data-page="admin-services-remote"] #remote-root .r-list-item,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop .ra-modal-card {
+    border: 1px solid CanvasText;
+  }
+  body[data-page="admin-services-remote"] #remote-root .r-tab.active {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  body[data-page="admin-services-remote"] #remote-root :focus-visible,
+  body[data-page="admin-services-remote"] .ra-modal-backdrop :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
 #cbi-docker .cbi-section .cbi-section-node {
   box-sizing: border-box;
   padding: 16px;
@@ -6387,16 +7351,16 @@ pre.command-output {
   border: 1px solid var(--oc-border);
   background-color: var(--oc-control-bg);
   border-radius: var(--radius-panel);
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
   box-shadow: none;
 }
 [data-page^="admin-services-openclash"] #debug-rc-output > textarea {
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
 }
 [data-page^="admin-services-openclash"] .CodeMirror,
 [data-page^="admin-services-openclash"] .cm-editor {
   font-size: inherit;
-  font-family: 'Google Sans' !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
 }
 [data-page^="admin-services-openclash"] .cbi-button-up,
 [data-page^="admin-services-openclash"] .cbi-button-down {
@@ -7011,6 +7975,352 @@ pre.command-output {
     animation: none !important;
   }
 }
+body[data-page^="admin-modem-3ginfo-lite"] .table,
+body[data-page^="admin-modem-3ginfo-lite"] table.table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tr,
+body[data-page^="admin-modem-3ginfo-lite"] table.table > tr,
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr {
+  min-width: 0;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tr > .td,
+body[data-page^="admin-modem-3ginfo-lite"] table.table > tr > td,
+body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr > .td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table .td.left {
+  min-width: 0;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-3ginfo-lite"] .table .ifacebadge,
+body[data-page^="admin-modem-3ginfo-lite"] .table .ifacebox-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar::after {
+  max-width: 100%;
+  white-space: nowrap;
+}
+body[data-page^="admin-modem-3ginfo-lite"] #modc {
+  max-width: 100%;
+}
+body[data-page^="admin-modem-3ginfo-lite"] .cbi-modal {
+  width: 600px;
+  max-width: 600px;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-3ginfo-lite"] .table > .tr > .td,
+  body[data-page^="admin-modem-3ginfo-lite"] table.table > tr > td,
+  body[data-page^="admin-modem-3ginfo-lite"] .table > .tbody > .tr > .td {
+    padding-inline: 0.625rem;
+  }
+  body[data-page^="admin-modem-3ginfo-lite"] .cbi-progressbar {
+    min-width: 0;
+  }
+  body[data-page^="admin-modem-3ginfo-lite"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+}
+body[data-page^="admin-modem-modemdata"] {
+  --connection-connected-bg: var(--md-sys-color-success-container);
+  --connection-disconnected-bg: var(--md-sys-color-surface-container-high);
+  --connection-text: var(--md-sys-color-on-surface);
+  --signal-excellent-bg: var(--md-sys-color-success-container);
+  --signal-good-bg: var(--md-sys-color-warning-container);
+  --signal-fair-bg: var(--md-sys-color-warning-container);
+  --signal-poor-bg: var(--md-sys-color-error-container);
+  --signal-nodata-bg: var(--md-sys-color-surface-container-high);
+  --signal-text-light: var(--md-sys-color-on-surface);
+  --signal-text-dark: var(--md-sys-color-on-surface);
+  --modemdata-card-bg: var(--md-sys-color-surface-container);
+  --modemdata-card-border: var(--md-sys-color-outline-variant);
+  --modemdata-text-primary: var(--md-sys-color-on-surface);
+  --modemdata-text-secondary: var(--md-sys-color-on-surface-variant);
+}
+body[data-page^="admin-modem-modemdata"] .connection-status,
+body[data-page^="admin-modem-modemdata"] .signal-badge {
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: none;
+  text-shadow: none;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--excellent {
+  color: var(--md-sys-color-on-success-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--good,
+body[data-page^="admin-modem-modemdata"] .signal-badge--fair {
+  color: var(--md-sys-color-on-warning-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--poor {
+  color: var(--md-sys-color-on-error-container) !important;
+}
+body[data-page^="admin-modem-modemdata"] .signal-badge--nodata {
+  color: var(--md-sys-color-on-surface) !important;
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox {
+  min-width: min(100%, 14rem);
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox-body {
+  min-width: 0;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
+}
+body[data-page^="admin-modem-modemdata"] .ifacebox-body .ifacebadge {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .table,
+body[data-page^="admin-modem-modemdata"] table.table {
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page^="admin-modem-modemdata"] .table th,
+body[data-page^="admin-modem-modemdata"] .table td,
+body[data-page^="admin-modem-modemdata"] .table .th,
+body[data-page^="admin-modem-modemdata"] .table .td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .table .td.left p code {
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  background: var(--md-sys-color-surface-container-high) !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-modemdata"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-modemdata"] .cbi-modal {
+  width: 600px;
+  max-width: 600px !important;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-modemdata"] #mselect {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--md-sys-shape-corner-small);
+  border-color: var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-modemdata"] #cmd_modal_output {
+  max-width: 100%;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  background: var(--md-sys-color-surface-container-low) !important;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  overflow: auto;
+}
+html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] .connection-status,
+html[data-argon-mode="dark"] body[data-page^="admin-modem-modemdata"] .signal-badge {
+  border-color: var(--md-sys-color-outline-variant);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) body[data-page^="admin-modem-modemdata"] .connection-status,
+  html:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) body[data-page^="admin-modem-modemdata"] .signal-badge {
+    border-color: var(--md-sys-color-outline-variant);
+  }
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-modemdata"] .ifacebox {
+    min-width: min(100%, 14rem);
+    flex: 1 1 100%;
+    margin: 0.5rem 0;
+  }
+  body[data-page^="admin-modem-modemdata"] .table .td.left p code {
+    white-space: pre-wrap !important;
+  }
+  body[data-page^="admin-modem-modemdata"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem) !important;
+    margin-inline: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-modemdata"] .signal-badge,
+  body[data-page^="admin-modem-modemdata"] .connection-status,
+  body[data-page^="admin-modem-modemdata"] .table .td.left:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: auto;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable td {
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  text-align: start !important;
+  vertical-align: middle !important;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-bottom: 0 !important;
+  background: var(--md-sys-color-surface-container) !important;
+  color: var(--md-sys-color-on-surface);
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable tr:nth-child(odd) td {
+  background: var(--md-sys-color-surface-container-low) !important;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th {
+  background: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .checker {
+  width: 2.75rem !important;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .sms-row-icon {
+  opacity: 1;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .sms-row-icon img {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .smscommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .atcommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .ussdcommand-output,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] pre#ans,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #forward-status {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  font-family: var(--md-sys-typescale-technical-font-family);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #smstext,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #cmdvalue,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #phonenumber,
+body[data-page^="admin-modem-luci-app-sms-tool-js"] #tk {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .pager {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .modem-display-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+  width: 44rem;
+  max-width: 44rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+/*
+ * readsms.js appends unscoped "th, td" and "td input[type=checkbox]" rules to
+ * document.head. LuCI can navigate without a full reload, so neutralize that
+ * leak on other routes while keeping the SMS page's own table styling.
+ */
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) th,
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td {
+  padding: 0.5em !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+body:not([data-page^="admin-modem-luci-app-sms-tool-js"]) table:not(#smsTable) td input[type="checkbox"] {
+  float: none !important;
+  margin: 0 !important;
+}
+@media (max-width: 48rem) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable th,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable td {
+    min-width: 5rem;
+    padding: 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable .message {
+    min-width: 12rem;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    margin-inline: 0.5rem;
+  }
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .pager {
+    gap: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .sms-row-icon,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] #smsTable,
+  body[data-page^="admin-modem-luci-app-sms-tool-js"] .cbi-modal {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 .node-services-vssr .block,
 .node-services-vssr .cbi-section-table-row {
   color: var(--text-strong);
@@ -7486,6 +8796,26 @@ pre.command-output {
   }
 }
 @media screen and (max-width: 768px) {
+  header .fill .container {
+    padding-inline-start: calc(var(--page-gutter) + env(safe-area-inset-left, 0px));
+    padding-inline-end: calc(var(--page-gutter) + env(safe-area-inset-right, 0px));
+    padding-block-start: env(safe-area-inset-top, 0px);
+  }
+  .main-left {
+    inset-block-start: 0;
+    inset-block-end: 0;
+    height: auto;
+    box-sizing: border-box;
+    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline-start: env(safe-area-inset-left, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
+  }
+  .main-right > #maincontent > .container {
+    margin-inline-start: calc(var(--page-gutter) + env(safe-area-inset-left, 0px));
+    margin-inline-end: calc(var(--page-gutter) + env(safe-area-inset-right, 0px));
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
   .main-left {
     position: fixed;
     inset-inline-start: 0;

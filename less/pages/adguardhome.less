@@ -1,0 +1,41 @@
+// out: false
+// Scoped compatibility for the native LuCI AdGuard Home configuration view.
+body[data-page^="admin-services-adguardhome"] {
+  .cbi-value-field output {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .cbi-value-field output span[style*="success-color-high"] {
+    padding: .25rem .625rem;
+    border: 1px solid var(--md-sys-color-success);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container) !important;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .cbi-value-field output span[style*="error-color-high"] {
+    padding: .25rem .625rem;
+    border: 1px solid var(--md-sys-color-error);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container) !important;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .cbi-value-field output span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 48rem) {
+  body[data-page^="admin-services-adguardhome"] {
+    .cbi-value-field output {
+      flex-wrap: wrap;
+    }
+  }
+}

@@ -58,6 +58,13 @@ ucode_luci_module_paths="$PWD/root/usr/share/ucode/luci/*.uc"
 # Rebuild assets into an isolated directory and compare every shipped file.
 sh tools/build-theme-assets.sh "$tmpdir/no0bmaterial3"
 
+# Preserve the generated static assets when the caller requests diagnostic output.
+# This is source QA evidence only; it does not build IPK/APK packages.
+if [ -n "${NO0BMATERIAL3_ASSET_OUTPUT:-}" ]; then
+        mkdir -p "$NO0BMATERIAL3_ASSET_OUTPUT"
+        cp -R "$tmpdir/no0bmaterial3/." "$NO0BMATERIAL3_ASSET_OUTPUT/"
+fi
+
 for asset in css/base.css css/admin.css css/cascade.css css/material3-tokens.css js-version; do
         cmp \
                 "htdocs/luci-static/no0bmaterial3/$asset" \

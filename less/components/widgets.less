@@ -4,7 +4,7 @@
 #iwsvg2,
 #bwsvg {
   background-color: var(--surface-color);
-  border: thin solid #d4d4d4 !important;
+  border: thin solid var(--md-sys-color-outline-variant) !important;
 }
 
 #iwsvg {
@@ -20,8 +20,6 @@
   border-radius: var(--radius-panel);
   min-width: 100px;
   background-color: var(--iface-bg);
-  // border-bottom: thin solid #ccc;
-  // box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 2px rgba(0, 0, 0, .2);
 }
 
 .ifacebox-head {
@@ -91,7 +89,7 @@
 .zonebadge .ifacebadge {
   margin: .1rem .2rem;
   padding: .2rem .3rem;
-  border: thin solid #6c6c6c;
+  border: thin solid var(--md-sys-color-outline-variant);
 }
 
 .zonebadge>input[type="text"] {
@@ -184,7 +182,7 @@ td.cbi-value-field var,
 
 .cbi-optionals {
   padding: 1rem 1rem 0 1rem;
-  border-top: thin solid #ccc;
+  border-top: thin solid var(--md-sys-color-outline-variant);
 }
 
 .cbi-dropdown-container {
@@ -209,7 +207,7 @@ span[data-tooltip] .label {
   position: absolute;
   z-index: 1000;
   inset-inline-start: -10000px;
-  box-shadow: 0 3px 9px rgba(50, 50, 9, 0), 3px 4px 8px var(--accent-shadow-color);
+  box-shadow: 3px 4px 8px var(--accent-shadow-color);
   border-radius: var(--radius-panel);
   background: var(--surface-color);
   white-space: pre;
@@ -301,7 +299,7 @@ label[data-index][data-depends] {
   height: 100%;
   content: "";
   top: 0;
-  background-color: rgba(0, 0, 0, .56);
+  background-color: color-mix(in srgb, var(--md-sys-color-scrim) 56%, transparent);
   transition: opacity .15s ease;
 
   &.active {
@@ -321,10 +319,10 @@ label[data-index][data-depends] {
   width: 100%;
   padding: 8.5px;
   white-space: pre;
-  color: #eee;
-  background-color: #101010;
+  color: var(--md-sys-color-inverse-on-surface);
+  background-color: var(--md-sys-color-inverse-surface);
   border-radius: var(--radius-panel);
-  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .16), 0 0 2px 0 rgba(0, 0, 0, .12);
+  box-shadow: var(--md-sys-elevation-level1);
 }
 
 input[name="ping"],

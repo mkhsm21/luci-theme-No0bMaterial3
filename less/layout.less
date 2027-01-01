@@ -508,6 +508,9 @@ header .showSide {
 
 footer {
     padding: 1rem;
+    padding-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+    padding-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+    padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
     font-size: 0.875rem;
     color: #aaa;
     text-align: right;

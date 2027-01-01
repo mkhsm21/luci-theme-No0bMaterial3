@@ -4,6 +4,7 @@ on:
   push:
     branches: [master, '3.0']
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_call:
 
 permissions:
@@ -26,6 +27,10 @@ jobs:
             ucode_commit: 'b885dd0fe1e974551fb1233ca5f3aa74d80b74d9'
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - uses: actions/setup-node@v7
         with:
@@ -53,7 +58,18 @@ jobs:
           cmake --build "$ucode_dir/build" --target ucode fs_lib math_lib -j2
 
       - name: Check templates, scripts, styles, and behavior
+        id: source_check
         env:
           OPENWRT_RELEASE: ${{ matrix.openwrt_release }}
+          NO0BMATERIAL3_ASSET_OUTPUT: ${{ runner.temp }}/no0bmaterial3-generated-assets
         run: |
           UCODE_BIN="$RUNNER_TEMP/no0bmaterial3-ucode-$OPENWRT_RELEASE/build/ucode" sh .github/scripts/check_theme.sh
+
+      - name: Upload generated stylesheets for source audit
+        if: always() && matrix.openwrt_release == '24.10.8'
+        uses: actions/upload-artifact@v7
+        with:
+          name: no0bmaterial3-generated-source-assets
+          path: ${{ runner.temp }}/no0bmaterial3-generated-assets/*
+          if-no-files-found: ignore
+          retention-days: 3

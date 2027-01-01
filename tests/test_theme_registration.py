@@ -1,4 +1,4 @@
-"""The theme is registered on install without changing LuCI's active theme."""
+"""The theme registration default is safe and the runtime postinst refreshes LuCI."""
 
 from pathlib import Path
 import os
@@ -59,10 +59,75 @@ exit 0
         calls = self.run_registration("/luci-static/no0bmaterial3")
         self.assertEqual(calls, ["-q get luci.themes.No0bMaterial3"])
 
-    def test_uses_openwrt_default_postinst_instead_of_a_custom_hook(self):
+    def test_runtime_postinst_relies_on_standard_defaults_and_refreshes_luci(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("define Package/luci-theme-no0bmaterial3/postinst", makefile)
+        self.assertIn('[ -n "$${IPKG_INSTROOT}" ] || {', makefile)
+        self.assertNotIn(
+            "/etc/uci-defaults/luci-theme-no0bmaterial3 || exit 1", makefile
+        )
+        self.assertIn("default_postinst", makefile)
+        self.assertIn("rm -f /tmp/luci-indexcache.*", makefile)
+        self.assertIn("/etc/init.d/rpcd reload", makefile)
         self.assertIn("include $(TOPDIR)/feeds/luci/luci.mk", makefile)
+        self.assertLess(
+            makefile.index("define Package/luci-theme-no0bmaterial3/postinst"),
+            makefile.index("include $(TOPDIR)/feeds/luci/luci.mk"),
+        )
         self.assertFalse((ROOT / "ipkg/postinst").exists())
+
+    def test_postinst_runs_cache_refresh_only_outside_root_staging(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        newline = chr(10)
+        start = makefile.index("define Package/luci-theme-no0bmaterial3/postinst")
+        macro = makefile[start:].split(newline, 1)[1].split(newline + "endef", 1)[0]
+        script = macro.replace("$$", "$")
+        self.assertIn('[ -n "${IPKG_INSTROOT}" ] || {', script)
+        self.assertNotIn("/etc/uci-defaults/luci-theme-no0bmaterial3", script)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            log = directory / "postinst.log"
+            script = script.replace(
+                "rm -f /tmp/luci-indexcache.*",
+                'echo index-cache-cleared >> "$POSTINST_LOG"',
+            )
+            script = script.replace(
+                "rm -rf /tmp/luci-modulecache/",
+                'echo module-cache-cleared >> "$POSTINST_LOG"',
+            )
+            script = script.replace(
+                "/etc/init.d/rpcd reload 2>/dev/null",
+                'echo rpcd-reloaded >> "$POSTINST_LOG"',
+            )
+
+            staging_env = os.environ.copy()
+            staging_env.update({
+                "IPKG_INSTROOT": str(directory / "image-root"),
+                "POSTINST_LOG": str(log),
+            })
+            staged = subprocess.run(
+                ["sh", "-c", script], env=staging_env,
+                capture_output=True, text=True, check=False
+            )
+            self.assertEqual(staged.returncode, 0, staged.stderr)
+            self.assertFalse(log.exists(), "image staging must not change the build host")
+
+            runtime_env = os.environ.copy()
+            runtime_env.update({"IPKG_INSTROOT": "", "POSTINST_LOG": str(log)})
+            runtime = subprocess.run(
+                ["sh", "-c", script], env=runtime_env,
+                capture_output=True, text=True, check=False
+            )
+            self.assertEqual(runtime.returncode, 0, runtime.stderr)
+            self.assertEqual(
+                log.read_text(encoding="utf-8").splitlines(),
+                ["index-cache-cleared", "module-cache-cleared", "rpcd-reloaded"],
+            )
+
+    def test_registration_defaults_remain_available_for_first_boot_images(self):
+        self.assertTrue(DEFAULTS.is_file())
+        self.assertTrue(os.access(DEFAULTS, os.X_OK))
 
     def test_package_and_registration_files_are_installed_executable(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")

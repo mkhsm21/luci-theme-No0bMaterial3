@@ -525,3 +525,23 @@ test('Material 3 Navigation Rail uses semantic surface, indicator and adaptive l
   assert.match(source, /@media \(max-width: 768px\)[\s\S]*?navigation-rail-toggle/);
   assert.match(source, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?navigation-rail/);
 });
+
+test('theme typography uses the local system stack without bundled font binaries', () => {
+  const theme = fs.readFileSync(path.join(root, 'less/theme.less'), 'utf8');
+  const fonts = fs.readFileSync(path.join(root, 'less/fonts.less'), 'utf8');
+  const base = fs.readFileSync(path.join(root, 'htdocs/luci-static/no0bmaterial3/css/base.css'), 'utf8');
+  const admin = fs.readFileSync(path.join(root, 'htdocs/luci-static/no0bmaterial3/css/admin.css'), 'utf8');
+  const outputs = fs.readFileSync(path.join(root, 'less/components/outputs.less'), 'utf8');
+  const openclash = fs.readFileSync(path.join(root, 'less/pages/openclash.less'), 'utf8');
+
+  assert.match(theme, /--font-family-sans-serif:\s*"Roboto",\s*"Noto Sans".*system-ui/s);
+  assert.match(theme, /--font-family-brand:\s*var\(--font-family-sans-serif\)/);
+  assert.doesNotMatch([fonts, base, admin, outputs, openclash].join('\\n'), /Google Sans|GoogleSans-Regular|TypoGraphica/);
+
+  for (const asset of ['GoogleSans-Regular.woff2', 'TypoGraphica.woff2'])
+    assert.equal(
+      fs.existsSync(path.join(root, 'htdocs/luci-static/no0bmaterial3/fonts', asset)),
+      false,
+      asset + ' must not be bundled'
+    );
+});
