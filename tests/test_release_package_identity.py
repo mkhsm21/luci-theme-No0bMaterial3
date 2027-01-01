@@ -12,7 +12,12 @@ class ReleasePackageIdentityTests(unittest.TestCase):
         self.assertIn("LUCI_NAME:=luci-theme-no0bmaterial3", makefile)
         self.assertIn("LUCI_BASENAME:=no0bmaterial3", makefile)
         self.assertIn("PKG_NAME:=luci-theme-no0bmaterial3", makefile)
-        self.assertIn("PKG_RELEASE:=18", makefile)
+        self.assertIn("PKG_RELEASE:=19", makefile)
+
+    def test_flock_uses_busybox_applet_without_extra_package_dependency(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("BusyBox flock applet", makefile)
+        self.assertNotIn("\t+flock \\", makefile)
 
     def test_runtime_postinst_does_not_reexecute_one_shot_uci_defaults(self):
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
