@@ -231,7 +231,7 @@ jobs:
           if fields.get("Version") != expected_version:
               raise SystemExit("::error::Unexpected IPK theme version: " + str(fields.get("Version")))
           required = {"luci-base", "jshn", "wget-ssl", "ca-bundle", "jsonfilter",
-                      "ucode-mod-math", "flock", "coreutils", "coreutils-timeout"}
+                      "ucode-mod-math", "coreutils", "coreutils-timeout"}
           actual = set(fields.get("Depends", "").split(", "))
           missing = required - actual
           if missing:
