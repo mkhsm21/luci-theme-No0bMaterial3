@@ -19,7 +19,8 @@ PKG_NAME:=luci-theme-no0bmaterial3
 # - downloader and CA bundle: optional online wallpaper service
 # - jsonfilter: API response parsing
 # - math: dynamic Oklab palette
-# - flock/timeout: wallpaper worker synchronization and limits
+# - BusyBox flock applet: wallpaper worker synchronization (enabled by default on supported targets)
+# - timeout: wallpaper worker request limits
 # - coreutils parent: compatibility with older SDK package menus
 LUCI_DEPENDS:=\
 	+luci-base \
@@ -29,12 +30,11 @@ LUCI_DEPENDS:=\
 	+ca-bundle \
 	+jsonfilter \
 	+ucode-mod-math \
-	+flock \
 	+coreutils \
 	+coreutils-timeout
 
 PKG_VERSION:=0.1.1
-PKG_RELEASE:=18
+PKG_RELEASE:=19
 PKG_LICENSE:=Apache-2.0 MIT
 
 # Keep translation package versions deterministic.
